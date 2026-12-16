@@ -1,0 +1,81 @@
+const express = require('express')
+
+const db = require('../config/connection')
+
+const createAnnonce = async (annonce) =>{
+    const [result] = await db.query(`INSERT INTO annonce(titre, dateExpire, typeAnnonce, imageAnnonce,
+         contenu, idEtablissement) VALUES(?, ?, ?, ?, ?, ?)`,
+    [   
+        annonce.titre,annonce.dateExpire, annonce.typeAnnonce || "texte", annonce.imageAnnonce || null,
+        annonce.contenu || null, annonce.idEtablissement,
+    ])
+    // Récupérer l'annonce qui vient d'être créée
+    const [nouvelleAnnonce] = await db.query(
+        `SELECT * FROM annonce WHERE idAnnonce = ?`,
+        [result.insertId]
+    );
+    return nouvelleAnnonce[0]
+}
+
+
+const findAnnonceById = async (idAnnonce) => {
+    const [result] = await db.query(`
+        SELECT
+            a.idAnnonce,
+            a.idEtablissement,
+            a.titre,
+            a.dateAjout,
+            a.dateExpire,
+            a.contenu,
+            e.nom AS nomEtablissement
+        FROM annonce AS a
+        LEFT JOIN etablissement AS e
+            ON a.idEtablissement = e.idEtablissement
+        WHERE a.idAnnonce = ?
+    `, [idAnnonce]);
+
+    return result[0];
+};
+
+
+const getAllAnnonce = async () => {
+    const [result] = await db.query(`
+        SELECT
+            a.idAnnonce,
+            a.titre,
+            a.contenu,
+            a.dateAjout,
+            a.dateExpire,
+            a.typeAnnonce,
+            a.imageAnnonce,
+            e.nom AS nomEtablissement
+        FROM annonce AS a
+        LEFT JOIN etablissement AS e
+            ON a.idEtablissement = e.idEtablissement
+    `);
+
+    return result;
+};
+
+
+const updateAnnonce = async (idAnnonce, annonce) =>{
+    const [result] = await db.query(`UPDATE annonce SET titre = ?, dateExpire = ?, 
+             contenu = ?, typeAnnonce = ?, imageAnnonce = ?, idEtablissement = ? WHERE idAnnonce = ? `,
+    [   annonce.titre, annonce.dateExpire, annonce.typeAnnonce || "texte", annonce.imageAnnonce || null,
+        annonce.contenu || null, annonce.idEtablissement, 
+        idAnnonce
+    ])
+    console.log("Résultat update", result);
+    
+    return result
+}
+
+
+const deleteAnnonce = async (idAnnonce) =>{
+    const [result] = await db.query(`DELETE FROM annonce WHERE idAnnonce = ? `, [idAnnonce])
+    return result
+}
+
+
+module.exports = {createAnnonce, findAnnonceById, getAllAnnonce, updateAnnonce, deleteAnnonce}
+

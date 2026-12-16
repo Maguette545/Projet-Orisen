@@ -1,0 +1,71 @@
+
+.accueil-user {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.resume-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #f0fdff;
+    border: 1px solid #dce9eb;
+    border-radius: 12px;
+    color: #0891b2;
+}
+
+.resume-card h3 {
+    color: #172554;
+    margin: 0 0 5px;
+}
+
+.resume-card p {
+    color: #64748b;
+    margin: 0;
+}
+
+.acces-rapides h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.acces-rapides-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.acces-card {
+    background: white;
+    border: 1px solid #dce9eb;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: left;
+    cursor: pointer;
+    color: #0891b2;
+    transition: 0.2s;
+}
+
+.acces-card:hover {
+    border-color: #0891b2;
+    transform: translateY(-3px);
+}
+
+.acces-card h3 {
+    color: #172554;
+    margin: 12px 0 8px;
+}
+
+.acces-card p {
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+    .acces-rapides-grid {
+        grid-template-columns: 1fr;
+    }
+}

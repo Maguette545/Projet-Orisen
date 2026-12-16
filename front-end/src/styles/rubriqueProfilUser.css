@@ -1,0 +1,130 @@
+
+.profil-user {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.profil-entete {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profil-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: #172554;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profil-entete h2 {
+    color: #172554;
+    margin: 0 0 5px;
+}
+
+.profil-entete p {
+    color: #64748b;
+    margin: 0;
+}
+
+.profil-informations,
+.profil-securite {
+    background: white;
+    border: 1px solid #dce9eb;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.profil-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.profil-titre h3,
+.profil-securite h3 {
+    color: #172554;
+    margin: 0;
+}
+
+.profil-titre button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0891b2;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.profil-champs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.profil-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profil-champ label {
+    color: #263449;
+    font-weight: 600;
+}
+
+.profil-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #dce9eb;
+    border-radius: 8px;
+    padding: 12px;
+    color: #64748b;
+}
+
+.profil-input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    color: #263449;
+    background: transparent;
+    font-size: 15px;
+}
+
+.profil-input input[readonly] {
+    cursor: default;
+}
+
+.profil-message {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.profil-securite > div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #0891b2;
+}
+
+.profil-securite p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+@media (max-width: 650px) {
+    .profil-champs {
+        grid-template-columns: 1fr;
+    }
+}

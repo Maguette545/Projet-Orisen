@@ -1,0 +1,194 @@
+
+/* BANNIÈRE ORISEN  */
+
+.orisen-hero {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    background: #eaf4fc;
+}
+
+/* Image principale */
+.orisen-hero .hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 43%;
+}
+
+/* Dégradé clair sur la gauche */
+.orisen-hero .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.68) 28%,
+        rgba(255, 255, 255, 0.38) 43%,
+        rgba(255, 255, 255, 0.08) 68%,
+        transparent 100%
+    );
+}
+
+/* Formes décoratives turquoise à gauche */
+.orisen-hero::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: -105px;
+    bottom: -165px;
+    width: 300px;
+    height: 300px;
+    border: 25px solid rgba(8, 145, 178, 0.55);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Courbe blanche en bas de la bannière */
+.orisen-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    left: -5%;
+    bottom: -65px;
+    width: 110%;
+    height: 90px;
+    background: #ffffff;
+    border-radius: 50% 50% 0 0 / 45% 45% 0 0;
+    pointer-events: none;
+}
+
+/* Contenu à gauche */
+.orisen-hero .hero-content {
+    position: absolute;
+    z-index: 4;
+    top: 45%;
+    left: 5.3%;
+    transform: translateY(-50%);
+    width: 48%;
+    font-size: 30px;
+    font-weight: 900px;
+    max-width: 570px;
+    color: #172554;
+}
+
+/* Titre principal */
+.orisen-hero .hero-titre {
+    margin: 0 0 17px;
+    margin-top: 50px;
+    margin-bottom: 35px;
+    color: #172554;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.4px;
+}
+
+.orisen-hero .hero-titre span {
+    color: #F59E0B;
+}
+
+/* Description */
+.orisen-hero .hero-text {
+    max-width: 470px;
+    margin: 0 0 25px;
+    margin-bottom: 30px;
+    color: #172554;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+/* Bouton */
+.orisen-hero .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 13px 23px;
+    border-radius: 30px;
+    background: #F59E0B;
+    color: #172554;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 12px rgba(23, 37, 84, 0.10);
+    transition: all 0.3s ease;
+}
+
+.orisen-hero .hero-btn span {
+    font-size: 25px;
+    transition: transform 0.3s ease;
+}
+
+.orisen-hero .hero-btn:hover {
+    background: #172554;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.orisen-hero .hero-btn:hover span {
+    transform: translateX(5px);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+    .orisen-hero {
+        height: 420px;
+    }
+
+    .orisen-hero .hero-image {
+        object-position: 65% center;
+    }
+
+    .orisen-hero .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.96),
+            rgba(255, 255, 255, 0.84) 60%,
+            rgba(255, 255, 255, 0.30)
+        );
+    }
+
+    .orisen-hero .hero-content {
+        left: 6%;
+        width: 82%;
+    }
+
+    .orisen-hero .hero-titre {
+        font-size: 35px;
+    }
+
+    .orisen-hero .hero-text {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .orisen-hero {
+        height: 390px;
+    }
+
+    .orisen-hero .hero-content {
+        width: 88%;
+    }
+
+    .orisen-hero .hero-titre {
+        font-size: 29px;
+    }
+
+    .orisen-hero .hero-text {
+        font-size: 14px;
+    }
+
+    .orisen-hero .hero-btn {
+        padding: 12px 19px;
+        font-size: 13px;
+    }
+}

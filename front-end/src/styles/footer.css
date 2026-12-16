@@ -1,0 +1,131 @@
+
+/* =================================
+   FOOTER ORISEN
+================================= */
+
+.orisen-footer {
+    width: 100%;
+    background: #172554;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
+
+/* PARTIE PRINCIPALE */
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 65px;
+    padding: 65px 8% 55px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* IDENTITÉ */
+
+.footer-brand img {
+    width: 800px;
+    max-width: 100%;
+    
+    object-fit: contain;
+}
+
+/* COLONNES DE LIENS */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer-column h3 {
+    position: relative;
+    margin: 0 0 8px;
+    padding-bottom: 12px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.footer-column h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 35px;
+    height: 3px;
+    border-radius: 5px;
+    background: #0891b2;
+}
+
+.footer-column a {
+    color: #cbd5e1;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.footer-column a:hover {
+    color: #F59E0B;
+    transform: translateX(5px);
+}
+
+/* BAS DU FOOTER */
+
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65px;
+    padding: 15px 5%;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: #111d42;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #b3bdca;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 45px 7%;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 40px 8%;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-brand img {
+        width: 180px;
+    }
+
+    .footer-bottom {
+        min-height: 60px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+    }
+}

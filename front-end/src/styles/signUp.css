@@ -1,0 +1,194 @@
+.message-flash {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+
+    background: #dcfce7;
+    color: #0a2e18;
+    padding: 15px 22px;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 280px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+/* =========================================
+   PAGE D'INSCRIPTION
+   ========================================= */
+
+.signup-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  background-color: #f8fafc;
+}
+
+/* =========================================
+   CARTE DU FORMULAIRE
+   ========================================= */
+
+.signup-card {
+  width: 100%;
+  max-width: 480px;
+  padding:  32px;
+  background-color: #ffffff;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   EN-TÊTE
+   ========================================= */
+
+.signup-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.signup-header h2 {
+  color: #172554;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.signup-header p {
+  color: #5e708a;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* =========================================
+   FORMULAIRE
+   ========================================= */
+
+.orisen-signup-form {
+  width: 100%;
+}
+
+.signup-group {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* Étiquettes */
+.orisen-signup-form .form-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #172554;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Champs de saisie */
+.orisen-signup-form .form-control {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  border: 2px solid #adc3dd;
+  border-radius: 15px;
+  background-color: #f4f5f7;
+  color: #172554;
+  font-size: 14px;
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+/* Texte indicatif */
+.orisen-signup-form .form-control::placeholder {
+  color: #7d98be;
+  opacity: 1;
+}
+
+/* Effet de sélection */
+.orisen-signup-form .form-control:focus {
+  border-color: #0891b2;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.12);
+  outline: none;
+}
+
+/* =========================================
+   BOUTON D'INSCRIPTION
+   ========================================= */
+
+.signup-actions {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.signup-submit {
+  display: block;
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 15px;
+  background-color: #172554;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Survol */
+.signup-submit:hover {
+  background-color: #0891b2;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   LIEN DE CONNEXION
+   ========================================= */
+
+.signup-footer {
+  margin-top: 22px;
+  margin-bottom: 0;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.signup-footer a {
+  color: #0891b2;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-footer a:hover {
+  color: #172554;
+  text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVE : TÉLÉPHONES
+   ========================================= */
+
+@media screen and (max-width: 480px) {
+  .signup-page {
+    padding: 20px 14px;
+  }
+  .signup-card {
+    padding: 28px 20px;
+  }
+  .signup-header h2 {
+    font-size: 22px;
+  }
+  .orisen-signup-form .form-control {
+    height: 48px;
+  }
+  .signup-submit {
+    height: 48px;
+  }
+}

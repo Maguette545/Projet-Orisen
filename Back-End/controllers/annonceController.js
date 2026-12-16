@@ -1,0 +1,103 @@
+const annonce = require("../models/annonce")
+
+//Creation d'annonce
+const createAnnonce = async (req, res) =>{
+    try {
+        const {titre, dateExpire, contenu, typeAnnonce} = req.body
+        let idEtablissement = null;
+
+        if (req.etablisId) {
+            idEtablissement = req.etablisId;
+        }
+
+        const imageAnnonce = req.file ? `/uploads/annonces/${req.file.filename}` : null;
+
+        const newAnnonce = await annonce.createAnnonce({titre, dateExpire, contenu, typeAnnonce, 
+                            imageAnnonce, idEtablissement})
+
+        res.status(200).json({message : "Annonce crée avec succes", annonce: newAnnonce})
+        
+    } catch (error) {
+        res.status(500).json({message : "Annonce non crée", error})
+        console.log(error);
+        
+    }
+}
+
+//Affichage de tous les annonces
+const getAllAnnonce = async (req, res) =>{
+    try {
+        const annonces = await annonce.getAllAnnonce()
+        res.status(200).json({message : "Tous les annonces", allAnnonce: annonces})
+    } catch (error) {
+        res.status(500).json({message : "les annonces non trouvés", error})
+        console.log(error);
+        
+    }
+}
+
+//Rechercher une annonce par son ID
+const findAnnonceById = async (req, res) =>{
+    try {
+        const {annonceId} = req.params
+        const annonceI = await annonce.findAnnonceById(annonceId)
+        console.log("ID reçu :", req.params.annonceId);
+console.log("Résultat SQL :", annonceI);
+  if (!annonceI) {
+            return res.status(404).json({
+                message: "Aucune annonce trouvée avec cet ID."
+            });
+        }
+        res.status(200).json({message : "Annonce trouvée", annonce: annonceI})
+    } catch (error) {
+        res.status(500).json({message : "Annonce non trouvée", error})
+        console.log(error);
+        
+    }
+}
+
+//Update Annonce
+const updateAnnonce = async (req, res) => {
+    try {
+        // 1. Récupérer les données envoyées par React
+        const { titre, dateExpire, contenu, typeAnnonce, imageAnnonce, idEtablissement } = req.body;
+
+        // 2. Récupérer l'identifiant dans l'URL
+        const { annonceId } = req.params;
+
+        // 4. Appeler le modèle pour effectuer la modification
+        const updateA = await annonce.updateAnnonce(annonceId, {
+            titre, dateExpire, contenu, typeAnnonce, imageAnnonce, idEtablissement });
+
+        return res.status(200).json({message: "Annonce mise à jour", updateA });
+
+    } catch (error) {
+        console.error("Erreur updateAnnonce :", error);
+
+        return res.status(500).json({
+            message: "Annonce non mise à jour",
+            error: error.message
+        });
+    }
+};
+//delete annonce
+const deleteAnnonce = async (req, res) =>{
+    try {
+        const {annonceId} = req.params
+        const deleteA = await annonce.deleteAnnonce(annonceId)
+        res.status(200).json({message : "Annonce supprimée", deleteA })
+    } catch (error) {
+        res.status(500).json({message : "Annonce non supprimée", error})
+        console.log(error);
+        
+    }
+}
+
+
+module.exports = {
+    createAnnonce,
+    getAllAnnonce,
+    findAnnonceById,
+    updateAnnonce,
+    deleteAnnonce
+}

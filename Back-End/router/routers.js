@@ -1,0 +1,90 @@
+const router= require('express').Router();
+
+const userController = require('../controllers/userController');
+const metierController = require("../controllers/metierController");
+const secteurController = require("../controllers/secteurController")
+const favoriController = require("../controllers/favoriController")
+const signalController = require("../controllers/signalController")
+const etablisController = require("../controllers/etablissementController")
+const annonceController = require("../controllers/annonceController")
+const authentification = require("../controllers/Authen")
+const admin =require('../config/IDadmin')
+const {verifieUserID, isAdmin, verifyComptPropriete, isEtablis, verifyComptProprieteE} = require("../middleware/autorisation")
+
+const reinitialise = require("../controllers/reinitialisationController")
+const upload = require("../middleware/upload")
+
+
+
+// Connexion
+router.post('/connexion/admin', admin.loginAdmin)
+router.post('/connexion/utilisateur', authentification.login);
+router.post('/connexion/etablissement', authentification.loginE);
+
+//reinitiale mot de passe
+router.post('/passWord/oublie', reinitialise.motDePasseOublie)
+
+// Users
+router.post('/newUser', userController.createUser)
+router.get('/Users', isAdmin, userController.getAllUtilisateur)
+router.get('/user-id/:UserId', isAdmin, userController.findUtilisateurByID)
+router.get('/user-email/:UserEmail', isAdmin, userController.findutilisateurByEmail)
+router.patch('/update-user/:UserId', verifieUserID, verifyComptPropriete, userController.updateUtilisateur)
+router.delete('/delete-user/:UserId', isAdmin, userController.deleteUser)
+router.delete('/delete-user', verifieUserID, verifyComptPropriete, userController.deleteUser )
+
+// Metiers
+router.post('/newMetier', isAdmin, metierController.createMetier)
+router.get('/metiers/:mot', metierController.rechercherMetiers)
+router.get('/Metiers', metierController.getAllMetier)
+router.get('/metier-id/:metierId', metierController.findMetierById)
+router.patch('/update-metier/:metierId', isAdmin, metierController.updateMetier)
+router.delete('/delete-metier/:metierId', isAdmin, metierController.deleleMetier)
+
+// Secteurs
+router.post('/newSecteur', isAdmin, secteurController.createSecteur)
+router.get('/Secteurs', secteurController.getAllSecteur)
+router.get('/secteur-id/:secteurId', secteurController.findSecteurByID)
+router.get('/secteurRecherche/:nom', secteurController.rechercherSecteur)
+router.patch('/update-secteur/:secteurId', isAdmin, secteurController.updateSecteur)
+router.delete('/delete-secteur/:secteurId', isAdmin, secteurController.deleteSecteur)
+
+// Favoris
+router.post('/newFavori', verifieUserID, verifyComptPropriete, favoriController.createFavori)
+router.get('/Favoris', verifieUserID, verifyComptPropriete, favoriController.getAllFavori)
+router.get('/Favori-user/:idUtilisateur', verifieUserID, verifyComptPropriete, favoriController.getFavoriByUser)
+router.delete('/delete-favori/:favoriId',verifieUserID, verifyComptPropriete, favoriController.deleteFavori )
+
+// Signals
+router.post('/newSignal', signalController.createSignal)
+router.get('/Signals', isAdmin, signalController.getAllSignal)
+router.delete('/delete-signal/:idSignalement', isAdmin, signalController.deleteSignal )
+
+//Etablissement
+router.post('/newEtablis', isEtablis, verifyComptProprieteE, etablisController.createEtablis)
+router.get('/etablis', isAdmin, etablisController.getAllEtablis)
+router.get('/etablisI/:etablisId', isAdmin, etablisController.findEtablisById)
+router.get('/etablisE/:etablisEmail', isEtablis, verifyComptProprieteE, etablisController.findEtablisByEmail)
+router.patch('/update-etablis/:etablisId', isEtablis, verifyComptProprieteE, etablisController.updateEtablis)
+router.patch('/update-etablisSta/:etablisId', isAdmin, etablisController.updateEtablisStatut)
+router.delete('/delete-etablis/:etablisId', isEtablis, verifyComptProprieteE, etablisController.deleteEtablis )
+
+//Annonce
+router.get('/annonces', annonceController.getAllAnnonce)
+//creation
+router.post('/newAnnonce', isAdmin, upload.single("imageAnnonce"), annonceController.createAnnonce)
+router.post('/newAnnoncee', isEtablis, upload.single("imageAnnonce"), annonceController.createAnnonce)
+//recherche
+router.get('/AnnonceI/:annonceId', isAdmin, annonceController.findAnnonceById);
+router.get('/annonceI/:annonceId', isEtablis, verifyComptProprieteE, annonceController.findAnnonceById);
+//Update
+router.patch('/update-Annonce/:annonceId', isAdmin, upload.single("imageAnnonce"), annonceController.updateAnnonce)
+router.patch('/update-annonce/:annonceId', isEtablis, verifyComptProprieteE, upload.single("imageAnnonce"), annonceController.updateAnnonce)
+//Suppresion
+router.delete('/delete-Annonce/:annonceId', isAdmin, annonceController.deleteAnnonce)
+router.delete('/delete-annonce/:annonceId', isEtablis, verifyComptProprieteE, annonceController.deleteAnnonce)
+
+
+
+
+module.exports = router;

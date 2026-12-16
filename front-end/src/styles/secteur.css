@@ -1,0 +1,438 @@
+
+/* =========================================
+   1. IDENTITE VISUELLE ORISEN
+========================================= */
+
+:root {
+    --couleur-principale: #172554;
+    --couleur-secondaire: #0891B2;
+    --couleur-fond: #F0FDFA;
+    --couleur-accent: #F59E0B;
+
+    --couleur-texte: #263449;
+    --couleur-texte-secondaire: #64748B;
+
+    --couleur-blanc: #FFFFFF;
+    --couleur-surface: #F7F8FA;
+    --couleur-bordure: #E2E6EA;
+
+    --couleur-turquoise-doux: #E8F1F2;
+}
+
+.metier-lien {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.metier-lien:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
+.metier-card {
+    color: var(--couleur-texte);
+    cursor: pointer;
+}
+
+/* =========================================
+   2. PAGE DES SECTEURS
+========================================= */
+
+.secteur-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 6%;
+    box-sizing: border-box;
+
+    background-color: #F5F7F7;
+}
+
+.secteur-page > h3 {
+    color: var(--couleur-principale);
+    font-size: 40px;
+    font-weight: 800;
+
+    margin: 0 0 32px;
+    padding-bottom: 14px;
+
+    position: relative;
+}
+
+.secteur-page > h3::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 65px;
+    height: 4px;
+
+    background-color: var(--couleur-secondaire);
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   3. CONTENEUR DES SECTEURS
+========================================= */
+
+.Secteur-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    width: 100%;
+}
+
+
+/* =========================================
+   4. CARTE PRINCIPALE DU SECTEUR
+========================================= */
+
+.secteur-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 24px;
+
+    background-color: var(--couleur-blanc);
+
+    border: 2px solid var(--couleur-principale);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.secteur-card:hover {
+    border-color: rgba(8, 145, 178, 0.5);
+
+    box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+
+    transform: translateY(-2px);
+}
+
+
+/* En-tête cliquable */
+.secteur-entete {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+}
+
+/* Flèche de l'accordéon */
+.secteur-fleche {
+    margin-left: auto;
+    color: #0891B2;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+/* Liste des métiers */
+.secteur-liste-metier {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-top: 2px solid #DCE9EB;
+}
+
+/* Carte d'un métier */
+.metier-card {
+    background-color: #F5F7F7;
+    border-left: 6px solid #0891B2;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+
+/* =========================================
+   5. ENTETE DU SECTEUR
+========================================= */
+
+.secteur-entete {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    width: 100%;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   6. ICONE DU SECTEUR
+========================================= */
+
+.secteur-icone {
+    flex-shrink: 0;
+
+    width: 68px;
+    height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--couleur-turquoise-doux);
+
+    color: var(--couleur-secondaire);
+
+    border-radius: 14px;
+
+    font-size: 29px;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.secteur-card:hover .secteur-icone {
+    background-color: var(--couleur-principale);
+    color: var(--couleur-blanc);
+}
+
+
+/* =========================================
+   7. INFORMATIONS DU SECTEUR
+========================================= */
+
+.secteur-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.secteur-content h2 {
+    color: var(--couleur-principale);
+
+    font-size: 25px;
+    font-weight: 750;
+
+    margin: 0 0 7px;
+}
+
+.secteur-content p {
+    color: var(--couleur-texte);
+
+    font-size: 18px;
+    line-height: 1.7;
+
+    margin: 0 0 10px;
+}
+
+/* Nombre de métiers */
+
+.secteur-content span {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 11px;
+
+    background-color: #FFF5DF;
+    color: #94600A;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   8. LISTE DES METIERS
+========================================= */
+
+.secteur-liste-metier {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding-top: 20px;
+
+    border-top: 2px solid var(--couleur-bordure);
+}
+
+/* Chaque métier */
+
+.metier-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 16px 18px;
+
+    background-color: var(--couleur-surface);
+
+    border: 1px solid transparent;
+    border-left: 6px solid var(--couleur-accent);
+
+    border-radius: 10px;
+
+    transition: background-color 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.metier-card:hover {
+    background-color: #FFFFFF;
+
+    border-color: var(--couleur-bordure);
+    border-left-color: var(--couleur-secondaire);
+
+    transform: translateX(4px);
+
+    box-shadow: 0 3px 10px rgba(23, 37, 84, 0.05);
+}
+
+.metier-card h3 {
+    color: var(--couleur-principale);
+
+    font-size: 20px;
+    font-weight: 700;
+
+    margin: 0;
+}
+
+.metier-card p {
+    color: var(--couleur-texte);
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   9. CHARGEMENT ET MESSAGES
+========================================= */
+
+.secteur-page > p {
+    color: var(--couleur-texte);
+
+    font-size: 15px;
+
+    padding: 20px;
+
+    background-color: var(--couleur-blanc);
+
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   10. TABLETTES
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .secteur-page {
+        padding: 32px 4%;
+    }
+
+    .secteur-page > h3 {
+        font-size: 26px;
+    }
+
+    .secteur-card {
+        padding: 20px;
+        gap: 17px;
+    }
+
+    .secteur-entete {
+        gap: 15px;
+    }
+
+    .secteur-icone {
+        width: 58px;
+        height: 58px;
+        font-size: 25px;
+    }
+
+    .secteur-content h2 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* =========================================
+   11. TELEPHONES
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .secteur-page {
+        padding: 25px 15px;
+    }
+
+    .secteur-page > h3 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    .Secteur-container {
+        gap: 16px;
+    }
+
+    .secteur-card {
+        padding: 16px;
+        border-radius: 12px;
+        gap: 15px;
+    }
+
+    .secteur-entete {
+        gap: 12px;
+    }
+
+    .secteur-icone {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+        border-radius: 11px;
+    }
+
+    .secteur-content h2 {
+        font-size: 17px;
+    }
+
+    .secteur-content p {
+        font-size: 12px;
+    }
+
+    .secteur-content span {
+        font-size: 11px;
+    }
+
+    .secteur-liste-metier {
+        padding-top: 15px;
+        gap: 10px;
+    }
+
+    .metier-card {
+        padding: 13px;
+    }
+
+    .metier-card h3 {
+        font-size: 15px;
+    }
+
+    .metier-card p {
+        font-size: 12px;
+    }
+
+}

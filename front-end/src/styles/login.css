@@ -1,0 +1,148 @@
+/* =========================================
+   FORMULAIRE DE CONNEXION ORISEN
+   ========================================= */
+.page-login {
+    width: 100%;
+  min-height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  background-color: #f8fafc;
+}
+/* Conteneur principal du formulaire */
+.orisen-login-form {
+  width: 100%;
+  max-width: 420px;
+  margin: 25px auto;
+  margin-bottom: 100px;
+  padding: 10px;
+  box-sizing: border-box;
+ box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+/* Espacement entre les groupes de champs */
+.orisen-login-form .login-group {
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+/* Style des étiquettes : Adresse e-mail et Mot de passe */
+.orisen-login-form .form-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #172554;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Style des champs de saisie */
+.orisen-login-form .form-control {
+  display: block;
+  width: 100% !important;
+  height: 52px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border: 2px solid #dce4ed;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  color: #172554;
+  font-size: 15 px;
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+/* Couleur du texte indicatif dans les champs */
+.orisen-login-form .form-control::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+/* Effet visuel lorsque l'utilisateur clique dans un champ */
+.orisen-login-form .form-control:focus {
+  border-color: #0891b2;
+  background-color: #ffffff;
+
+  box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.12);
+
+  outline: none;
+}
+
+/* Conteneur des boutons */
+.orisen-login-form .login-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+
+  width: 100%;
+  margin-top: 30px;
+}
+
+.orisen-login-form .login-submit {
+  display: block;
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background-color: #172554;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.orisen-login-form .login-submit:hover {
+  background-color: #0891b2;
+  transform: translateY(-2px);
+}
+
+.orisen-login-form .login-submit:active {
+  transform: translateY(0);
+}
+
+.orisen-login-form .login-forgot {
+  align-self: center;
+
+  padding: 5px;
+
+  border: none;
+  background-color: transparent;
+
+  color: #0891b2;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+/* Effet au survol du lien */
+.orisen-login-form .login-forgot:hover {
+  color: #172554;
+  text-decoration: underline;
+}
+
+/* =========================================
+   ADAPTATION AUX PETITS ÉCRANS
+   ========================================= */
+
+@media screen and (max-width: 480px) {
+
+  /* Le formulaire utilise toute la largeur disponible */
+  .orisen-login-form {
+    max-width: 100%;
+    padding: 5px;
+  }
+
+  .orisen-login-form .form-control {
+    height: 48px;
+  }
+
+  .orisen-login-form .login-submit {
+    height: 48px;
+  }
+}

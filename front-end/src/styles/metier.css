@@ -1,0 +1,87 @@
+
+.metier-page {
+    background-color: #f7fffd;
+    min-height: 100vh;
+    padding: 45px 8%;
+    color: #263449;
+}
+
+/* Titre de la page */
+.metier-page > h2 {
+    color: #172554;
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Carte principale */
+.metier-card {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(23, 37, 84, 0.08);
+    border: 1px solid #DCE9EB;
+}
+
+/* Nom du métier */
+.metier-titre {
+    color: #172554;
+    font-size: 32px;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #0891B2;
+}
+
+/* Sections d'informations */
+.metier-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #F8FAFC;
+    border-radius: 10px;
+    border-left: 4px solid #F59E0B;
+}
+
+.metier-section h3 {
+    color: #172554;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.metier-section p {
+    color: #314157;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Chargement et erreurs */
+.metier-page > p {
+    text-align: center;
+    color: #64748B;
+    font-size: 16px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .metier-page {
+        padding: 25px 15px;
+    }
+
+    .metier-card {
+        padding: 20px;
+    }
+
+    .metier-titre {
+        font-size: 25px;
+    }
+
+    .metier-section {
+        padding: 15px;
+    }
+
+    .metier-section h2 {
+        font-size: 17px;
+    }
+}

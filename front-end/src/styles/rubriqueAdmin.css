@@ -1,0 +1,247 @@
+
+/* =================================
+   STYLE COMMUN DES RUBRIQUES ORISEN
+================================= */
+
+.dashboard-admin .gestion-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #18324b;
+}
+
+/* RECHERCHES */
+
+.dashboard-admin .recherche-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.dashboard-admin .form-recherche {
+  display: flex;
+  flex: 1 1 350px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.dashboard-admin .form-recherche input {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.dashboard-admin .form-recherche input:focus,
+.dashboard-admin .champ-formulaire input:focus,
+.dashboard-admin .champ-formulaire textarea:focus {
+  border-color: #16a6a1;
+  border: 2px solid;
+  box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.12);
+}
+
+/* BOUTONS */
+
+.dashboard-admin .gestion-section button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dashboard-admin .gestion-section button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.dashboard-admin .gestion-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dashboard-admin .btn-rechercher,
+.dashboard-admin .btn-enregistrer {
+  background: #178d89;
+  color: #ffffff;
+}
+
+.dashboard-admin .btn-rechercher:hover,
+.dashboard-admin .btn-enregistrer:hover {
+  background: #118681;
+}
+
+.dashboard-admin .btn-reinitialiser,
+.dashboard-admin .btn-annuler {
+  background: #e8edf2;
+  color: #09233b;
+}
+
+.dashboard-admin .btn-reinitialiser:hover,
+.dashboard-admin .btn-annuler:hover {
+  background: #d8e1e9;
+}
+
+.dashboard-admin .btn-creer {
+  align-self: flex-start;
+  background: #183b5b;
+  color: #ffffff;
+}
+
+.dashboard-admin .btn-creer:hover {
+  background: #102d46;
+}
+
+.dashboard-admin .btn-modifier {
+  background: #dceff0;
+  color: #075157;
+  margin-right: 6px;
+  margin-left: 15px;
+}
+
+.dashboard-admin .btn-supprimer {
+  background: #fee2e2;
+  color: #8f0f05;
+}
+
+/* FORMULAIRES CREATION / MODIFICATION */
+
+.dashboard-admin .form-gestion {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(24, 50, 75, 0.06);
+}
+
+.dashboard-admin .form-gestion > p {
+  margin: 0;
+  color: #183b5b;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.dashboard-admin .champ-formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #18324b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboard-admin .champ-formulaire input,
+.dashboard-admin .champ-formulaire textarea,
+.dashboard-admin .champ-formulaire select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.dashboard-admin .form-gestion button {
+  align-self: flex-start;
+}
+
+/* TABLEAUX */
+
+.dashboard-admin .table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.dashboard-admin .users-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.dashboard-admin .users-table th {
+  padding: 15px;
+  text-align: left;
+  background: #183b5b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dashboard-admin .users-table td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #e8edf2;
+  color: #334155;
+  font-size: 14px;
+}
+
+.dashboard-admin .users-table tbody tr:nth-child(even) {
+  background: #f5f8fa;
+}
+
+.dashboard-admin .users-table tbody tr:hover {
+  background: #eaf6f5;
+}
+
+.dashboard-admin .users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* MESSAGES */
+
+.dashboard-admin .gestion-section .message-erreur {
+  padding: 12px;
+  border-radius: 7px;
+  background: #fee2e2;
+  color: #b42318;
+}
+
+.dashboard-admin .gestion-section .message-succes {
+  padding: 12px;
+  border-radius: 7px;
+  background: #dff5ed;
+  color: #16734b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .dashboard-admin .recherche-container {
+    flex-direction: column;
+  }
+
+  .dashboard-admin .form-recherche {
+    flex-direction: column;
+  }
+
+  .dashboard-admin .form-recherche button {
+    width: 100%;
+  }
+
+  .dashboard-admin .form-gestion {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 17px;
+  }
+}

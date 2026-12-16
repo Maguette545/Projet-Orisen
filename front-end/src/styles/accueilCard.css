@@ -1,0 +1,138 @@
+
+/* ==============================
+   SECTION DES CARTES ORISEN
+============================== */
+
+.orisen-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1150px;
+    margin: 35px auto 65px;
+    padding: 0 25px;
+}
+
+/* CARTE */
+
+.head-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 220px;
+    padding: 25px;
+    border: 3px solid #ccd7e2 !important;
+    border-radius: 30px !important;
+    background: #ffffff;
+    box-shadow:
+        rgba(23, 37, 84, 0.35) 0px 5px,
+        rgba(8, 145, 178, 0.25) 0px 10px,
+        rgba(8, 145, 178, 0.18) 0px 15px,
+        rgba(23, 37, 84, 0.10) 0px 20px,
+        rgba(23, 37, 84, 0.05) 0px 25px;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* SURVOL */
+
+.head-card:hover {
+    transform: translateY(-7px);
+    border-color: #0891B2 !important;
+    box-shadow: 0 14px 30px rgba(23, 37, 84, 0.12);
+}
+
+/* ICÔNE */
+
+.card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 100px;
+    margin-bottom: 20px;
+    border-radius: 22px;
+    background: #0891B2;
+    color: #172554;
+    transition: all 0.3s ease;
+}
+
+.head-card:hover .card-icon {
+    background: #172554;
+    color: #0891B2;
+}
+
+/* CORPS */
+
+.body-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0 !important;
+}
+
+/* TITRE */
+
+.card-title {
+    margin-bottom: 12px !important;
+    color: #F59E0B;
+    font-size: 20px !important;
+    font-weight: 850;
+}
+
+/* DESCRIPTION */
+
+.card-text {
+    margin-bottom: 18px !important;
+    color: #506075;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* BOUTON FLECHE */
+
+.card-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-top: auto;
+    border-radius: 50%;
+    background: #d1e8f8;
+    color: #172554;
+    font-size: 30px;
+    font-weight: 1000;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.card-button:hover {
+    background: #F59E0B;
+    color: #172554;
+    transform: translateX(4px);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+    .orisen-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .orisen-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 0 20px;
+    }
+
+    .head-card {
+        min-height: 190px;
+    }
+}
