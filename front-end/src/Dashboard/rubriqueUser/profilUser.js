@@ -1,9 +1,10 @@
 import { useState } from "react"
 import { LuPencil, LuUserRound, LuMail } from "react-icons/lu"
 import "../../styles/rubriqueProfilUser.css"
+import axios from "axios"
 
 function ProfilUtilisateur() {
-
+    
     //RECUPERE LES INFORMATIONS DES UTILISATEURS CONNECES
     const user = JSON.parse(localStorage.getItem("user"))
 
@@ -11,6 +12,61 @@ function ProfilUtilisateur() {
     const [nom, setNom] = useState(user?.nom || "")
     const [prenom, setPrenom] = useState(user?.prenom || "")
     const [email, setEmail] = useState(user?.email || "")
+    const [users, setUsers] = ("")
+    const [idUpdate, setIdUpdate] = ("")
+    const [erreur, setErreur] = useState("")
+    const [chargement, setChargement] = useState(false)
+
+    // MODIFIER UN UTILISATEUR
+    const modifierUser = async () =>{
+        setChargement(true)
+        setErreur("")
+        try {
+            //RECUPERE LE TOKEN
+            const token = localStorage.getItem("token")
+            //RECUPERE LES INFORMATIONS DE L UTILISATEUR
+            const user = JSON.parse(localStorage.getItem("user"))
+            // PREPARE LA MODIFICATION
+            const donnéesUser = {
+                nom: nom.trim(),
+                prenom: prenom.trim(),
+                email: email.trim()
+            }
+
+            const response = await axios.patch(`http://localhost:8080/api/update-user/${user.idUtilisateur}`,
+                donnéesUser,
+                {
+                    headers:{
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            )
+            //METTRE A JOUR LES INFORMAIONS
+            const utilisateurModifie =  { ...user, ...donnéesUser}
+
+            localStorage.setItem("user", JSON.stringify(utilisateurModifie))
+            
+            //REINITIALISER LE FORMULAIRE
+            setNom(utilisateurModifie.nom)
+            setPrenom(utilisateurModifie.prenom)
+            setEmail(utilisateurModifie.email)
+
+            setModification(false)
+
+        } catch (error) {
+            setErreur("Erreur lors de la mise a jour")
+        } finally {
+            setChargement(false)
+        }
+    }
+
+    const annulerModification = () =>{
+        setNom(user?.nom || "")
+        setPrenom(user?.prenom || "")
+        setEmail(user?.email || "")
+
+        setModification(false)
+    }
 
     return(
       <div className="profil-user">
@@ -18,20 +74,42 @@ function ProfilUtilisateur() {
             <div className="profil-avatar">
                 <LuUserRound size={23}/>
             </div> 
-            <div className="">
-                <h2> {user?.nom} {user?.prenom} </h2>
-                <p>Mon espace personnel</p>
-            </div>
+            
             <section className="profil-informations">
                 <div className="profil-titre">
                     <h3> Informations personnelles </h3>
+
+                    {!modification ? (
+                        <button
+                        type="button"
+                        onClick={() => setModification(true) }
+                    >
+                        <LuPencil size={20}/>
+                        Modifier
+                    </button>
+                    ) : (
+                        <div className="profil-actions"> 
+                        <button
+                        type="button"
+                        onClick={annulerModification }
+                    >
+                        Annuler
+                    </button>
+
                     <button
                         type="button"
-                        onClick={() => setModification(!modification)}
+                        onClick={ () => {
+                            console.log("clic sur Enregistrer");
+                            
+                            modifierUser()
+                        }}
+                        disabled={chargement}
                     >
-                        <LuPencil size={23}/>
-                        {modification ? "Annuler" : "Modifier"}
+                        {chargement ? "Enregistrement ..." : "Enregistrer"}
                     </button>
+                    </div>
+                    ) }
+                    
                 </div> 
 
                 <div className="profil-champs">
@@ -56,7 +134,7 @@ function ProfilUtilisateur() {
                             <input
                             type="text"
                             value={nom}
-                            onChange={(e) => setPrenom(e.target.value)}
+                            onChange={(e) => setNom(e.target.value)}
                             readOnly = {!modification}
                             />
                         </div> 

@@ -1,4 +1,4 @@
-const express = require("express")
+
 const db = require("../config/connection")
 
 
@@ -18,16 +18,15 @@ const creerDemandeReinitialisation = async (
     return result.insertId;
 };
 
-
-
-const trouverDemandeParTokenHash = async (tokenHash) => {
-    const [result] = await db.query(
+const trouverDemandeParTokenHash = async (tokenHash, connection = db) => {
+    const [result] = await connection.query(
         `SELECT *
          FROM reinitialisation
          WHERE tokenHash = ?
            AND utilise = FALSE
            AND dateExpiration > NOW()
-         LIMIT 1`,
+         LIMIT 1
+         FOR UPDATE`,
         [tokenHash]
     );
 
@@ -35,9 +34,8 @@ const trouverDemandeParTokenHash = async (tokenHash) => {
 };
 
 
-
-const marquerTokenCommeUtilise = async (id) => {
-    const [result] = await db.query(
+const marquerTokenCommeUtilise = async (id, connection = db) => {
+    const [result] = await connection.query(
         `UPDATE reinitialisation
          SET utilise = TRUE
          WHERE id = ? AND utilise = FALSE`,

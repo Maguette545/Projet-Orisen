@@ -1,121 +1,143 @@
 
-/* ==============================
-   STRUCTURE GENERALE
-============================== */
+/* =====================================
+   VARIABLES ET STRUCTURE GÉNÉRALE
+===================================== */
 
 .dashboard-user {
-    --user-primary: #172554;
-    --user-secondary: #0891B2;
-    --user-background: #F0FDFA;
-    --user-accent: #F59E0B;
-    --user-text: #263449;
-    --user-muted: #64748B;
+    --couleur-principale: #172554;
+    --couleur-secondaire: #0891B2;
+    --couleur-fond: #F0FDFA;
+    --couleur-accent: #F59E0B;
+
+    --couleur-secondaire-hover: #F59E0B;
+    --couleur-texte: #172554;
+    --couleur-texte-clair: #F0FDFA;
+
+    --largeur-sidebar: 260px;
+    --largeur-sidebar-fermee: 75px;
+    --hauteur-header: 155px;
 
     display: flex;
     width: 100%;
     height: 100vh;
     overflow: hidden;
-    background: var(--user-background);
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
     font-family: Arial, sans-serif;
 }
 
-/* ==============================
-   BARRE LATERALE FIXE
-============================== */
+/* =====================================
+   BARRE LATÉRALE
+===================================== */
 
 .sidebar-user {
     position: fixed;
     top: 0;
     left: 0;
-    width: 260px;
+    width: var(--largeur-sidebar);
     height: 100vh;
-    box-sizing: border-box;
-    background: white;
-    border-right: 1px solid #DCE9EB;
     display: flex;
     flex-direction: column;
-    padding: 20px 15px;
+    background: var(--couleur-principale);
+    color: var(--couleur-texte-clair);
     z-index: 100;
+    overflow: hidden;
     transition: width 0.3s ease;
 }
 
 .dashboard-user-logo {
+    height: 110px;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 10px;
-    margin-bottom: 35px;
+    padding: 15px;
 }
 
 .dashboard-user-logo img {
-    width: 140px;
+    max-width: 145px;
     max-height: 75px;
     object-fit: contain;
 }
 
-/* Menu */
+/* Navigation */
 
 .sidebar-user-items {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
+    padding: 15px 12px;
+    flex: 1;
+    overflow-y: auto;
 }
 
 .sidebar-user-item {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 14px;
     width: 100%;
-    padding: 14px;
+    min-height: 48px;
+    padding: 12px 15px;
     border: none;
     border-radius: 8px;
     background: transparent;
-    color: var(--user-text);
-    cursor: pointer;
-    font-size: 15px;
+    color: var(--couleur-texte-clair);
+    font-size: 14px;
     text-align: left;
-    transition: 0.2s;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
 .sidebar-user-item:hover {
-    background: #E0F2FE;
-    color: var(--user-secondary);
+    background: var(--couleur-secondaire);
+    color: var(--couleur-texte-clair);
 }
 
 .sidebar-user-item.active {
-    background: var(--user-primary);
-    color: white;
+    background: var(--couleur-secondaire);
+    color: var(--couleur-texte-clair);
+    font-weight: 600;
+    border-left: 4px solid var(--couleur-accent);
 }
 
-.sidebar-user-item .rubrique {
-    white-space: nowrap;
+.sidebar-icon {
+    flex-shrink: 0;
+}
+
+.rubrique {
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Déconnexion */
 
 .logout-user-button {
-    margin-top: auto;
-    padding: 13px;
-    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 12px 20px;
+    padding: 12px;
+    border: 1px solid var(--couleur-accent);
     border-radius: 8px;
-    background: #FEF2F2;
-    color: #DC2626;
+    background: transparent;
+    color: var(--couleur-accent);
+    font-size: 14px;
     cursor: pointer;
-    font-size: 15px;
+    transition: all 0.25s ease;
 }
 
 .logout-user-button:hover {
-    background: #FEE2E2;
+    background: var(--couleur-accent);
+    color: var(--couleur-principale);
 }
 
-/* ==============================
+/* =====================================
    ZONE PRINCIPALE
-============================== */
+===================================== */
 
-/* Zone centrale située à droite de la barre latérale */
 .dashboard-user-zone {
-    margin-left: 260px;
-    width: calc(100% - 260px);
+    margin-left: var(--largeur-sidebar);
+    width: calc(100% - var(--largeur-sidebar));
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -123,177 +145,166 @@
     transition: margin-left 0.3s ease, width 0.3s ease;
 }
 
-/* En-tête fixe dans la zone centrale */
-.dashboard-user-header {
-    flex-shrink: 0;
-    width: 100%;
+/* =====================================
+   EN-TÊTE DE BIENVENUE
+===================================== */
+
+.bienvenue-user-header {
+    position: fixed;
+    top: 0;
+    left: var(--largeur-sidebar);
+    width: calc(100% - var(--largeur-sidebar));
+    height: var(--hauteur-header);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 25px 35px;
     box-sizing: border-box;
-    padding: 20px 30px;
-    background: var(--user-background);
-    position: relative;
-    z-index: 10;
+    background: var(--couleur-principale);
+    color: var(--couleur-texte-clair);
+    z-index: 90;
+    transition: left 0.3s ease, width 0.3s ease;
 }
 
-.bienvenue-user {
-    background-color: #172554 !important;
-    color: #ffffff !important;
-    padding: 30px;
-    border-radius: 12px;
-}
-
-.bienvenue-user h2 {
-    margin: 0 0 10px;
-    color: #ffffff !important;
+.bienvenue-user-header h2 {
+    margin: 0 0 12px;
     font-size: 25px;
-    display: block;
+    font-weight: 600;
+    color: var(--couleur-texte-clair);
 }
 
-.bienvenue-user p {
+.bienvenue-user-header p {
     margin: 0;
-    color: #dbeafe !important;
+    font-size: 15px;
     line-height: 1.6;
-    display: block;
+    color: var(--couleur-fond);
 }
 
-/* ==============================
+/* =====================================
    CONTENU CENTRAL
-============================== */
+===================================== */
 
-/* Zone qui défile indépendamment de l'en-tête */
 .dashboard-user-content {
+    margin-top: var(--hauteur-header);
     flex: 1;
     min-height: 0;
+    padding: 25px;
     overflow-y: auto;
-    padding: 10px 30px 30px;
     box-sizing: border-box;
+    background: var(--couleur-fond);
 }
 
 .dashboard-user-card {
-    background: white;
-    border-radius: 12px;
+    width: 100%;
+    min-height: 100%;
     padding: 25px;
-    min-height: 400px;
-    box-shadow: 0 2px 8px rgba(23, 37, 84, 0.05);
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #DCE9EB;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(23, 37, 84, 0.06);
 }
 
 .dashboard-user-card > h1 {
-    color: var(--user-primary);
-    font-size: 22px;
     margin: 0 0 25px;
+    color: var(--couleur-principale);
+    font-size: 23px;
+    font-weight: 600;
 }
 
-/* ==============================
-   BOUTON SIDEBAR
-============================== */
+/* =====================================
+   BOUTON OUVRIR / FERMER SIDEBAR
+===================================== */
 
 .toggle-user-sidebar {
     position: fixed;
-    top: 50%;
-    left: 245px;
-    transform: translateY(-50%);
-    z-index: 150;
-    width: 30px;
-    height: 45px;
+    top: 28px;
+    left: 240px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     border: none;
-    border-radius: 0 8px 8px 0;
-    background: var(--user-secondary);
-    color: white;
+    border-radius: 50%;
+    background: var(--couleur-accent);
+    color: var(--couleur-principale);
     cursor: pointer;
+    z-index: 120;
     transition: left 0.3s ease;
 }
 
-.toggle-user-sidebar:hover {
-    background: var(--user-primary);
-}
-
-/* ==============================
-   SIDEBAR FERMEE
-============================== */
+/* =====================================
+   SIDEBAR FERMÉE
+===================================== */
 
 .dashboard-user.sidebar-fermee .sidebar-user {
-    width: 75px;
+    width: var(--largeur-sidebar-fermee);
 }
 
 .dashboard-user.sidebar-fermee .dashboard-user-logo img {
-    width: 45px;
+    max-width: 45px;
 }
 
 .dashboard-user.sidebar-fermee .sidebar-user-item {
     justify-content: center;
-    padding: 14px 5px;
+    padding: 12px 0;
 }
 
-.dashboard-user.sidebar-fermee .sidebar-user-item .rubrique {
+.dashboard-user.sidebar-fermee .rubrique {
     display: none;
 }
 
 .dashboard-user.sidebar-fermee .logout-user-button {
     font-size: 0;
+    padding: 12px 0;
 }
 
-.dashboard-user.sidebar-fermee .logout-user-button::after {
-    content: "↪";
-    font-size: 20px;
-}
 .dashboard-user.sidebar-fermee .dashboard-user-zone {
-    margin-left: 75px;
-    width: calc(100% - 75px);
+    margin-left: var(--largeur-sidebar-fermee);
+    width: calc(100% - var(--largeur-sidebar-fermee));
+}
+
+.dashboard-user.sidebar-fermee .bienvenue-user-header {
+    left: var(--largeur-sidebar-fermee);
+    width: calc(100% - var(--largeur-sidebar-fermee));
 }
 
 .dashboard-user.sidebar-fermee .toggle-user-sidebar {
-    left: 60px;
+    left: 55px;
 }
 
-/* ==============================
+/* =====================================
    RESPONSIVE
-============================== */
+===================================== */
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
 
-    .sidebar-user {
-        width: 75px;
-        padding: 15px 8px;
+    .dashboard-user {
+        --largeur-sidebar: 75px;
     }
 
-    .dashboard-user-logo img {
-        width: 45px;
+    .bienvenue-user-header {
+        padding: 20px 15px;
     }
 
-    .sidebar-user-item {
-        justify-content: center;
-        padding: 14px 5px;
-    }
-
-    .sidebar-user-item .rubrique {
-        display: none;
-    }
-
-    .dashboard-user-zone {
-        margin-left: 75px;
-        width: calc(100% - 75px);
-    }
-
-    .toggle-user-sidebar {
-        display: none;
-    }
-
-    .dashboard-user-header {
-        padding: 15px;
-    }
-
-    .bienvenue-user {
-        padding: 20px;
-    }
-
-    .bienvenue-user h2 {
+    .bienvenue-user-header h2 {
         font-size: 19px;
     }
 
+    .bienvenue-user-header p {
+        font-size: 13px;
+    }
+
     .dashboard-user-content {
-        padding: 10px 15px 20px;
+        padding: 15px;
     }
 
     .dashboard-user-card {
-        padding: 18px;
+        padding: 15px;
+    }
+
+    .toggle-user-sidebar {
+        left: 55px;
     }
 }

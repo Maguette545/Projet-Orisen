@@ -79,13 +79,12 @@ const findutilisateurByEmail = async (req, res) =>{
 //mise a jour d'un utilisateur
 const updateUtilisateur = async (req, res) =>{
     try {
-    const {nom, prenom, email, motDePasse} = req.body
+    const {nom, prenom, email} = req.body
     const {UserId} = req.params
     const userUpdate = await utilisateur.updateUtilisateur(UserId,
         {   nom,
             prenom,
-            email,
-            motDePasse
+            email
         }
     )
 

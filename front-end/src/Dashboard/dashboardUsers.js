@@ -15,6 +15,11 @@ function DashboardUser() {
     const [sidebarOuverte, setSidebarOuverte] = useState(true);
     const [rubriqueActive, setRubriqueActive] = useState("Accueils")
 
+    const user = JSON.parse(localStorage.getItem("user"))
+
+    const [nom, setNom] = useState(user?.nom || "")
+    const [prenom, setPrenom] = useState(user?.prenom || "")
+
     const rubriques = [
         { id : "Accueils", titre : " Accueil", Icone : LuHouse },
         { id : "ProfilUtilisateur", titre : " Mon profil", Icone : LuUserRound },
@@ -32,21 +37,21 @@ function DashboardUser() {
     };
 
     return (
-        <main className={`dashboard-admin ${sidebarOuverte ? "" : "sidebar-fermee"}`}>
+        <main className={`dashboard-user ${sidebarOuverte ? "" : "sidebar-fermee"}`}>
 
             {/* Barre latérale */}
-            <aside className="sidebar-container">
+            <aside className="sidebar-user">
 
-                <div className="dashboard-logo">
+                <div className="dashboard-user-logo">
                     <img src={logo} alt="Logo OriSEN" />
                 </div>
 
-                <nav className="sidebar-items">
+                <nav className="sidebar-user-items">
                     {rubriques.map(({id, titre, Icone}) => (
                         <button
                             key={id}
                             type="button"
-                            className={`sidebar-item ${
+                            className={`sidebar-user-item ${
                                 rubriqueActive === id ? "active" : ""
                             }`}
                             onClick={() => setRubriqueActive(id)}
@@ -63,7 +68,7 @@ function DashboardUser() {
                 </nav>
                 
                 <button
-                    className="logout-button"
+                    className="logout-user-button"
                     onClick={handleDeconnexion}
                 >
                     Déconnexion
@@ -71,17 +76,18 @@ function DashboardUser() {
 
             </aside>
 
-            <section className="bienvenue-user">
-                <h2>Bienvenue sur OriSEN !</h2>
+            <div className="dashboard-user-zone">
+                <header className="bienvenue-user-header">
+                <h2>Bienvenue,  {user?.prenom} {user?.nom} </h2>
                 <p>
                     Explore les métiers, découvre les formations
                     et construis ton projet d'orientation.
                 </p>
-            </section>
+            </header>
 
             {/* Zone centrale */}
-            <section className="dashboard-main-content">
-                <div className="dashboard-card">
+            <section className="dashboard-user-content">
+                <div className="dashboard-user-card">
                     <h1> {rubriqueChoisie?.titre} </h1>
                     
                     { rubriqueActive === "Accueils" && <AccueilUser/>}
@@ -90,8 +96,10 @@ function DashboardUser() {
                 </div>
             </section>
 
+            </div>
+            
             <button
-                    className="toggle-sidebar"
+                    className="toggle-user-sidebar"
                     onClick={() => setSidebarOuverte(!sidebarOuverte)}
                     aria-label="Afficher ou masquer le menu"
                 >

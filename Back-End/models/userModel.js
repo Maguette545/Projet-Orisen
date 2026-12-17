@@ -43,16 +43,23 @@ const updateUtilisateur = async (idUttilisateur, utilisateur) =>{
                 SET nom = ?,
                     prenom = ?,
                     email = ?,
-                    motDePasse = ?
                     WHERE idUtilisateur = ?`,
        [ utilisateur.nom, 
         utilisateur.prenom,
         utilisateur.email,
-        utilisateur.motDePasse,
         idUttilisateur ])
 
         return result;  
 }
+//UPDATE PASSWORD USER
+const updatePassWord = async ( connection, idUtilisateur, nouveauMotDePasse ) => {
+    const motDePasseHash = await bcrypt.hash( nouveauMotDePasse, 10 );
+
+    const [result] = await connection.query( `UPDATE utilisateur
+         SET motDePasse = ? WHERE idUtilisateur = ?`, [motDePasseHash, idUtilisateur] );
+
+    return result.affectedRows;
+};
 
 //supprimer un utilisateur
 const deleteUser = async (idUttilisateur) =>{
@@ -67,4 +74,4 @@ module.exports = {createUser,
                 findUtilisateurByID, 
                 getAllUtilisateur,
                 updateUtilisateur,
-                deleteUser}
+                deleteUser, updatePassWord}

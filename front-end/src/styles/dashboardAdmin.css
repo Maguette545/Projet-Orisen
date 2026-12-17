@@ -1,418 +1,289 @@
 
-/* ==================================================
-   1. STRUCTURE GÉNÉRALE
-   ================================================== */
+/* =================================
+   VARIABLES DE COULEURS
+================================= */
 
 .dashboard-admin {
-    /* Couleurs principales de la charte graphique */
-    --couleur-principale: #172554;        /* Bleu nuit */
-    --couleur-secondaire: #0891B2;        /* Turquoise */
-    --couleur-fond: #F0FDFA;              /* Fond clair */
-    --couleur-accent: #F59E0B;            /* Orange */
+    --couleur-principale: #172554;
+    --couleur-secondaire: #0891B2;
+    --couleur-fond: #F0FDFA;
+    --couleur-accent: #F59E0B;
 
-    /* Couleurs complémentaires */
     --couleur-secondaire-hover: #F59E0B;
     --couleur-texte: #172554;
     --couleur-texte-clair: #F0FDFA;
-}
-.dashboard-admin *,
-.dashboard-admin *::before,
-.dashboard-admin *::after {
-    box-sizing: border-box;
-}
 
-
-/* ==================================================
-   2. EN-TÊTE
-   ================================================== */
-
-.dashboard-admin .dashboard-header {
-    position: fixed;
-    top: 0;
-    right: 0;
-    left: 260px;
-    height: 75px;
-    padding: 0 35px;
+    --largeur-sidebar: 260px;
+    --largeur-sidebar-fermee: 75px;
+    --hauteur-header: 85px;
 
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
-
-    background-color: #F0FDFA;
-    box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
-    z-index: 30;
-
-    transition: left 0.3s ease;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: Arial, sans-serif;
 }
 
-.dashboard-admin .dashboard-header h1 {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+/* =================================
+   BARRE LATÉRALE
+================================= */
 
-    margin: 0;
-    font-size: 30px;
-    font-weight: 750;
-    color: var(--couleur-principale);
-    white-space: nowrap;
-}
-
-.dashboard-admin .header-icon {
-    color: var(--couleur-accent);
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-/* ==================================================
-   3. BARRE LATÉRALE
-   ================================================== */
-
-.dashboard-admin .sidebar-container {
+.sidebar-container {
     position: fixed;
     top: 0;
-    bottom: 0;
     left: 0;
-
-    width: 260px;
+    width: var(--largeur-sidebar);
     height: 100vh;
-    padding: 20px 16px;
-
     display: flex;
     flex-direction: column;
-
-    background-color: var(--couleur-principale);
-    z-index: 40;
-
+    background: var(--couleur-principale);
+    color: var(--couleur-texte-clair);
+    z-index: 100;
     overflow: hidden;
-    transition: transform 0.3s ease;
+    transition: width 0.3s ease;
 }
-/* Liste des rubriques */
 
-.dashboard-admin .sidebar-items {
-    flex: 1;
-    min-height: 0;
+.dashboard-logo {
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
 
+.dashboard-logo img {
+    max-width: 145px;
+    max-height: 75px;
+    object-fit: contain;
+}
+
+/* Navigation */
+
+.sidebar-items {
     display: flex;
     flex-direction: column;
     gap: 8px;
-
+    padding: 15px 12px;
+    flex: 1;
     overflow-y: auto;
-    overflow-x: hidden;
-
-    padding-right: 5px;
-    padding-bottom: 10px;
 }
-/* Les rubriques sont des boutons de navigation */
-.dashboard-admin .sidebar-item {
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
     border: none;
+    border-radius: 8px;
     background: transparent;
+    color: var(--couleur-texte-clair);
+    font-size: 14px;
     text-align: left;
-    font-family: inherit;
-}
-
-/* Rubrique actuellement sélectionnée */
-.dashboard-admin .sidebar-item.active {
-    background-color: var(--couleur-secondaire);
-    color: var(--couleur-texte-clair);
-}
-
-/* Titre de la zone centrale */
-.dashboard-admin .dashboard-card h2 {
-    margin: 0 0 20px;
-    color: var(--couleur-principale);
-    font-size: 24px;
-}
-
-.dashboard-admin .dashboard-card p {
-    color: var(--couleur-texte);
-    line-height: 1.6;
-}
-
-/* Logo */
-
-.dashboard-admin .dashboard-logo {
-    height: 130px;
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-bottom: 15px;
-}
-
-.dashboard-admin .dashboard-logo img {
-    display: block;
-    width: 190px;
-    max-width: 100%;
-    max-height: 125px;
-    border-radius: 100%;
-    object-fit: contain;
-}
-.dashboard-admin .table-container {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.dashboard-admin .users-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-  background-color: #fff;
-}
-
-.dashboard-admin .users-table th,
-.dashboard-admin .users-table td {
-  padding: 14px 16px;
-  text-align: left;
-  border: 1px solid #ddd;
-}
-
-.dashboard-admin .users-table th {
-  background-color: #f3f6f8;
-  font-weight: 600;
-}
-
-.dashboard-admin .users-table tbody tr:nth-child(even) {
-  background-color: #f8fafc;
-}
-
-/* Barre de défilement */
-
-.dashboard-admin .sidebar-items::-webkit-scrollbar {
-    width: 5px;
-}
-
-.dashboard-admin .sidebar-items::-webkit-scrollbar-thumb {
-    background-color: #65738b;
-    border-radius: 10px;
-}
-
-.dashboard-admin .sidebar-items::-webkit-scrollbar-track {
-    background-color: transparent;
-}
-
-/* Chaque rubrique */
-
-.dashboard-admin .sidebar-item {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-
-    flex-shrink: 0;
-    padding: 13px 12px;
-
-    border-radius: 8px;
-    color: var(--couleur-texte-clair);
-
+    white-space: nowrap;
     cursor: pointer;
-    transition: background-color 0.25s, color 0.25s;
+    transition: all 0.25s ease;
 }
 
-.dashboard-admin .sidebar-item:hover {
-    background-color: rgba(255, 255, 255, 0.10);
-    color: var(--couleur-secondaire-hover);
+.sidebar-item:hover {
+    background: var(--couleur-secondaire);
+    color: var(--couleur-texte-clair);
 }
 
-.dashboard-admin .sidebar-icon {
-    flex-shrink: 0;
-}
-
-.dashboard-admin .rubrique {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.4;
-}
-
-/* Bouton Déconnexion */
-
-.dashboard-admin .logout-button {
-    display: block;
-    width: 100%;
-    flex-shrink: 0;
-
-    margin-top: 12px;
-    padding: 13px;
-
-    border: 2px solid var(--couleur-secondaire);
-    border-radius: 8px;
-
-    background-color: transparent;
-    color: #ffffff;
-
-    font-size: 14px;
+.sidebar-item.active {
+    background: var(--couleur-secondaire);
+    color: var(--couleur-texte-clair);
     font-weight: 600;
-
-    cursor: pointer;
-    transition: background-color 0.25s, color 0.25s;
+    border-left: 4px solid var(--couleur-accent);
 }
 
-.dashboard-admin .logout-button:hover {
-    background-color: var(--couleur-secondaire);
-    color: var(--couleur-principale);
+.sidebar-icon {
+    flex-shrink: 0;
 }
 
-
-/* ==================================================
-   4. ZONE CENTRALE
-   ================================================== */
-
-.dashboard-admin .dashboard-main-content {
-    min-height: 100vh;
-    margin-left: 260px;
-
-    padding: 110px 35px 35px;
-
-    transition: margin-left 0.3s ease;
+.rubrique {
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.dashboard-admin .dashboard-card {
-    min-height: 500px;
-    padding: 25px;
+/* Déconnexion */
 
-    background-color: #F0FDFA;
-    border-radius: 12px;
-    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
-}
-
-
-/* ==================================================
-   5. BOUTON POUR MASQUER / AFFICHER LE MENU
-   ================================================== */
-
-.dashboard-admin .toggle-sidebar {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-
-    width: 45px;
-    height: 45px;
-
+.logout-button {
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 15px 12px 20px;
+    padding: 12px;
+    border: 1px solid var(--couleur-accent);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--couleur-accent);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
 
+.logout-button:hover {
+    background: var(--couleur-accent);
+    color: var(--couleur-principale);
+}
+
+/* =================================
+   EN-TÊTE
+================================= */
+
+.dashboard-header {
+    position: fixed;
+    top: 0;
+    left: var(--largeur-sidebar);
+    width: calc(100% - var(--largeur-sidebar));
+    height: var(--hauteur-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    box-sizing: border-box;
+    background: var(--couleur-principale);
+    color: var(--couleur-texte-clair);
+    z-index: 90;
+    transition: left 0.3s ease, width 0.3s ease;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--couleur-texte-clair);
+}
+
+.header-icon {
+    color: var(--couleur-accent);
+}
+
+/* =================================
+   CONTENU CENTRAL
+================================= */
+
+.dashboard-main-content {
+    margin-left: var(--largeur-sidebar);
+    margin-top: var(--hauteur-header);
+    width: calc(100% - var(--largeur-sidebar));
+    height: calc(100vh - var(--hauteur-header));
+    padding: 25px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+.dashboard-card {
+    width: 100%;
+    min-height: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #DCE9EB;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(23, 37, 84, 0.06);
+}
+
+.dashboard-card > h1 {
+    margin: 0 0 25px;
+    color: var(--couleur-principale);
+    font-size: 23px;
+    font-weight: 600;
+}
+
+/* =================================
+   BOUTON SIDEBAR
+================================= */
+
+.toggle-sidebar {
+    position: fixed;
+    top: 28px;
+    left: 240px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     border: none;
     border-radius: 50%;
-
-    background-color: var(--couleur-principale);
-    color: #ffffff;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-
-    cursor: pointer;
-    z-index: 100;
-
-    transition: background-color 0.25s, transform 0.25s;
-}
-
-.dashboard-admin .toggle-sidebar:hover {
-    background-color: var(--couleur-secondaire);
+    background: var(--couleur-accent);
     color: var(--couleur-principale);
-    transform: scale(1.05);
+    cursor: pointer;
+    z-index: 120;
+    transition: left 0.3s ease;
 }
 
-
-/* ==================================================
-   6. MENU FERMÉ
-   ================================================== */
+/* =================================
+   SIDEBAR FERMÉE
+================================= */
 
 .dashboard-admin.sidebar-fermee .sidebar-container {
-    transform: translateX(-100%);
+    width: var(--largeur-sidebar-fermee);
+}
+
+.dashboard-admin.sidebar-fermee .dashboard-logo img {
+    max-width: 45px;
+}
+
+.dashboard-admin.sidebar-fermee .sidebar-item {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.dashboard-admin.sidebar-fermee .rubrique {
+    display: none;
+}
+
+.dashboard-admin.sidebar-fermee .logout-button {
+    font-size: 0;
+    padding: 12px 0;
 }
 
 .dashboard-admin.sidebar-fermee .dashboard-header {
-    left: 0;
+    left: var(--largeur-sidebar-fermee);
+    width: calc(100% - var(--largeur-sidebar-fermee));
 }
 
 .dashboard-admin.sidebar-fermee .dashboard-main-content {
-    margin-left: 0;
+    margin-left: var(--largeur-sidebar-fermee);
+    width: calc(100% - var(--largeur-sidebar-fermee));
 }
 
+.dashboard-admin.sidebar-fermee .toggle-sidebar {
+    left: 55px;
+}
 
-/* ==================================================
-   7. TABLETTES
-   ================================================== */
+/* =================================
+   RESPONSIVE
+================================= */
 
 @media screen and (max-width: 768px) {
-    .dashboard-admin .sidebar-container {
-        width: 230px;
+    .dashboard-admin {
+        --largeur-sidebar: 75px;
     }
 
-    .dashboard-admin .dashboard-header {
-        left: 230px;
-        padding: 0 20px;
-    }
-
-    .dashboard-admin .dashboard-header h1 {
-        font-size: 19px;
-    }
-
-    .dashboard-admin .dashboard-main-content {
-        margin-left: 230px;
-        padding: 100px 20px 25px;
-    }
-
-    .dashboard-admin .dashboard-logo img {
-        width: 175px;
-    }
-
-    .dashboard-admin .rubrique {
-        font-size: 13px;
-    }
-
-    .dashboard-admin.sidebar-fermee .dashboard-header {
-        left: 0;
-    }
-
-    .dashboard-admin.sidebar-fermee .dashboard-main-content {
-        margin-left: 0;
-    }
-}
-
-
-/* ==================================================
-   8. TÉLÉPHONES
-   ================================================== */
-
-@media screen and (max-width: 520px) {
-    .dashboard-admin .sidebar-container {
-        width: 260px;
-    }
-
-    .dashboard-admin .dashboard-header {
-        left: 260px;
-        height: 65px;
+    .dashboard-header {
         padding: 0 15px;
     }
 
-    .dashboard-admin .dashboard-header h1 {
-        font-size: 16px;
+    .dashboard-header h1 {
+        font-size: 17px;
     }
 
-    .dashboard-admin .dashboard-main-content {
-        margin-left: 260px;
-        padding: 85px 12px 20px;
-    }
-
-    .dashboard-admin .dashboard-card {
+    .dashboard-main-content {
         padding: 15px;
     }
 
-    .dashboard-admin .toggle-sidebar {
-        right: 15px;
-        bottom: 15px;
-        width: 45px;
-        height: 45px;
+    .dashboard-card {
+        padding: 15px;
     }
 
-    .dashboard-admin.sidebar-fermee .dashboard-header {
-        left: 0;
-    }
-
-    .dashboard-admin.sidebar-fermee .dashboard-main-content {
-        margin-left: 0;
+    .toggle-sidebar {
+        left: 55px;
     }
 }

@@ -35,6 +35,11 @@ function Login() {
             if (response.data.token) {
 
             localStorage.setItem("token", response.data.token);
+            
+            localStorage.setItem( "user", JSON.stringify(response.data.User) );
+
+console.log("Informations utilisateur :", response.data.user);
+
               connexionReussie = true
 
             if (route.role === "admin") {

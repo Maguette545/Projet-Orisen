@@ -23,6 +23,7 @@ router.post('/connexion/etablissement', authentification.loginE);
 
 //reinitiale mot de passe
 router.post('/passWord/oublie', reinitialise.motDePasseOublie)
+router.post('/passWord/reinitialiser', reinitialise.reinitialiserMotDePasse );
 
 // Users
 router.post('/newUser', userController.createUser)
