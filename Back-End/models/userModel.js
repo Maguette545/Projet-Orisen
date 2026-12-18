@@ -1,5 +1,5 @@
 const express = require('express')
-
+const bcrypt = require("bcrypt");
 const db = require('../config/connection')
 
 //creation d'un utilisateur
@@ -60,6 +60,16 @@ const updatePassWord = async ( connection, idUtilisateur, nouveauMotDePasse ) =>
 
     return result.affectedRows;
 };
+const findMotDePasseByID = async (idUtilisateur) => {
+    const [result] = await db.query(
+        `SELECT motDePasse
+         FROM utilisateur
+         WHERE idUtilisateur = ?`,
+        [idUtilisateur]
+    );
+
+    return result[0];
+};
 
 //supprimer un utilisateur
 const deleteUser = async (idUttilisateur) =>{
@@ -73,5 +83,6 @@ module.exports = {createUser,
                 findUtilisateurByEmail,
                 findUtilisateurByID, 
                 getAllUtilisateur,
-                updateUtilisateur,
-                deleteUser, updatePassWord}
+                updateUtilisateur, deleteUser, 
+                
+                updatePassWord, findMotDePasseByID}

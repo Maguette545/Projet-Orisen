@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react"
 import logo from "../images/logoB.jpeg"
-import { LuHouse, LuUserRound, LuHeart, LuChevronRight, LuMenu } from 'react-icons/lu';
+import { LuHouse, LuUserRound, LuHeart, LuChevronRight, LuMenu, LuLockKeyhole } from 'react-icons/lu';
 import AccueilUser from "./rubriqueUser/AccueilUser";
 import ProfilUtilisateur from "./rubriqueUser/profilUser"
+import SecuriteUtilisateur from "./rubriqueUser/changerMotDePasse";
 import "../styles/dashboardUser.css"
 
 
@@ -24,6 +25,7 @@ function DashboardUser() {
         { id : "Accueils", titre : " Accueil", Icone : LuHouse },
         { id : "ProfilUtilisateur", titre : " Mon profil", Icone : LuUserRound },
         { id : "FavoriUser", titre : " Mes favoris", Icone : LuHeart },
+        { id : "securiteUser", titre : " Changer le mot de passe", Icone : LuLockKeyhole },
     ]
 
     const rubriqueChoisie = rubriques.find(
@@ -92,6 +94,7 @@ function DashboardUser() {
                     
                     { rubriqueActive === "Accueils" && <AccueilUser/>}
                     { rubriqueActive === "ProfilUtilisateur" && <ProfilUtilisateur/>}
+                    { rubriqueActive === "securiteUser" && <SecuriteUtilisateur/>}
 
                 </div>
             </section>

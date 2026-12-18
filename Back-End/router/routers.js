@@ -11,7 +11,7 @@ const authentification = require("../controllers/Authen")
 const admin =require('../config/IDadmin')
 const {verifieUserID, isAdmin, verifyComptPropriete, isEtablis, verifyComptProprieteE} = require("../middleware/autorisation")
 
-const reinitialise = require("../controllers/reinitialisationController")
+const passwordController = require("../controllers/reinitialisationController")
 const upload = require("../middleware/upload")
 
 
@@ -21,9 +21,16 @@ router.post('/connexion/admin', admin.loginAdmin)
 router.post('/connexion/utilisateur', authentification.login);
 router.post('/connexion/etablissement', authentification.loginE);
 
-//reinitiale mot de passe
-router.post('/passWord/oublie', reinitialise.motDePasseOublie)
-router.post('/passWord/reinitialiser', reinitialise.reinitialiserMotDePasse );
+
+// Demander un lien de réinitialisation
+router.post("/passWord-oublie", passwordController.motDePasseOublie);
+
+// Changer le mot de passe (utilisateur connecté)
+router.post("/password-changer",verifieUserID, passwordController.changerMotDePasse);
+
+// Réinitialiser le mot de passe avec le jeton
+router.post("/passWord-reinitialiser", passwordController.reinitialiserMotDePasse);
+
 
 // Users
 router.post('/newUser', userController.createUser)

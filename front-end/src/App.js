@@ -13,6 +13,8 @@ import SignUpEtablis from "./composants/HomePages/signUpEtablis";
 import Dashboardadmin from './Dashboard/dashboardAdmin'
 import DashboardEtablis from "./Dashboard/dashboardEtablis";
 import DashboardUser from "./Dashboard/dashboardUsers";
+import MotDePasseOublie from "./composants/motDePasseOublie";
+import ReinitialisePassWord from "./composants/réinitialisePassword";
 
 import { BrowserRouter, Route, Routes, Outlet } from "react-router-dom";
 
@@ -44,6 +46,8 @@ function App() {
               <Route path='/signUp' element={<SignUp/>} />
               <Route path='/signal' element={<Signal/>} />
               <Route path='/signUpEtablis' element={<SignUpEtablis/>} />
+              <Route path='/motDePasseOublie' element={<MotDePasseOublie/>} />
+              <Route path='/réinitialisePassword' element={<ReinitialisePassWord/>} />
             </Route>
 
             <Route path='/dashboardAdmin' element={<Dashboardadmin/>} />

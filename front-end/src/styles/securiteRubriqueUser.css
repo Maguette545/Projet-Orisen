@@ -1,0 +1,192 @@
+/* ==============================
+   SECURITE UTILISATEUR
+============================== */
+
+.securite-user {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.securite-entete {
+    width: 100%;
+}
+
+.securite-informations {
+    width: 100%;
+    max-width: 850px;
+    background: #ffffff;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(23, 37, 84, 0.05);
+    box-sizing: border-box;
+}
+
+.securite-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.securite-titre h3 {
+    color: #172554;
+    font-size: 19px;
+    font-weight: 650;
+    margin: 0;
+}
+
+/* Boutons */
+
+.securite-titre button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #0891b2;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.securite-titre button:hover {
+    background: #172554;
+}
+
+.securite-titre button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.securite-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.securite-actions button:first-child {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.securite-actions button:first-child:hover {
+    background: #cbd5e1;
+}
+
+.securite-actions button:last-child {
+    background: #0891b2;
+    color: white;
+}
+
+/* Champs */
+
+.securite-champs {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 25px;
+}
+
+.securite-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.securite-champ label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.securite-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #64748b;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+.securite-input:focus-within {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+}
+
+.securite-input svg {
+    flex-shrink: 0;
+    color: #0891b2;
+}
+
+.securite-input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #172554;
+    font-size: 14px;
+}
+
+.securite-input input[readonly] {
+    cursor: default;
+}
+
+/* Messages */
+
+.message-succes {
+    color: #15803d;
+    background: #dcfce7;
+    padding: 12px 15px;
+    border-radius: 7px;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.message-erreur {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 12px 15px;
+    border-radius: 7px;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+/* Responsive */
+
+@media screen and (max-width: 650px) {
+    .securite-user {
+        padding: 15px;
+    }
+
+    .securite-informations {
+        padding: 18px;
+    }
+
+    .securite-titre {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .securite-actions {
+        width: 100%;
+    }
+
+    .securite-actions button {
+        flex: 1;
+    }
+}

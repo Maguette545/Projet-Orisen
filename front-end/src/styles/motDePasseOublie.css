@@ -1,0 +1,119 @@
+.motdepasse-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: #F0FDFA;
+    box-sizing: border-box;
+}
+
+.motdepasse-carte {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(23, 37, 84, 0.08);
+    box-sizing: border-box;
+}
+
+.motdepasse-icone {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    color: #0891B2;
+    background: #cffafe;
+}
+
+.motdepasse-carte h2 {
+    text-align: center;
+    color: #172554;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.motdepasse-description {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.motdepasse-carte form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.motdepasse-carte label {
+    color: #172554;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.motdepasse-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    min-height: 48px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.motdepasse-input:focus-within {
+    border-color: #0891B2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+}
+
+.motdepasse-input svg {
+    color: #0891B2;
+}
+
+.motdepasse-input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.motdepasse-carte form button {
+    min-height: 47px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 7px;
+    background: #172554;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.motdepasse-carte form button:hover {
+    background: #0891B2;
+}
+
+.motdepasse-carte form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.motdepasse-retour {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 23px;
+    color: #0891B2;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.motdepasse-retour:hover {
+    color: #172554;
+}

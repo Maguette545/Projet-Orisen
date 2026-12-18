@@ -1,7 +1,7 @@
 import Form from 'react-bootstrap/Form';
 import '../../styles/login.css'
 import { useState } from 'react';
-import { useNavigate} from 'react-router-dom'
+import { useNavigate, Link} from 'react-router-dom'
 import axios from 'axios'
 
 function Login() {
@@ -95,9 +95,9 @@ console.log("Informations utilisateur :", response.data.user);
         <button type="submit" className="login-submit">
           Se connecter
         </button>
-        <button className="login-forgot" type="button">
+        <Link to='/motDePasseOublie'  className="login-forgot" >
           Mot de passe oublié ?
-        </button>
+        </Link>
       </div>
     </Form>
   </div>

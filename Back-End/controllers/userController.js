@@ -119,9 +119,61 @@ const deleteUser = async (req, res) =>{
 }
 
 
+const changerMotDePasse = async (req, res) => {
+    let connection;
+
+    try {
+        const { ancienMotDePasse, nouveauMotDePasse } = req.body;
+
+        // Vérifier les champs
+        if (!ancienMotDePasse || !nouveauMotDePasse) {
+            return res.status(400).json({
+                message: "Tous les champs sont obligatoires"
+            });
+        }
+
+        // Récupérer l'identifiant depuis le middleware JWT
+        const idUtilisateur = req.userId;
+
+        // Récupérer le hash actuel
+        const utilisateur = await userModel.findMotDePasseByID(idUtilisateur);
+
+        if (!utilisateur) {
+            return res.status(404).json({
+                message: "Utilisateur introuvable"
+            });
+        }
+
+        // Vérifier l'ancien mot de passe
+        const motDePasseValide = await bcrypt.compare(
+            ancienMotDePasse,
+            utilisateur.motDePasse
+        );
+
+        if (!motDePasseValide) {
+            return res.status(400).json({message: "L'ancien mot de passe est incorrect" });
+        }
+
+        // Ouvrir une connexion pour la modification
+        connection = await db.getConnection();
+
+        const resultat = await userModel.updatePassWord( connection, idUtilisateur, nouveauMotDePasse );
+
+        if (resultat !== 1) { throw new Error("La modification du mot de passe a échoué"); }
+
+        return res.status(200).json({ message: "Votre mot de passe a été modifié avec succès"});
+
+    } catch (error) {
+        console.error("Erreur changement mot de passe :", error);
+        return res.status(500).json({ message: "Une erreur est survenue lors du changement de mot de passe" });
+
+    } finally {
+        if (connection) { connection.release(); }
+    }
+};
 
 
 module.exports = {
     createUser, getAllUtilisateur,
-    findUtilisateurByID, findutilisateurByEmail, updateUtilisateur, deleteUser
+    findUtilisateurByID, findutilisateurByEmail, updateUtilisateur, deleteUser, changerMotDePasse
 }
