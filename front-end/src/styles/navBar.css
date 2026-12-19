@@ -1,5 +1,22 @@
 
-/* HEADER ORISEN */
+/* =========================================
+   COULEURS ORISEN
+========================================= */
+
+:root {
+    --couleur-principale: #172554;
+    --couleur-secondaire: #0891B2;
+    --couleur-fond: #F0FDFA;
+    --couleur-accent: #F59E0B;
+
+    --couleur-secondaire-hover: #F59E0B;
+    --couleur-texte: #172554;
+    --couleur-texte-clair: #F0FDFA;
+}
+
+/* =========================================
+   HEADER ORISEN
+========================================= */
 
 .orisen-header {
     position: sticky;
@@ -11,7 +28,9 @@
     box-shadow: 0 5px 22px rgba(23, 37, 84, 0.07);
 }
 
- /*  PREMIÈRE BARRE  */
+/* =========================================
+   PREMIÈRE BARRE
+========================================= */
 
 .orisen-topbar {
     min-height: 30px;
@@ -41,13 +60,21 @@
 
 .orisen-brand h1 {
     margin: 0;
-    color: #F59E0B;
+    color: var(--couleur-accent);
     font-size: 28px;
     font-weight: 800;
     letter-spacing: -1px;
 }
 
-/* RECHERCHE */
+/* =========================================
+   RECHERCHE
+========================================= */
+
+.orisen-search-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+}
 
 .orisen-search {
     display: flex;
@@ -56,7 +83,8 @@
     width: 100%;
     height: 50px;
     padding: 0 18px;
-    border: 2px solid #0891b2;
+    box-sizing: border-box;
+    border: 2px solid var(--couleur-secondaire);
     border-radius: 15px;
     background: #f8fafc;
     color: #09667e;
@@ -64,12 +92,12 @@
 }
 
 .orisen-search:hover {
-    border-color: #0891b2;
+    border-color: var(--couleur-secondaire);
 }
 
 .orisen-search:focus-within {
     background: #ffffff;
-    border-color: #0891b2;
+    border-color: var(--couleur-secondaire);
     box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.10);
 }
 
@@ -78,7 +106,7 @@
     border: none;
     outline: none;
     background: transparent;
-    color: #172554;
+    color: var(--couleur-texte);
     font-size: 14px;
 }
 
@@ -86,7 +114,9 @@
     color: #728baf;
 }
 
-/* BOUTONS */
+/* =========================================
+   BOUTONS INSCRIPTION ET CONNEXION
+========================================= */
 
 .orisen-auth {
     display: flex;
@@ -110,51 +140,91 @@
 }
 
 .orisen-signup {
-    color: #172554;
+    color: var(--couleur-principale);
     background: #ffffff;
-    border: 2px solid #F59E0B
+    border: 2px solid var(--couleur-accent);
 }
 
 .orisen-signup:hover {
-    background: #f0fdff;
-    border-color: #0891b2;
-    color: #0891b2;
+    background: var(--couleur-fond);
+    border-color: var(--couleur-secondaire);
+    color: var(--couleur-secondaire);
     transform: translateY(-2px);
 }
 
 .orisen-login {
     color: #ffffff;
-    background: #172554;
-    border: 2px solid #0891b2;
+    background: var(--couleur-principale);
+    border: 2px solid var(--couleur-secondaire);
     box-shadow: 0 4px 10px rgba(23, 37, 84, 0.12);
 }
 
 .orisen-login:hover {
-    background: #0891b2;
-    border-color: #0891b2;
+    background: var(--couleur-secondaire);
+    border-color: var(--couleur-secondaire);
     transform: translateY(-2px);
     box-shadow: 0 6px 15px rgba(8, 145, 178, 0.20);
 }
 
-/* =================================
+/* =========================================
+   BOUTON DECONNEXION
+========================================= */
+
+.orisen-deconnecte {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.logout-user-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 0 22px;
+    border: 2px solid var(--couleur-secondaire);
+    border-radius: 12px;
+    background: var(--couleur-principale);
+    color: var(--couleur-texte-clair);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-user-button:hover {
+    background: var(--couleur-secondaire);
+    border-color: var(--couleur-accent);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(8, 145, 178, 0.20);
+}
+
+.logout-user-button:active {
+    transform: translateY(0);
+}
+
+/* =========================================
    DEUXIÈME BARRE DE NAVIGATION
-================================= */
+========================================= */
 
 .orisen-navigation {
-    height: 50px;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 50px;
     padding: 0 6%;
-    background: #172554;
-    border-top: 4px solid #0891b2;
+    background: var(--couleur-principale);
+    border-top: 4px solid var(--couleur-secondaire);
+    box-sizing: border-box;
 }
 
 .orisen-navigation a {
     position: relative;
     display: flex;
     align-items: center;
+    justify-content: center;
     height: 50px;
     color: #e2e8f0;
     font-size: 17px;
@@ -163,14 +233,14 @@
     transition: color 0.25s ease;
 }
 
-.orisen-navigation a::after {
+.orisen-navigation a:not(.orisen-user-icon)::after {
     content: "";
     position: absolute;
     bottom: 0;
     left: 50%;
     width: 0;
     height: 3px;
-    background: #F59E0B;
+    background: var(--couleur-accent);
     border-radius: 5px 5px 0 0;
     transform: translateX(-50%);
     transition: width 0.3s ease;
@@ -180,29 +250,127 @@
     color: #ffffff;
 }
 
-/* Rubrique active */
-.orisen-navigation a.active {
-    color: #F59E0B;
-    font-weight: 700;
-}
-
-.orisen-navigation a:hover::after {
+.orisen-navigation a:not(.orisen-user-icon):hover::after {
     width: 100%;
 }
 
-/* =================================
-   RESPONSIVE
-================================= */
+/* RUBRIQUE ACTIVE */
+
+.orisen-navigation a.active:not(.orisen-user-icon) {
+    color: var(--couleur-accent);
+    font-weight: 700;
+}
+
+.orisen-navigation a.active:not(.orisen-user-icon)::after {
+    width: 100%;
+}
+
+/* =========================================
+   ICÔNE ESPACE UTILISATEUR
+========================================= */
+
+.orisen-navigation .orisen-user-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--couleur-secondaire);
+    border-radius: 50%;
+    color: var(--couleur-accent);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.orisen-navigation {
+    position: relative;
+}
+
+.orisen-navigation .orisen-user-icon {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.orisen-navigation .orisen-user-icon::after {
+    display: none;
+}
+
+.orisen-navigation .orisen-user-icon:hover {
+    background: var(--couleur-secondaire);
+    border-color: var(--couleur-accent);
+    color: #ffffff;
+}
+
+.orisen-navigation .orisen-user-icon.active {
+    background: var(--couleur-secondaire);
+    border-color: var(--couleur-accent);
+    color: #ffffff;
+}
+
+/* =========================================
+   RECHERCHES ET SUGGESTIONS
+========================================= */
+
+.suggestions-recherche {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    padding: 15px;
+    z-index: 1000;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.suggestions-recherche h4 {
+    color: var(--couleur-principale);
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.suggestion-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    color: #263449;
+    text-decoration: none;
+    border-radius: 7px;
+    transition: all 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background: var(--couleur-fond);
+    color: var(--couleur-secondaire);
+}
+
+.suggestion-item span {
+    font-size: 11px;
+    color: var(--couleur-secondaire);
+}
+
+/* =========================================
+   RESPONSIVE : TABLETTES
+========================================= */
 
 @media (max-width: 1000px) {
+
     .orisen-topbar {
         grid-template-columns: 1fr auto;
         gap: 18px;
     }
 
-    .orisen-search {
+    .orisen-search-container {
         grid-column: 1 / -1;
         grid-row: 2;
+        max-width: 100%;
     }
 
     .orisen-navigation {
@@ -216,9 +384,15 @@
     }
 }
 
+/* =========================================
+   RESPONSIVE : MOBILES
+========================================= */
+
 @media (max-width: 600px) {
+
     .orisen-topbar {
         padding: 13px 4%;
+        gap: 12px;
     }
 
     .orisen-brand img {
@@ -241,6 +415,16 @@
         font-size: 12px;
     }
 
+    .logout-user-button {
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .orisen-search {
+        height: 44px;
+    }
+
     .orisen-navigation {
         min-height: 52px;
         gap: 25px;
@@ -251,60 +435,11 @@
         height: 52px;
         font-size: 13px;
     }
+
+    .orisen-navigation .orisen-user-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        min-height: 34px;
+    }
 }
-
-/*  LE CSS DES RECHERCHES  */
-
-.orisen-search-container {
-    position: relative;
-    width: 350px;
-}
-
-.orisen-search input {
-    width: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-size: 14px;
-}
-
-.suggestions-recherche {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    width: 100%;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-    padding: 15px;
-    z-index: 1000;
-    max-height: 350px;
-    overflow-y: auto;
-}
-
-.suggestions-recherche h4 {
-    color: #172554;
-    font-size: 14px;
-    margin: 8px 0;
-}
-
-.suggestion-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px;
-    color: #263449;
-    text-decoration: none;
-    border-radius: 7px;
-}
-
-.suggestion-item:hover {
-    background: #F0FDFA;
-    color: #0891B2;
-}
-
-.suggestion-item span {
-    font-size: 11px;
-    color: #0891B2;
-}
-

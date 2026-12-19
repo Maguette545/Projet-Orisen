@@ -1,19 +1,34 @@
 import { useState, useEffect } from 'react'
 import axios  from 'axios'
+import { useAuth } from '../context/AuthContext'
 import '../styles/navBar.css'
 import logo from "../images/logoB.jpeg"
 import {Search} from 'lucide-react'
-import {NavLink, Link} from 'react-router-dom'
+import { LuUserRound } from 'react-icons/lu'
+import {NavLink, Link, useNavigate} from 'react-router-dom'
 
 
 
 
 
 function Navbar() {
+    const navigate = useNavigate()
+
+    const {user, deconnexion} = useAuth()
+    console.log("Utilisateur dans Navbar :", user);
+    console.log("Utilisateur dans localStorage :", localStorage.getItem("user"));
+console.log("Utilisateur dans le contexte :", user);
+
     const [motRecherche, setMotRecherche] = useState("");
     const [suggestionsMetiers, setSuggestionsMetiers] = useState([]);
     const [suggestionsSecteurs, setSuggestionsSecteurs] = useState([]);
     const [chargementRecherche, setChargementRecherche] = useState(false);
+
+     const handleDeconnexion = () => {
+        deconnexion()
+        navigate("/");
+    };
+
 
     //RECHERCHER UN SECTEUR OU UN METIER
   useEffect(() => {
@@ -142,19 +157,40 @@ function Navbar() {
     )}
 
         </div>
+        {!user &&(
             <div className='orisen-auth'>
                 <Link className='orisen-signup' to="/signUp">S'inscrire</Link>
             
                 <Link className='orisen-login' to="/login">Se Connecter</Link>
             </div>
+        )}
+         {user &&(
+            
+            <div className='orisen-deconnecte'>
+                <button
+                    className="logout-user-button"
+                    onClick={handleDeconnexion}
+                >
+                    Déconnexion
+                </button>
+            </div>
+        )}
         </div>
-        
+   
+         
         <nav className='orisen-navigation'>
             <NavLink to="/" end>Accueil</NavLink>
             <NavLink to="/Secteur">Secteurs & Métiers</NavLink>
             <NavLink to="/Annonce">Anonces & Concours</NavLink>
             <NavLink to="/Etablissement">Etablissements</NavLink>
+           {user &&(
+            <Link to="/dashboardUsers" className='orisen-user-icon'>
+                <LuUserRound size={29}/>
+            </Link>
+           )}
         </nav>
+        
+       
     </header>
        
     </>    

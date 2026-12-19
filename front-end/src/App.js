@@ -1,3 +1,5 @@
+import { AuthProvider } from "./context/AuthContext";
+
 import Footer from "./composants/footer";
 import Navbar from "./composants/navBar";
 
@@ -14,7 +16,7 @@ import Dashboardadmin from './Dashboard/dashboardAdmin'
 import DashboardEtablis from "./Dashboard/dashboardEtablis";
 import DashboardUser from "./Dashboard/dashboardUsers";
 import MotDePasseOublie from "./composants/motDePasseOublie";
-import ReinitialisePassWord from "./composants/réinitialisePassword";
+import ReinitialisePassWord from "./composants/reinitialisePassword";
 
 import { BrowserRouter, Route, Routes, Outlet } from "react-router-dom";
 
@@ -33,6 +35,7 @@ function LayoutPulic() {
 function App() {
   return (
     <div>
+      <AuthProvider>
       <BrowserRouter>
         
           <Routes>
@@ -51,11 +54,12 @@ function App() {
             </Route>
 
             <Route path='/dashboardAdmin' element={<Dashboardadmin/>} />
-            <Route path='/dashboardUsers' element={<DashboardUser/>} />
+            <Route path='/dashboardUsers' element={< DashboardUser/>} />
             <Route path='/dashboardEtablis' element={<DashboardEtablis/>} />
         </Routes>
        
       </BrowserRouter>
+      </AuthProvider>
     </div>
   );
 }

@@ -1,10 +1,14 @@
 import Form from 'react-bootstrap/Form';
 import '../../styles/login.css'
 import { useState } from 'react';
+import { useAuth } from '../../context/AuthContext';
 import { useNavigate, Link} from 'react-router-dom'
 import axios from 'axios'
 
 function Login() {
+
+   const {connexion} = useAuth()
+
   const [email, setEmail] = useState("")
   const [motDePasse, setMotDePasse] = useState("")
   const [erreur, setErreur] = useState("")
@@ -38,7 +42,9 @@ function Login() {
             
             localStorage.setItem( "user", JSON.stringify(response.data.User) );
 
-console.log("Informations utilisateur :", response.data.user);
+            connexion(response.data.User)
+
+console.log("Informations utilisateur :", response.data.User);
 
               connexionReussie = true
 

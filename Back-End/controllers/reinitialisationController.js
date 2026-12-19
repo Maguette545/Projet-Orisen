@@ -136,7 +136,7 @@ const motDePasseOublie = async (req, res) => {
         }
 
         const lienReinitialisation =
-            `${process.env.FRONTEND_URL}/réinitialisePassword${encodeURIComponent(token)}`;
+            `${process.env.FRONTEND_URL}/reinitialisePassword${encodeURIComponent(token)}`;
 
         await transporter.sendMail({
             from: process.env.EMAIL_USER,

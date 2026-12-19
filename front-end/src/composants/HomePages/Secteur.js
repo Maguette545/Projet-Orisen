@@ -2,16 +2,108 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import {Link} from "react-router-dom"
 import "../../styles/secteur.css"
+import { LuHeart } from "react-icons/lu";
 import {Monitor, Stethoscope} from "lucide-react"
 
 
 function Secteur() {
+    const [faviris, setFavoris] = useState([])
     const [secteurs, setSecteurs] = useState([])
     const [secteurOuvert, setSecteurOuvert] = useState(null)
     const [metiers, setMetier] = useState([])
     const [chargement, setChargement] = useState(true)
     const [erreur, setErreur] = useState("")
 
+    const [idUtilisateur, setIdUtilisateur] = useState("")
+    const [idMetier, setIdMetier] = useState("")
+    const [idSecteur, setIdSecteur] = useState("")
+    const [idEtablissement, setIdEtablissement] = useState("")
+
+//CREATION DES FAVORIS
+const donneesFavoris = {idSecteur, idMetier, idEtablissement}
+const CreerFavoris = async () =>{
+        setChargement(true)
+        setErreur("")
+        try {
+            const token = localStorage.getItem("token")
+            console.log("recupere token;", token);
+            if (!token) {
+                alert("Veuillez vous connecter pour ajouter un favori.")
+                return
+            }
+            
+            const response = await axios.post(`http://localhost:8080/api/newFavori`,
+                donneesFavoris,
+                {
+                    headers:{
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            )
+            setFavoris(response.data.favori)
+        } catch (error) {
+            setErreur("Erreur : Favori non ajouter")
+        } finally{
+            setChargement(false)
+        }
+    }
+
+    //SUPPESSION DES FAVORIS
+    const supprimerFavoris = async () =>{
+        setChargement(true)
+        setErreur("")
+        try {
+            const token = localStorage.getItem("token")
+            const response = await axios.delete(`http://localhost:8080/api/delete-favori`,
+                {
+                    data: donneesFavoris,
+                    headers:{
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            )
+            setFavoris(response.data.favori)
+        } catch (error) {
+            setErreur("Erreur : Favori non supprimer")
+        } finally{
+            setChargement(false)
+        }
+    }
+    //POUR LES SECTEURS
+    const estFavoriSecteur = (idSecteur) =>{
+        return faviris.some(
+            (favori) => Number(favori.idSecteur) === (idMetier)
+        )
+    }
+    const gererFavoriSecteur = (secteur) =>{
+        if (estFavoriSecteur(secteur.idSecteur)) {
+            supprimerFavoris({
+                idSecteur: secteur.idSecteur
+            })
+        } else {
+             CreerFavoris({
+                idSecteur: secteur.idSecteur
+            })
+        }
+    }
+
+    //POUR LES METIERS
+    const estFavoriMetier = (idMetier) =>{
+        return faviris.some(
+            (favori) => Number(favori.idMetier) === (idMetier)
+        )
+    }
+    const gererFavoriMetier = (metier) =>{
+        if (estFavoriMetier(metier.idMetier)) {
+            supprimerFavoris({
+                idMetier: metier.idMetier
+            })
+        } else {
+             CreerFavoris({
+                idMetier: metier.idMetier
+            })
+        }
+    }
 
 useEffect(() =>{
     const recupereSecteur = async () =>{
@@ -84,7 +176,6 @@ const obtenirIcone = (nomSecteur) =>{
                     setSecteurOuvert(estOuvert ? null : secteur.idSecteur)
                 }
             > 
-
                  <div className="secteur-icone">
                    {obtenirIcone(secteur.nom)}
                 </div>   
@@ -95,6 +186,23 @@ const obtenirIcone = (nomSecteur) =>{
                         {metierDuSecteur.length}
                         {metierDuSecteur.length > 1 ? " métiers" : " métier"}
                     </span>
+                </div>
+
+                {/* gestion du favori */}
+                <div className="secteur-favori">
+                    <button
+                    type="button"
+                    className={`button-favori ${estFavoriSecteur(secteur.idSecteur) ? "Actif": ""}`}
+                    onClick={(e) =>{
+                        e.stopPropagation() 
+                        gererFavoriSecteur(secteur)
+                    }}
+                     >
+                        <
+                         LuHeart size={20}
+                         fill={estFavoriSecteur(secteur.idSecteur) ? "currentColor": "nono"}
+                        />
+                    </button>
                 </div>
 
                 <span>
@@ -117,7 +225,24 @@ const obtenirIcone = (nomSecteur) =>{
                         <div className="metier-card">
                             <h2> {metier.nom} </h2>
                             <p> {metier.description} </p>
+                         {/* gestion du favori */}
+                            <div className="secteur-favori">
+                                <button
+                                type="button"
+                                className={`button-favori ${estFavoriMetier(metier.idMetier) ? "Actif": ""}`}
+                                onClick={(e) =>{
+                                    e.stopPropagation() 
+                                    gererFavoriSecteur(metier)
+                                }}
+                                >
+                                    <
+                                    LuHeart size={23}
+                                    fill={estFavoriSecteur(metier.idMetier) ? "currentColor": "nono"}
+                                    />
+                                </button>
+                            </div>
                         </div>
+                       
                     </Link>
                      ))
                     )}

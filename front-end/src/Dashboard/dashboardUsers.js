@@ -1,10 +1,11 @@
-import { useNavigate } from "react-router-dom";
+import {Link, useNavigate } from "react-router-dom";
 import { useState } from "react"
 import logo from "../images/logoB.jpeg"
 import { LuHouse, LuUserRound, LuHeart, LuChevronRight, LuMenu, LuLockKeyhole } from 'react-icons/lu';
 import AccueilUser from "./rubriqueUser/AccueilUser";
 import ProfilUtilisateur from "./rubriqueUser/profilUser"
 import SecuriteUtilisateur from "./rubriqueUser/changerMotDePasse";
+import FavoriUser from "./rubriqueUser/favoriUser";
 import "../styles/dashboardUser.css"
 
 
@@ -79,12 +80,21 @@ function DashboardUser() {
             </aside>
 
             <div className="dashboard-user-zone">
-                <header className="bienvenue-user-header">
-                <h2>Bienvenue,  {user?.prenom} {user?.nom} </h2>
+            <header className="bienvenue-user-header">
+                <div>
+                    <h2>Bienvenue,  {user?.prenom} {user?.nom} </h2>
                 <p>
                     Explore les métiers, découvre les formations
                     et construis ton projet d'orientation.
                 </p>
+                </div>
+                
+            <div className='dashboard-user-retour'>    
+                <Link className='dashboard-user-logout' to="/">
+                <LuHouse size={22}/>
+                <span>Retour à l'espace publique</span>
+                </Link>
+            </div>
             </header>
 
             {/* Zone centrale */}
@@ -95,6 +105,8 @@ function DashboardUser() {
                     { rubriqueActive === "Accueils" && <AccueilUser/>}
                     { rubriqueActive === "ProfilUtilisateur" && <ProfilUtilisateur/>}
                     { rubriqueActive === "securiteUser" && <SecuriteUtilisateur/>}
+                    { rubriqueActive === "FavoriUser" && <FavoriUser/>}
+
 
                 </div>
             </section>

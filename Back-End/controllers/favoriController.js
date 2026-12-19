@@ -22,7 +22,7 @@ const getAllFavori = async (req, res) =>{
     try {
         const favoris = await favori.getAllFavori()
 
-        res.status(200).json({message : "Tous les favoris", favori})
+        res.status(200).json({message : "Tous les favoris", favori: favoris})
     } catch (error) {
         res.status(500).json({message : "les favoris non trouvé", error})
         console.log(error);
@@ -48,7 +48,7 @@ const deleteFavori = async (req, res) =>{
     try {
         const {favoriId} = req.params
         const favoriDelete = await favori.deleteFavori(favoriId)
-        res.status(200).json({message : "favori supprimé", favoriDelete})
+        res.status(200).json({message : "favori supprimé", favori: favoriDelete})
     } catch (error) {
         res.status(500).json({message : "Tous les favoris", error})
         console.log(error);
