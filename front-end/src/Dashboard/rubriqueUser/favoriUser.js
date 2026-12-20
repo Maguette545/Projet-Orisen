@@ -1,34 +1,39 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import { LuHeart } from "react-icons/lu";
 
 
 function FavoriUser() {
-    const [favoris, setFavoris] = useState("")
+    const [favoris, setFavoris] = useState([])
     const [idUtilisateur, setIdUtilisateur] = useState("")
     
     const [erreur, setErreur] = useState("")
+    const [message, setMessage] = useState("");
     const [chargement, setChargement] = useState(false)
 
    
-    const supprimerFavoris = async () =>{
+    const supprimerFavoris = async (idFavori) =>{
         setChargement(true)
         setErreur("")
         try {
             const token = localStorage.getItem("token")
-            const response = await axios.delete(`http://localhost:8080/api/delete-favori`,
+
+        console.log("ID envoyé :", idFavori);
+            const response = await axios.delete(`http://localhost:8080/api/delete-favori/${idFavori}`,
                 {
-                    data: {
-                        idSecteur: favoris.idSecteur,
-                        idMetier: favoris.idMetier,
-                        idEtablissement: favoris.idEtablissement
-                    },
                     headers:{
                         Authorization: `Bearer ${token}`
                     }
                 }
             )
-            setFavoris(response.data.favori)
+            if (response.status === 200) {
+            setFavoris(prev =>
+                prev.filter(favori => favori.idFavori !== idFavori)
+            );
+
+            setMessage("Favori supprimé !");
+        }
         } catch (error) {
             setErreur("Erreur : Favori non supprimer")
         } finally{
@@ -42,6 +47,10 @@ function FavoriUser() {
         setErreur("")
         try {
             const token = localStorage.getItem("token")
+            if (!token) {
+                setFavoris([])
+                return
+            }
             const response = await axios.get(`http://localhost:8080/api/Favoris`,
                 {
                     headers:{
@@ -49,89 +58,127 @@ function FavoriUser() {
                     }
                 }
             )
-            setFavoris( Array.isArray(response.data.favori) ? response.data.favori: [])
+           
+          setFavoris( Array.isArray(response.data.allFavori) ? response.data.allFavori: [])
+          
         } catch (error) {
             setErreur("Erreur : Favori non supprimer")
         } finally{
             setChargement(false)
         }
       }
-
+      recupereFavoris()
     }, [])
     
 
-    return(
-        <div className="">
-            
-           { chargement ? (
-            <p> Chargement des faviris </p>
-           ) : erreur ? (
-            <p> {erreur} </p>
-           ) : favoris.length === 0 ? (
-            <p>Aucun favori disponible pour le moment</p>
-           ) : (
-              <div className="favoris-container">
+    
+return (
+    <div className="favoris-page">
 
-    {favoris.map((favori) => (
+        {chargement ? (
+            <p>Chargement des favoris...</p>
+        ) : erreur ? (
+            <p>{erreur}</p>
+        ) : favoris.length === 0 ? (
+            <p>Aucun favori disponible pour le moment.</p>
+        ) : (
+            <div className="favoris-container">
 
-        <div className="favori-card" key={favori.idFavori}>
+                {favoris.map((favori) => (
 
-            {/* Favori : secteur */}
-            {favori.idSecteur && (
-                <div className="favori-informations">
-                    <span className="favori-type">Secteur</span>
+                    <div className="favori-card" key={favori.idFavori}>
 
-                    <h3>{favori.nomSecteur}</h3>
+                        {/* FAVORI SECTEUR */}
+                        {favori.idSecteur && (
+                            <div className="favori-informations">
 
-                    <p>{favori.descriptionSecteur}</p>
-                </div>
-            )}
+                                <span className="favori-type">
+                                    Secteur
+                                </span>
 
-            {/* Favori : métier */}
-            {favori.idMetier && (
-                <div className="favori-informations">
-                    <span className="favori-type">Métier</span>
+                                <h3>{favori.nomSecteur}</h3>
 
-                    <h3>{favori.nomMetier}</h3>
+                                <p>{favori.descriptionSecteur}</p>
 
-                    <p>{favori.descriptionMetier}</p>
+                                <Link
+                                    to="/Secteur"
+                                    className="favori-lien"
+                                >
+                                    Voir le secteur →
+                                </Link>
 
-                    <p>
-                        Secteur associé : {favori.nomSecteur}
-                    </p>
-                </div>
-            )}
+                            </div>
+                        )}
 
-            {/* Favori : établissement */}
-            {favori.idEtablissement && (
-                <div className="favori-informations">
-                    <span className="favori-type">Établissement</span>
+                        {/* FAVORI MÉTIER */}
+                        {favori.idMetier && (
+                            <div className="favori-informations">
 
-                    <h3>{favori.nomEtablissement}</h3>
+                                <span className="favori-type">
+                                    Métier
+                                </span>
 
-                    <p>{favori.descriptionEtablissement}</p>
-                </div>
-            )}
+                                <h3>{favori.nomMetier}</h3>
 
-            {/* Bouton de suppression */}
-            <button
-                type="button"
-                className="favori-supprimer"
-                onClick={() => supprimerFavoris(favori)}
-                disabled={chargement}
-                title="Retirer des favoris"
-            >
-                <LuHeart size={22} fill="currentColor" />
-            </button>
+                                <p>{favori.descriptionMetier}</p>
 
-        </div>
+                                <p>
+                                    Secteur associé : {favori.nomSecteurMetier}
+                                </p>
 
-    ))}
+                                <Link
+                                    to={`/Metier/${favori.idMetier}`}
+                                    className="favori-lien"
+                                >
+                                    Voir le métier →
+                                </Link>
 
-</div>
-           ) }
-        </div>
-    )
+                            </div>
+                        )}
+
+                        {/* FAVORI ÉTABLISSEMENT */}
+                        {favori.idEtablissement && (
+                            <div className="favori-informations">
+
+                                <span className="favori-type">
+                                    Établissement
+                                </span>
+
+                                <h3>{favori.nomEtablissement}</h3>
+
+                                <p>{favori.descriptionEtablissement}</p>
+
+                                <Link
+                                    to={`/Etablissement/${favori.idEtablissement}`}
+                                    className="favori-lien"
+                                >
+                                    Voir l'établissement →
+                                </Link>
+
+                            </div>
+                        )}
+
+                        {/* SUPPRESSION */}
+                        <button
+                            type="button"
+                            className="favori-supprimer"
+                            onClick={() => supprimerFavoris(favori.idFavori)}
+                            disabled={chargement}
+                            title="Retirer des favoris"
+                        >
+                            <LuHeart size={22} fill="currentColor" />
+                        </button>
+
+                    </div>
+
+                ))}
+
+            </div>
+        )}
+
+    </div>
+);
+
 }
 
 

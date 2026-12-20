@@ -372,10 +372,11 @@ function Secteur() {
                 </label>
                 <label className="champ-formulaire">
                     Description
-                    <input
+                    <textarea
                         type="text"
                         value={description}
                     onChange={(e) => setDescription(e.target.value)}
+                        rows={15}
                         required
                     />
                 </label>

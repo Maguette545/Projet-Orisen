@@ -136,26 +136,47 @@
   font-weight: 700;
 }
 
-.dashboard-admin .champ-formulaire {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  color: #18324b;
-  font-size: 14px;
-  font-weight: 600;
+
+.champ-formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #172554;
+    font-weight: 600;
 }
 
-.dashboard-admin .champ-formulaire input,
-.dashboard-admin .champ-formulaire textarea,
-.dashboard-admin .champ-formulaire select {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  outline: none;
-  font-size: 14px;
-  font-weight: 400;
+.champ-formulaire input,
+.champ-formulaire textarea,
+.champ-formulaire select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #263449;
+
+    background: #FFFFFF;
+    border: 1px solid #DCE4EA;
+    border-radius: 8px;
+    outline: none;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.champ-formulaire textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+}
+
+.champ-formulaire input:focus,
+.champ-formulaire textarea:focus,
+.champ-formulaire select:focus {
+    border-color: #0891B2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
 }
 
 .dashboard-admin .form-gestion button {

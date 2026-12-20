@@ -405,46 +405,55 @@ function Metier() {
                 </label>
                 <label className="champ-formulaire">
                     Description
-                    <input
+                    <textarea
                         type="text"
                         value={description}
                     onChange={(e) => setDescription(e.target.value)}
+                        rows={15}
                         required
                     />    
                 </label>
                 <label className="champ-formulaire">
                     Formation
-                    <input
+                    <textarea
                         type="text"
                         value={formation}
                     onChange={(e) => setFormation(e.target.value)}
+                        placeholder="Une formation par ligne"
+                        rows={15}
                         required
                     />
                 </label>
                 <label className="champ-formulaire">
                     Mission
-                    <input
+                    <textarea
                         type="text"
                         value={mission}
                     onChange={(e) => setMission(e.target.value)}
+                        placeholder="Une Mission par ligne"
+                        rows={15}
                         required
                     />
                 </label>
                 <label className="champ-formulaire">
                     Competence
-                    <input
+                    <textarea
                         type="text"
                         value={competence}
                     onChange={(e) => setCompetence(e.target.value)}
+                        placeholder="Une compétence par ligne"
+                        rows={15}
                         required
                     />
                 </label>
                  <label className="champ-formulaire">
                     Debouche
-                    <input
+                    <textarea
                         type="text"
                         value={debouche}
                     onChange={(e) => setDebouche(e.target.value)}
+                        placeholder="Un débouché par ligne"
+                        rows={15}
                         required
                     />
                 </label>

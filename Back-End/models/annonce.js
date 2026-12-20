@@ -57,18 +57,52 @@ const getAllAnnonce = async () => {
     return result;
 };
 
+const getAnnoncesActives = async () => {
+    const [result] = await db.query(`
+        SELECT
+            a.idAnnonce,
+            a.titre,
+            a.contenu,
+            a.dateAjout,
+            a.dateExpire,
+            a.typeAnnonce,
+            a.imageAnnonce,
+            e.nom AS nomEtablissement
+        FROM annonce AS a
+        LEFT JOIN etablissement AS e
+            ON a.idEtablissement = e.idEtablissement
+        WHERE a.dateExpire >= CURDATE()
+        ORDER BY a.dateAjout DESC
+    `);
 
-const updateAnnonce = async (idAnnonce, annonce) =>{
-    const [result] = await db.query(`UPDATE annonce SET titre = ?, dateExpire = ?, 
-             contenu = ?, typeAnnonce = ?, imageAnnonce = ?, idEtablissement = ? WHERE idAnnonce = ? `,
-    [   annonce.titre, annonce.dateExpire, annonce.typeAnnonce || "texte", annonce.imageAnnonce || null,
-        annonce.contenu || null, annonce.idEtablissement, 
+    return result;
+};
+
+const updateAnnonce = async (idAnnonce, annonce) => {
+
+    const [result] = await db.query(`
+        UPDATE annonce
+        SET titre = ?,
+            dateExpire = ?,
+            contenu = ?,
+            typeAnnonce = ?,
+            imageAnnonce = ?,
+            idEtablissement = ?
+        WHERE idAnnonce = ?
+    `, [
+        annonce.titre,
+        annonce.dateExpire,
+        annonce.contenu || null,
+        annonce.typeAnnonce || "texte",
+        annonce.imageAnnonce || null,
+        annonce.idEtablissement ?? null,
         idAnnonce
-    ])
-    console.log("Résultat update", result);
-    
-    return result
-}
+    ]);
+
+    console.log("Résultat update :", result);
+
+    return result;
+};
 
 
 const deleteAnnonce = async (idAnnonce) =>{
@@ -77,5 +111,5 @@ const deleteAnnonce = async (idAnnonce) =>{
 }
 
 
-module.exports = {createAnnonce, findAnnonceById, getAllAnnonce, updateAnnonce, deleteAnnonce}
+module.exports = {createAnnonce, findAnnonceById, getAllAnnonce, updateAnnonce, getAnnoncesActives, deleteAnnonce}
 

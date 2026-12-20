@@ -36,6 +36,25 @@ const getAllAnnonce = async (req, res) =>{
     }
 }
 
+const getAnnoncesActives = async (req, res) => {
+    try {
+        const annonces = await annonce.getAnnoncesActives();
+
+        res.status(200).json({
+            message: "Les annonces actives",
+            allAnnonce: annonces
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "Impossible de récupérer les annonces actives",
+            error
+        });
+    }
+};
+
 //Rechercher une annonce par son ID
 const findAnnonceById = async (req, res) =>{
     try {
@@ -99,5 +118,6 @@ module.exports = {
     getAllAnnonce,
     findAnnonceById,
     updateAnnonce,
+    getAnnoncesActives,
     deleteAnnonce
 }

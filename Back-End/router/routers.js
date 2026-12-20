@@ -58,10 +58,10 @@ router.patch('/update-secteur/:secteurId', isAdmin, secteurController.updateSect
 router.delete('/delete-secteur/:secteurId', isAdmin, secteurController.deleteSecteur)
 
 // Favoris
-router.post('/newFavori', verifieUserID, verifyComptPropriete, favoriController.createFavori)
-router.get('/Favoris', verifieUserID, verifyComptPropriete, favoriController.getAllFavori)
-router.get('/Favori-user/:idUtilisateur', verifieUserID, verifyComptPropriete, favoriController.getFavoriByUser)
-router.delete('/delete-favori/:favoriId',verifieUserID, verifyComptPropriete, favoriController.deleteFavori )
+router.post('/newFavori', verifieUserID, favoriController.createFavori)
+router.get('/Favoris', verifieUserID, favoriController.getAllFavori)
+router.get('/Favori-user/:idUtilisateur', verifieUserID, favoriController.getFavoriByUser)
+router.delete('/delete-favori/:idFavori',verifieUserID, favoriController.deleteFavori )
 
 // Signals
 router.post('/newSignal', signalController.createSignal)
@@ -78,6 +78,7 @@ router.patch('/update-etablisSta/:etablisId', isAdmin, etablisController.updateE
 router.delete('/delete-etablis/:etablisId', isEtablis, verifyComptProprieteE, etablisController.deleteEtablis )
 
 //Annonce
+router.get("/annonces-actives", annonceController.getAnnoncesActives);
 router.get('/annonces', annonceController.getAllAnnonce)
 //creation
 router.post('/newAnnonce', isAdmin, upload.single("imageAnnonce"), annonceController.createAnnonce)

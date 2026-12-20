@@ -1,87 +1,432 @@
+/* =========================================
+   1. IDENTITÉ VISUELLE ORISEN
+========================================= */
 
 .metier-page {
-    background-color: #f7fffd;
+    --couleur-principale: #172554;
+    --couleur-secondaire: #0891B2;
+    --couleur-accent: #F59E0B;
+    --couleur-texte: #263449;
+    --couleur-texte-secondaire: #64748B;
+    --couleur-bordure: #E2E8F0;
+    --couleur-fond: #F5F8FA;
+    --couleur-turquoise-clair: #F0FDFA;
+
+    background: var(--couleur-fond);
     min-height: 100vh;
-    padding: 45px 8%;
-    color: #263449;
+    padding: 50px 8%;
+    color: var(--couleur-texte);
+    box-sizing: border-box;
 }
 
-/* Titre de la page */
-.metier-page > h2 {
-    color: #172554;
-    font-size: 28px;
-    margin-bottom: 30px;
+
+/* =========================================
+   2. TITRE DE LA PAGE
+========================================= */
+
+.metier-page > h3 {
+    color: var(--couleur-principale);
+    font-size: 30px;
+    font-weight: 800;
+
+    margin: 0 0 35px;
     text-align: center;
+    letter-spacing: -0.5px;
 }
 
-/* Carte principale */
-.metier-card {
+
+/* =========================================
+   3. CARTE PRINCIPALE
+========================================= */
+
+.metier-page .metier-card {
     max-width: 950px;
     margin: 0 auto;
-    padding: 40px;
-    background-color: #FFFFFF;
-    border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(23, 37, 84, 0.08);
-    border: 1px solid #DCE9EB;
+    padding: 42px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 30px rgba(23, 37, 84, 0.07);
+
+    box-sizing: border-box;
 }
 
-/* Nom du métier */
-.metier-titre {
-    color: #172554;
-    font-size: 32px;
-    margin-bottom: 35px;
+
+/* =========================================
+   4. NOM DU MÉTIER
+========================================= */
+
+.metier-page .metier-titre {
+    margin: 0 0 30px;
     padding-bottom: 20px;
-    border-bottom: 3px solid #0891B2;
+
+    border-bottom: 2px solid var(--couleur-bordure);
+
+    position: relative;
 }
 
-/* Sections d'informations */
-.metier-section {
+.metier-page .metier-titre h2 {
+    color: var(--couleur-principale);
+    font-size: 32px;
+    font-weight: 800;
+
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.metier-page .metier-titre::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+
+    width: 75px;
+    height: 4px;
+
+    background: var(--couleur-secondaire);
+    border-radius: 5px;
+}
+
+
+/* =========================================
+   5. DESCRIPTION DU MÉTIER
+========================================= */
+
+.metier-page .metier-section {
     margin-bottom: 30px;
-    padding: 20px;
-    background-color: #F8FAFC;
-    border-radius: 10px;
-    border-left: 4px solid #F59E0B;
+    padding: 24px;
+
+    background: #F8FAFC;
+    border: 1px solid var(--couleur-bordure);
+    border-left: 4px solid var(--couleur-accent);
+    border-radius: 12px;
 }
 
-.metier-section h3 {
-    color: #172554;
-    font-size: 19px;
-    margin-bottom: 12px;
+.metier-page .metier-section h3 {
+    color: var(--couleur-principale);
+    font-size: 20px;
+    font-weight: 700;
+
+    margin: 0 0 13px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid var(--couleur-bordure);
 }
 
-.metier-section p {
-    color: #314157;
+.metier-page .metier-section p {
+    color: #40516A;
     font-size: 16px;
     line-height: 1.8;
+
+    margin: 0;
+    white-space: pre-line;
+}
+
+
+/* =========================================
+   6. CARTE DES ACCORDÉONS
+========================================= */
+
+.metier-page .metier-accordeon {
+    margin-bottom: 15px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    transition: box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.metier-page .metier-accordeon:last-child {
+    margin-bottom: 0;
+}
+
+.metier-page .metier-accordeon:hover {
+    border-color: var(--couleur-secondaire);
+
+    box-shadow: 0 4px 15px rgba(23, 37, 84, 0.08);
+}
+
+
+/* =========================================
+   7. TITRE DES ACCORDÉONS
+========================================= */
+
+.metier-page .metier-accordeon-titre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    width: 100%;
+    padding: 20px 24px;
+
+    background: var(--couleur-turquoise-clair);
+    color: var(--couleur-principale);
+
+    border: none;
+    border-left: 4px solid var(--couleur-secondaire);
+
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+
+    cursor: pointer;
+    box-sizing: border-box;
+
+    transition: background 0.3s ease,
+                color 0.3s ease;
+}
+
+
+/* Effet au survol */
+
+.metier-page .metier-accordeon-titre:hover {
+    background: #DFF4F5;
+    color: var(--couleur-secondaire);
+}
+
+
+/* Accordéon ouvert */
+
+.metier-page .metier-accordeon-titre[aria-expanded="true"] {
+    background: var(--couleur-principale);
+    color: #FFFFFF;
+
+    border-left-color: var(--couleur-accent);
+}
+
+
+/* Accessibilité clavier */
+
+.metier-page .metier-accordeon-titre:focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: -3px;
+}
+
+
+/* =========================================
+   8. ICÔNES DES ACCORDÉONS
+========================================= */
+
+.metier-page .metier-accordeon-titre svg {
+    color: var(--couleur-secondaire);
+
+    flex-shrink: 0;
+
+    transition: color 0.3s ease;
+}
+
+.metier-page .metier-accordeon-titre[aria-expanded="true"] svg {
+    color: var(--couleur-accent);
+}
+
+
+/* =========================================
+   9. CONTENU DES ACCORDÉONS
+========================================= */
+
+.metier-page .metier-accordeon-contenu {
+    padding: 22px 28px;
+
+    background: #FFFFFF;
+    border-top: 1px solid var(--couleur-bordure);
+}
+
+
+/* Liste des informations */
+
+.metier-page .metier-accordeon-contenu ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+
+/* Éléments de la liste */
+
+.metier-page .metier-accordeon-contenu li {
+    color: var(--couleur-texte);
+
+    font-size: 18px;
+    line-height: 1.8;
+
+    margin-bottom: 12px;
+    padding-left: 6px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Couleur des puces */
+
+.metier-page .metier-accordeon-contenu li::marker {
+    color: var(--couleur-secondaire);
+    font-size: 18px;
+}
+
+.metier-page .metier-accordeon-contenu li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Aucune information disponible */
+
+.metier-page .metier-accordeon-contenu p {
+    color: var(--couleur-texte-secondaire);
+
+    font-size: 15px;
+    font-style: italic;
+
     margin: 0;
 }
 
-/* Chargement et erreurs */
+
+/* =========================================
+   10. CHARGEMENT ET ERREURS
+========================================= */
+
 .metier-page > p {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px;
+
     text-align: center;
-    color: #64748B;
+    color: var(--couleur-texte-secondaire);
     font-size: 16px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 12px;
 }
 
-/* Responsive */
+
+/* =========================================
+   11. RESPONSIVE - TABLETTES
+========================================= */
+
 @media screen and (max-width: 768px) {
+
     .metier-page {
-        padding: 25px 15px;
+        padding: 35px 4%;
     }
 
-    .metier-card {
-        padding: 20px;
-    }
-
-    .metier-titre {
+    .metier-page > h3 {
         font-size: 25px;
+        margin-bottom: 25px;
     }
 
-    .metier-section {
+    .metier-page .metier-card {
+        padding: 25px;
+    }
+
+    .metier-page .metier-titre {
+        margin-bottom: 25px;
+    }
+
+    .metier-page .metier-titre h2 {
+        font-size: 27px;
+    }
+
+    .metier-page .metier-section {
+        padding: 19px;
+        margin-bottom: 22px;
+    }
+
+    .metier-page .metier-section h3 {
+        font-size: 18px;
+    }
+
+    .metier-page .metier-section p {
+        font-size: 15px;
+    }
+
+    .metier-page .metier-accordeon-titre {
+        padding: 16px 18px;
+        font-size: 16px;
+    }
+
+    .metier-page .metier-accordeon-contenu {
+        padding: 18px 20px;
+    }
+
+    .metier-page .metier-accordeon-contenu li {
+        font-size: 15px;
+    }
+}
+
+
+/* =========================================
+   12. RESPONSIVE - TÉLÉPHONES
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .metier-page {
+        padding: 25px 14px;
+    }
+
+    .metier-page > h3 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .metier-page .metier-card {
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .metier-page .metier-titre {
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .metier-page .metier-titre h2 {
+        font-size: 23px;
+    }
+
+    .metier-page .metier-section {
+        padding: 15px;
+        margin-bottom: 18px;
+    }
+
+    .metier-page .metier-section h3 {
+        font-size: 16px;
+    }
+
+    .metier-page .metier-section p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .metier-page .metier-accordeon {
+        margin-bottom: 12px;
+        border-radius: 9px;
+    }
+
+    .metier-page .metier-accordeon-titre {
+        padding: 14px 12px;
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .metier-page .metier-accordeon-contenu {
         padding: 15px;
     }
 
-    .metier-section h2 {
-        font-size: 17px;
+    .metier-page .metier-accordeon-contenu li {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 8px;
+    }
+
+    .metier-page .metier-accordeon-contenu ul {
+        padding-left: 18px;
     }
 }
