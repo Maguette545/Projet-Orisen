@@ -10,6 +10,7 @@ import {LuUsers, LuBuilding, LuLayers, LuBriefcaseBusiness, LuMail, LuChevronRig
         LuClipboardList, LuFlag, LuMenu } from 'react-icons/lu'
 
 import '../styles/dashboardAdmin.css'
+import DemandeInscription from "./rubriqueAdmin/demandeInscription";
 
 function Dashboardadmin() {
     const navigate = useNavigate();
@@ -92,6 +93,7 @@ function Dashboardadmin() {
                     { rubriqueActive === "secteurs" && <Secteur/>}
                     { rubriqueActive === "metiers" && <Metier/>}
                     { rubriqueActive === "signalements" && <Signal/>}
+                    { rubriqueActive === "inscriptions" && <DemandeInscription/>}
 
                 </div>
             </section>

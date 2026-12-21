@@ -3,8 +3,9 @@ const express = require('express')
 const db = require('../config/connection')
 
 const createEtablis = async (etablissement) =>{
-    const [result] = await db.query(`INSERT INTO etablissement(nom, description, adresse, email, motDePasse, telephone, region, siteWeb) 
-                    VALUES(?, ?, ?, ?, ?, ?, ?, ?)`,
+    const [result] = await db.query(`INSERT INTO etablissement(nom, description, adresse, email, 
+        motDePasse, telephone, region, siteWeb, logo, formation, justificatifs) 
+                    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [   etablissement.nom,
         etablissement.description,
         etablissement.adresse, 
@@ -12,19 +13,34 @@ const createEtablis = async (etablissement) =>{
         etablissement.motDePasse, 
         etablissement.telephone, 
         etablissement.region,  
-        etablissement.siteWeb
+        etablissement.siteWeb,
+        etablissement.logo,
+        etablissement.formation, 
+        etablissement.justificatifs
     ])
     return result
 }
 
-const findEtablisByEmail = async (email) =>{
-    const [result] = await db.query(`SELECT idEtablissement, nom, adresse, email,motDePasse, telephone, region, statut, siteWeb
-                FROM etablissement WHERE email = ?`, [email])
+const findEtablisByNom = async (nom) =>{
+    const [result] = await db.query(`SELECT idEtablissement, nom, description, adresse, email, telephone, 
+        region, statut, siteWeb
+                FROM etablissement WHERE nom = ?`, [nom])
    return result[0]
 }
 
+const findEtablisByEmail = async (email) => {
+    const [result] = await db.query(`
+        SELECT idEtablissement
+        FROM etablissement
+        WHERE email = ?
+    `, [email])
+
+    return result[0]
+}
+
 const findEtablisById = async (idEtablissement) =>{
-    const [result] = await db.query( `SELECT idEtablissement, nom, adresse, email, telephone, region, statut, siteWeb
+    const [result] = await db.query( `SELECT idEtablissement, nom, adresse, email, telephone, region, 
+        statut, siteWeb, logo, formation, justificatifs
                 FROM etablissement WHERE idEtablissement = ?`, [idEtablissement])
             return result[0]
 }
@@ -37,13 +53,13 @@ const getAllEtablis = async () =>{
 const updateEtablis = async (idEtablissement, etablissement) =>{
     const [result] = await db.query(`UPDATE etablissement
                 SET nom = ?, description = ?,
-                adresse = ?, email = ?, 
+                adresse = ?, email = ?, logo = ?, 
                 telephone = ?, region = ?, 
-                 siteWeb = ?
+                formation = ?, siteWeb = ?
                 WHERE idEtablissement = ?`,
     [   etablissement.nom, etablissement.description, etablissement.adresse,
-        etablissement.email, etablissement.telephone,
-        etablissement.region,
+        etablissement.email, etablissement.logo, etablissement.telephone, 
+        etablissement.region, etablissement.formation,
         etablissement.siteWeb, idEtablissement
     ])
     return result
@@ -65,6 +81,7 @@ const deleteEtablis = async (idEtablissement) =>{
 
 
 module.exports = {createEtablis,
+                  findEtablisByNom,
                   findEtablisByEmail,
                   findEtablisById,
                   getAllEtablis,

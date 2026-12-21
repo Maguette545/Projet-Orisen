@@ -1,0 +1,160 @@
+/* ============================= */
+/*       PAGE MES FAVORIS        */
+/* ============================= */
+
+.favoris-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+    background-color: var(--couleur-fond);
+    font-family: 'Inter', sans-serif;
+    color: var(--couleur-texte);
+    box-sizing: border-box;
+}
+
+/* CONTENEUR DES FAVORIS */
+
+.favoris-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* CARTE FAVORI */
+
+.favori-card {
+    position: relative;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--couleur-secondaire);
+    border-radius: 16px;
+    padding: 15px;
+   box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.favori-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 37, 84, 0.15);
+    border-top-color: var(--couleur-accent);
+}
+
+/* INFORMATIONS */
+
+.favori-informations {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    height: 100%;
+}
+
+/* TYPE DE FAVORI */
+
+.favori-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    background-color: rgba(8, 145, 178, 0.12);
+    color: var(--couleur-secondaire);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border-radius: 20px;
+}
+
+/* NOM DU FAVORI */
+
+.favori-informations h3 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--couleur-principale);
+    margin: 5px 0;
+    line-height: 1.3;
+}
+
+/* DESCRIPTION */
+
+.favori-informations p {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* LIEN */
+
+.favori-lien {
+    display: inline-flex;
+    align-items: center;
+    margin-top: auto;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background-color: var(--couleur-principale);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.favori-lien:hover {
+    background-color: var(--couleur-secondaire);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+/* BOUTON SUPPRIMER */
+
+.favori-supprimer {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(245, 158, 11, 0.12);
+    color: var(--couleur-accent);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.favori-supprimer:hover {
+    background-color: var(--couleur-accent);
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.favori-supprimer:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .favoris-page {
+        padding: 15px;
+    }
+
+    .favoris-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .favori-card {
+        padding: 20px;
+    }
+
+    .favori-informations h3 {
+        font-size: 20px;
+    }
+}

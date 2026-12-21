@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { LuHeart } from "react-icons/lu";
+import "../../styles/rubriqueFavori.css"
 
 
 function FavoriUser() {

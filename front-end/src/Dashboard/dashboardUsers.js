@@ -1,5 +1,6 @@
 import {Link, useNavigate } from "react-router-dom";
 import { useState } from "react"
+import { useAuth } from "../context/AuthContext";
 import logo from "../images/logoB.jpeg"
 import { LuHouse, LuUserRound, LuHeart, LuChevronRight, LuMenu, LuLockKeyhole } from 'react-icons/lu';
 import AccueilUser from "./rubriqueUser/AccueilUser";
@@ -14,10 +15,9 @@ import "../styles/dashboardUser.css"
 function DashboardUser() {
 
     const navigate = useNavigate();
+    const {user, deconnexion} = useAuth()
     const [sidebarOuverte, setSidebarOuverte] = useState(true);
     const [rubriqueActive, setRubriqueActive] = useState("Accueils")
-
-    const user = JSON.parse(localStorage.getItem("user"))
 
     const [nom, setNom] = useState(user?.nom || "")
     const [prenom, setPrenom] = useState(user?.prenom || "")
@@ -34,10 +34,10 @@ function DashboardUser() {
     )
 
     const handleDeconnexion = () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        deconnexion()
         navigate("/");
     };
+
 
     return (
         <main className={`dashboard-user ${sidebarOuverte ? "" : "sidebar-fermee"}`}>
@@ -69,14 +69,14 @@ function DashboardUser() {
                         </button>
                     ))}
                 </nav>
-                
+                    <div className='orisen-deconnecte'>
                 <button
                     className="logout-user-button"
                     onClick={handleDeconnexion}
                 >
                     Déconnexion
                 </button>
-
+                    </div>
             </aside>
 
             <div className="dashboard-user-zone">

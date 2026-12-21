@@ -13,6 +13,7 @@ const {verifieUserID, isAdmin, verifyComptPropriete, isEtablis, verifyComptPropr
 
 const passwordController = require("../controllers/reinitialisationController")
 const upload = require("../middleware/upload")
+const uploadEtablis = require("../middleware/multerEtablis");
 
 
 
@@ -69,12 +70,16 @@ router.get('/Signals', isAdmin, signalController.getAllSignal)
 router.delete('/delete-signal/:idSignalement', isAdmin, signalController.deleteSignal )
 
 //Etablissement
-router.post('/newEtablis', isEtablis, verifyComptProprieteE, etablisController.createEtablis)
+router.post('/newEtablis',  uploadEtablis.fields([
+        { name: 'logo', maxCount: 1 },
+        { name: 'justificatifs', maxCount: 1 }
+    ]), etablisController.createEtablis)
+router.get("/etablisI/:etablisId/justificatif",isAdmin, etablisController.consulterJustificatif);
 router.get('/etablis', isAdmin, etablisController.getAllEtablis)
 router.get('/etablisI/:etablisId', isAdmin, etablisController.findEtablisById)
 router.get('/etablisE/:etablisEmail', isEtablis, verifyComptProprieteE, etablisController.findEtablisByEmail)
 router.patch('/update-etablis/:etablisId', isEtablis, verifyComptProprieteE, etablisController.updateEtablis)
-router.patch('/update-etablisSta/:etablisId', isAdmin, etablisController.updateEtablisStatut)
+router.patch('/etablisI/:etablisId/statut', isAdmin, etablisController.updateEtablisStatut)
 router.delete('/delete-etablis/:etablisId', isEtablis, verifyComptProprieteE, etablisController.deleteEtablis )
 
 //Annonce

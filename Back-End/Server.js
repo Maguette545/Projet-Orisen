@@ -17,9 +17,21 @@ app.use(cors({
 }));
 app.use(express.json());
 
-app.use("/uploads", express.static(
-    path.join(__dirname, "uploads")
-));
+// Seuls les logos des établissements sont accessibles publiquement
+app.use(
+    "/uploads/etablissements/logos",
+    express.static(
+        path.join(__dirname, "uploads/etablissements/logos")
+    )
+);
+
+// Images des annonces (si elles sont publiques)
+app.use(
+    "/uploads/annonces",
+    express.static(
+        path.join(__dirname, "uploads/annonces")
+    )
+);
 
 app.use(express.urlencoded({ extended: true }));
 //route test 
