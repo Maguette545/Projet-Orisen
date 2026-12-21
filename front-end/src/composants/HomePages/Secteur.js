@@ -105,6 +105,12 @@ const CreerFavoris = async (donneesFavoris) =>{
 
     }
     const gererFavoriSecteur = (secteur) =>{
+         const token = localStorage.getItem("token");
+
+        if (!token) {
+            alert("Veuillez vous connecter pour ajouter un favori.");
+            return;
+        }
          const favoriExistant = Array.isArray(favoris) ? favoris.find(
             (favori) => Number(favori.idSecteur) === Number(secteur.idSecteur)
         ) : undefined
@@ -124,6 +130,12 @@ const CreerFavoris = async (donneesFavoris) =>{
         )
     }
     const gererFavoriMetier = (metier) =>{
+         const token = localStorage.getItem("token");
+
+        if (!token) {
+            alert("Veuillez vous connecter pour ajouter un favori.");
+            return;
+        }
         const favoriExistant = favoris.find(
             (favori) => Number(favori.idMetier) === Number(metier.idMetier)
         )
@@ -141,28 +153,41 @@ useEffect(() =>{
         setChargement(true)
         setErreur("")
         try {
-            const token = localStorage.getItem("token")
-
-            const config = {
-                    headers:{
-                        Authorization:`Bearer ${token}`
-                    }
-                } 
 
             const [responseSecteur, responseMetier, responseFavoris] = await Promise.all([
-                 axios.get(`http://localhost:8080/api/Secteurs`, config ),
-                 axios.get(`http://localhost:8080/api/Metiers`, config ),
-                 axios.get(`http://localhost:8080/api/Favoris`, config )
+                 axios.get(`http://localhost:8080/api/Secteurs` ),
+                 axios.get(`http://localhost:8080/api/Metiers` )
             ])
-                
-            setSecteurs(responseSecteur.data.secteur)
-             setMetier(responseMetier.data.metier)
-             setFavoris(
-                Array.isArray(responseFavoris.data.allFavori)
-                    ? responseFavoris.data.allFavori
-                    : []
-            );
+            // Enregistrer les données dans les states
+            setSecteurs(responseSecteur.data.secteur || []);
+            setMetier(responseMetier.data.metier || []);
 
+            const token = localStorage.getItem("token");
+            if (token) {
+                try {
+                    const responseFavoris = await axios.get(
+                        "http://localhost:8080/api/Favoris",
+                        {
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            }
+                        }
+                    );
+
+                    setFavoris(
+                        Array.isArray(responseFavoris.data.allFavori)
+                            ? responseFavoris.data.allFavori
+                            : []
+                    );
+
+                } catch (error) {
+                    console.error("Erreur de récupération des favoris :", error);
+                    setFavoris([]);
+                }
+            } else {
+                // Visiteur non connecté
+                setFavoris([]);
+            }
 
         } catch (error) {
             console.error(error);
@@ -187,6 +212,11 @@ const obtenirIcone = (nomSecteur) =>{
     }
 }
 
+
+console.log("Secteurs dans le state :", secteurs);
+console.log("Métiers dans le state :", metiers);
+console.log("Chargement :", chargement);
+console.log("Erreur :", erreur);
     return(
         <div className=" secteur-page">
             <h3> Secteurs</h3>

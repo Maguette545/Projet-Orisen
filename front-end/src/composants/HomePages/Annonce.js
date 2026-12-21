@@ -19,7 +19,7 @@ function Annonce() {
                    const token = localStorage.getItem("token");
    
                    const response = await axios.get(
-                       "http://localhost:8080/api/annonces",
+                       "http://localhost:8080/api/annonces-actives",
                        {
                            headers: {
                                Authorization: `Bearer ${token}`
@@ -28,8 +28,21 @@ function Annonce() {
                    );
    
                    console.log("Réponse reçue :", response.data);
-                   setAnnonces(response.data.allAnnonce);
-   
+                    const annoncesActives = response.data.allAnnonce || [];
+
+                    setAnnonces(annoncesActives);
+
+                    // Fermer le détail si l'annonce sélectionnée a expiré
+                    setAnnonceSelectionnee((ancienneAnnonce) => {
+                        if (!ancienneAnnonce) return null;
+
+                        const annonceExiste = annoncesActives.some(
+                            (a) => Number(a.idAnnonce) ===
+                                Number(ancienneAnnonce.idAnnonce)
+                        );
+                        return annonceExiste ? ancienneAnnonce : null;
+                    });
+
                } catch (error) {
                    console.error(error);
                    setErreur("Impossible de récupérer toutes les annonces.");
@@ -60,7 +73,7 @@ function Annonce() {
 
                             <div className="annonce-image-container">
                                 {annonce.imageAnnonce &&
-                                annonce.imageAnnonce.startsWith("/uploads/annonces/") ? (
+                                annonce.imageAnnonce.startsWith("/uploads/annonces/") && (
                                     <img
                                         src={encodeURI(
                                             `http://localhost:8080${annonce.imageAnnonce}`
@@ -68,19 +81,14 @@ function Annonce() {
                                         alt={annonce.titre}
                                         className="annonce-image"
                                     />
-                                ) : (
-                                    <div className="annonce-image-placeholder">
-                                        <span>Aucune image disponible</span>
-                                    </div>
-                                )}
+                                ) }
                             </div>
 
                             <div className="annonce-card-content">
                                 <h2>{annonce.titre}</h2>
 
                                 <p className="annonce-description">
-                                    {annonce.contenu ||
-                                        "Aucune description disponible."}
+                                    {annonce.contenu}
                                 </p>
 
                                 <div className="annonce-informations">
@@ -96,6 +104,16 @@ function Annonce() {
                                         ).toLocaleDateString("fr-FR")}
                                     </p>
                                 </div>
+                                <p>
+                                Date limite :
+                                {new Date(
+                                    annonce.dateExpire
+                                ).toLocaleDateString("fr-FR", {
+                                    day: "2-digit",
+                                    month: "long",
+                                    year: "numeric"
+                                })}
+                            </p>
 
                                 <button
                                     className="annonce-voir-plus"
@@ -128,21 +146,21 @@ function Annonce() {
 
                             <h2>{annonceSelectionnee.titre}</h2>
 
-                            {annonceSelectionnee.imageAnnonce && (
-                                <img
-                                    src={encodeURI(
-                                        `http://localhost:8080${annonceSelectionnee.imageAnnonce}`
-                                    )}
-                                    alt={annonceSelectionnee.titre}
-                                    className="annonce-modal-image"
-                                />
+                            {annonceSelectionnee.imageAnnonce &&
+                                annonceSelectionnee.imageAnnonce.startsWith("/uploads/annonces/") && (
+                                    <img
+                                        src={encodeURI(
+                                            `http://localhost:8080${annonceSelectionnee.imageAnnonce}`
+                                        )}
+                                        alt={annonceSelectionnee.titre}
+                                        className="annonce-modal-image"
+                                    />
+                                )}
+                            {annonceSelectionnee.contenu && (
+                                <p className="annonce-modal-description">
+                                    {annonceSelectionnee.contenu}
+                                </p>
                             )}
-
-                            <p className="annonce-modal-description">
-                                {annonceSelectionnee.contenu ||
-                                    "Aucune description disponible."}
-                            </p>
-
                             <div className="annonce-informations">
                                 <p>
                                     Publié par :{" "}
@@ -155,6 +173,17 @@ function Annonce() {
                                     {new Date(
                                         annonceSelectionnee.dateAjout
                                     ).toLocaleDateString("fr-FR")}
+                                </p>
+
+                                <p>
+                                    Date limite :
+                                    {new Date(
+                                        annonceSelectionnee.dateExpire
+                                    ).toLocaleDateString("fr-FR", {
+                                        day: "2-digit",
+                                        month: "long",
+                                        year: "numeric"
+                                    })}
                                 </p>
                             </div>
                         </div>

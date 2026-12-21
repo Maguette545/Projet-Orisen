@@ -71,7 +71,7 @@ const getAnnoncesActives = async () => {
         FROM annonce AS a
         LEFT JOIN etablissement AS e
             ON a.idEtablissement = e.idEtablissement
-        WHERE a.dateExpire >= CURDATE()
+        WHERE a.dateExpire > CURDATE()
         ORDER BY a.dateAjout DESC
     `);
 

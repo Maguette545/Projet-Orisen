@@ -302,6 +302,18 @@ const updateAnnonce = async (idUpdate) => {
         setDateExpire("");
         setErreur("");
     };
+    // SUPPRESSION DES ANNONCES QUI NE SONT PLUS VALIDE
+    const dateAujourdhui = new Date();
+    const aujourdHui = [
+        dateAujourdhui.getFullYear(),
+        String(dateAujourdhui.getMonth() + 1).padStart(2, "0"),
+        String(dateAujourdhui.getDate()).padStart(2, "0")
+    ].join("-");
+
+    const annonceEstExpiree = (dateExpire) => {
+        const date = String(dateExpire).split("T")[0];
+        return date <= aujourdHui;
+    };
 
     // ANNONCES A AFFICHER
     const annoncesAffichees = rechercheEffectuee
@@ -453,6 +465,7 @@ const updateAnnonce = async (idUpdate) => {
                                     <th>Nom établissement</th>
                                     <th>Date de publication</th>
                                     <th>Date d'expiration</th>
+                                    <th>Statut</th>
                                     <th>ImageAnnonce</th>
                                     <th>Actions</th>
                                 </tr>
@@ -466,7 +479,10 @@ const updateAnnonce = async (idUpdate) => {
                                         <td>{annonce.nomEtablissement ?? "—"}</td>
                                         <td>{annonce.dateAjout}</td>
                                         <td>{annonce.dateExpire}</td>
-                                        <td>{annonce.imageAnnonce}</td>
+                                        <td>{annonce.dateExpire}</td>
+                                        <td>{annonceEstExpiree(annonce.imageAnnonce)
+                                         ? "expirée" : "Activée"
+                                            }</td>
                                         <td>
                                             <button
                                                 className="btn-supprimer"
