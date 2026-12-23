@@ -30,7 +30,7 @@ const findEtablisByNom = async (nom) =>{
 
 const findEtablisByEmail = async (email) => {
     const [result] = await db.query(`
-        SELECT idEtablissement
+        SELECT  idEtablissement, nom, email, motDePasse, role, statut
         FROM etablissement
         WHERE email = ?
     `, [email])
@@ -66,9 +66,14 @@ const updateEtablis = async (idEtablissement, etablissement) =>{
 }
 
 const updateEtablisStatut = async (idEtablissement, etablissement) =>{
+     console.log("Statut envoyé à MariaDB :", etablissement.statut);
+    console.log("ID envoyé à MariaDB :", idEtablissement);
+
     const[result] = await db.query(`UPDATE etablissement
-                SET statut = ? WHERE idEtablissement = ?`,
-            [etablissement.statut, idEtablissement])
+                SET statut = ?,  motifDecision = ?,
+                dateDecision = NOW()
+                WHERE idEtablissement = ?`,
+            [etablissement.statut, etablissement.motifDecision || null, idEtablissement])
     return result
 }
 

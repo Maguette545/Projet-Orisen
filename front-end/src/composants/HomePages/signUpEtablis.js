@@ -250,7 +250,7 @@ function SignUpEtablis() {
 
           <p className="signup-footer">
             Vous avez déjà un compte ?
-            <Link to='/Accueil'> Se connecter</Link>
+            <Link to='/loginEtablis'> Se connecter</Link>
           </p>
 
         </Form>

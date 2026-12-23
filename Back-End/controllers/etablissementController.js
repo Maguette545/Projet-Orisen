@@ -177,12 +177,17 @@ const updateEtablis = async (req, res) =>{
 }
 
 //Update Statut
-const updateEtablisStatut = async (req, res) =>{
+const updateEtablisStatut = async (req, res) => {
     try {
-        const {statut} = req.body
-        const {etablisId} =req.params
-         // Vérifier le statut envoyé
-        const statutsAutorises = ["valide", "suspendu"];
+        const { statut, motifDecision } = req.body;
+        const { etablisId } = req.params;
+
+        console.log("Statut reçu :", statut);
+        console.log("ID reçu :", etablisId);
+        console.log("Motif reçu :", motifDecision);
+
+        // 1. Vérifier les statuts autorisés
+        const statutsAutorises = ["valide", "refuse", "suspendu"];
 
         if (!statutsAutorises.includes(statut)) {
             return res.status(400).json({
@@ -190,7 +195,7 @@ const updateEtablisStatut = async (req, res) =>{
             });
         }
 
-        // Vérifier si l'établissement existe
+        // 2. Vérifier si l'établissement existe
         const etablis = await etablissement.findEtablisById(etablisId);
 
         if (!etablis) {
@@ -199,21 +204,56 @@ const updateEtablisStatut = async (req, res) =>{
             });
         }
 
-        // Modifier le statut
-        const Statut = await etablissement.updateEtablisStatut(etablisId, {statut})
+        // 3. Vérifier les transitions autorisées
+        const transitionsAutorisees = {
+            en_attente: ["valide", "refuse"],
+            valide: ["suspendu"],
+            suspendu: ["valide"],
+            refuse: []
+        };
+
+        if (!transitionsAutorisees[etablis.statut]?.includes(statut)) {
+            return res.status(400).json({
+                message: `Impossible de passer de ${etablis.statut} à ${statut}.`
+            });
+        }
+
+        // 4. Vérifier le motif pour un refus ou une suspension
+        if (
+            ["refuse", "suspendu"].includes(statut) &&
+            (!motifDecision || !motifDecision.trim())
+        ) {
+            return res.status(400).json({
+                message: "Veuillez renseigner le motif de cette décision."
+            });
+        }
+
+        // 5. Enregistrer la décision
+        await etablissement.updateEtablisStatut(etablisId, {
+            statut,
+            motifDecision: motifDecision?.trim() || null
+        });
+
+        // 6. Réponse
+        const messages = {
+            valide: "Établissement validé ou réactivé avec succès.",
+            refuse: "Demande d'inscription refusée.",
+            suspendu: "Établissement suspendu avec succès."
+        };
+
         return res.status(200).json({
-            message: statut === "valide"
-                ? "Établissement validé avec succès."
-                : "Établissement suspendu avec succès.",
+            message: messages[statut],
             statut
         });
-       
-    } catch (error) {
-         res.status(500).json({message : "Statut non update",error })
-        console.log(error);
-    }
-}
 
+    } catch (error) {
+        console.error("Erreur updateEtablisStatut :", error);
+
+        return res.status(500).json({
+            message: "Erreur lors de la modification du statut."
+        });
+    }
+};
 // supprimer un etablissement
 const deleteEtablis = async (req, res) =>{
     try {

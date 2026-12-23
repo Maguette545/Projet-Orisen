@@ -384,6 +384,48 @@
     background: #cbd5e1;
 }
 
+.champ-motif {
+    margin: 20px 0;
+}
+
+.champ-motif label {
+    display: block;
+    margin-bottom: 8px;
+    color: #172554;
+    font-weight: 600;
+}
+
+.champ-motif textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+}
+
+.champ-motif textarea:focus {
+    border-color: #0891B2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+.btn-refuser {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-refuser:disabled,
+.btn-valider:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 /* Responsive */
 
 @media (max-width: 600px) {

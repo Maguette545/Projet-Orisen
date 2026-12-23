@@ -5,6 +5,7 @@ import Annonces from "../Dashboard/rubriqueAdmin/annonces";
 import Secteur from "../Dashboard/rubriqueAdmin/secteurs"
 import Metier from "../Dashboard/rubriqueAdmin/metiers";
 import Signal from "../Dashboard/rubriqueAdmin/signals"
+import EtablissementGestion from "./rubriqueAdmin/etablissements";
 import logo from "../images/logoB.jpeg"
 import {LuUsers, LuBuilding, LuLayers, LuBriefcaseBusiness, LuMail, LuChevronRight,
         LuClipboardList, LuFlag, LuMenu } from 'react-icons/lu'
@@ -17,12 +18,16 @@ function Dashboardadmin() {
     const [sidebarOuverte, setSidebarOuverte] = useState(true);
     const [rubriqueActive, setRubriqueActive] = useState("utilisateurs")
 
+    const [nbrInscriptions, setNombreDemandes] = useState(0);
+    const [nbrSignalements, setNombreSignalements] = useState(0);
+    const [nbrAnnonces, setNombreAnnonces] = useState(0);
+
     const rubriques = [
         { id : "utilisateurs", titre : " Gestion des utilisateurs", Icone : LuUsers },
-        { id : "etablissements", titre : " Gestion des etablissements", Icone : LuBuilding },
         { id : "secteurs", titre : " Gestion des secteurs", Icone : LuLayers },
         { id : "metiers", titre : " Gestion des metiers", Icone : LuBriefcaseBusiness },
         { id : "annonces", titre : " Annonces et Concours", Icone : LuClipboardList },
+        { id : "etablissements", titre : " Gestion des etablissements", Icone : LuBuilding },
         { id : "inscriptions", titre : " Demande d'inscription", Icone : LuClipboardList },
         { id : "signalements", titre : " Gestion des Signalements", Icone : LuFlag }
     ]
@@ -36,6 +41,10 @@ function Dashboardadmin() {
         localStorage.removeItem("user");
         navigate("/");
     };
+
+    const compteurs = {annonces: nbrAnnonces, 
+                       etablissements: nbrSignalements, 
+                       inscription: nbrInscriptions}
 
     return (
         <main className={`dashboard-admin ${sidebarOuverte ? "" : "sidebar-fermee"}`}>
@@ -70,6 +79,12 @@ function Dashboardadmin() {
                             <span className="rubrique">
                                 {titre}
                             </span>
+                            {compteurs[id] > 0 && (
+                                <span className="sidebar-compteur">
+                                 {compteurs[id]}
+                                </span>
+                            )
+                            }
                         </button>
                     ))}
                 </nav>
@@ -94,6 +109,8 @@ function Dashboardadmin() {
                     { rubriqueActive === "metiers" && <Metier/>}
                     { rubriqueActive === "signalements" && <Signal/>}
                     { rubriqueActive === "inscriptions" && <DemandeInscription/>}
+                    { rubriqueActive === "etablissements" && <EtablissementGestion/>}
+                    
 
                 </div>
             </section>

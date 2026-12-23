@@ -13,11 +13,14 @@ function DemandeInscription() {
     const [idRecherche, setIdRecherche] = useState("")
     const [demandeRecherche, setDemandeRecherche] = useState([]);
     const [afficherFormulaire, setAfficherFormulaire] = useState(false)
+
     const [demandeSelectionnee, setDemandeSelectionnee] = useState(null);
     const [chargementDetail, setChargementDetail] = useState(false);
+    const [motifDecision, setMotifDecision] = useState("");
+    const [chargementDecision, setChargementDecision] = useState(false);
 
 
-    //Affichage de tout les signalS
+    //Affichage de tout les DEMANDES
     useEffect(() =>{
         const recupereDemande = async () =>{
             setChargement(true)
@@ -133,50 +136,72 @@ function DemandeInscription() {
 
     const id = demandeSelectionnee.idEtablissement;
 
+    if (
+        ["refuse", "suspendu"].includes(statut) &&
+        !motifDecision.trim()
+    ) {
+        alert("Veuillez renseigner le motif de cette décision.");
+        return;
+    }
+
     const confirmation = window.confirm(
         statut === "valide"
             ? "Voulez-vous valider cet établissement ?"
+            : statut === "refuse"
+            ? "Voulez-vous refuser cette demande ?"
             : "Voulez-vous suspendre cet établissement ?"
     );
 
     if (!confirmation) return;
 
     try {
+        setChargementDecision(true);
+
         const token = localStorage.getItem("token");
 
         const response = await axios.patch(
             `http://localhost:8080/api/etablisI/${id}/statut`,
-            { statut },
+            {
+                statut,
+                motifDecision: motifDecision.trim()
+            },
             {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
             }
         );
+
         alert(response.data.message);
 
-        // Retirer la demande de la liste des demandes en attente
-        setDemandes(prev => prev.filter(d => d.idEtablissement !== id) );
+        setDemandes(prev =>
+            prev.filter(d => d.idEtablissement !== id)
+        );
 
         setDemandeSelectionnee(null);
+        setMotifDecision("");
 
     } catch (error) {
-         console.log("Statut HTTP :", error.response?.status);
-    console.log("Réponse serveur :", error.response?.data);
-    console.log("Erreur complète :", error);
-        console.error("Erreur de modification :", error.response?.data || error);
-        alert(error.response?.data?.message || "Une erreur est survenue.");
+        console.error("Erreur :", error.response?.data || error);
+
+        alert(
+            error.response?.data?.message ||
+            "Une erreur est survenue."
+        );
+
+    } finally {
+        setChargementDecision(false);
     }
 };
-
     
-     // signalS A AFFICHER
+     // DEMANDE A AFFICHER
     const demandeAffiches = rechercheEffectuee
     ? (demandeRecherche || [])
     : (demandes || []);
 
     return(
         <section className="gestion-section">
+
             {/* LES FORMULAIRE DE RECHERCHE */}
             <div className="recherche-container">
             <form className="form-recherche" onSubmit={rechercherDemandeParID}>
@@ -205,7 +230,7 @@ function DemandeInscription() {
             </form>
             </div>
            
-             {/* TABLEAU DES SECTEURS */}
+             {/* TABLEAU DES DEMANDES INSCRIPTIONS */}
             {rubriqueActive === "inscriptions" && (
                 <div className="table-container">
                     {chargement ? (
@@ -256,7 +281,7 @@ function DemandeInscription() {
     <p>Chargement des informations de l'établissement...</p>
 )}
 
-
+    {/*LA FENETRE DE DETAIL DES ETABLISSEMENTS*/}
 {demandeSelectionnee && (
     <div className="modal-demande">
         <div className="modal-demande-contenu">
@@ -433,32 +458,46 @@ function DemandeInscription() {
                     )}
                 </div>
             </div>
+            {/* MOTIF */}
+            <div className="champ-motif">
+                <label htmlFor="motifDecision">
+                    Motif du refus (si nécessaire)
+                </label>
+
+                <textarea
+                    id="motifDecision"
+                    value={motifDecision}
+                    onChange={(e) => setMotifDecision(e.target.value)}
+                    placeholder="Expliquez pourquoi cette demande est refusée..."
+                    rows="7"
+                    />
+            </div>
 
             {/* PIED DE FENÊTRE */}
         <div className="detail-footer">
 
             <button
-                type="button"
-                className="btn-suspendre"
-                onClick={() => updateStatutEtablis("suspendu")}
-            >
-                <i className="fa-solid fa-ban"></i>
-                Suspendre
-            </button>
-
-            <button
-                type="button"
                 className="btn-valider"
                 onClick={() => updateStatutEtablis("valide")}
+                disabled={chargementDecision}
             >
-                <i className="fa-solid fa-check"></i>
-                Valider l'établissement
+                Valider
             </button>
 
             <button
-                type="button"
+                className="btn-refuser"
+                onClick={() => updateStatutEtablis("refuse")}
+                disabled={chargementDecision}
+            >
+                Refuser
+            </button>
+
+            <button
                 className="btn-fermer-detail"
-                onClick={() => setDemandeSelectionnee(null)}
+                onClick={() => {
+                    setDemandeSelectionnee(null);
+                    setMotifDecision("");
+                }}
             >
                 Fermer
             </button>

@@ -12,6 +12,7 @@ import Login from './composants/HomePages/login'
 import SignUp from './composants/HomePages/signUp'
 import Signal from "./composants/HomePages/signal";
 import SignUpEtablis from "./composants/HomePages/signUpEtablis";
+import LoginEtablis from "./composants/HomePages/loginEtablis";
 import Dashboardadmin from './Dashboard/dashboardAdmin'
 import DashboardEtablis from "./Dashboard/dashboardEtablis";
 import DashboardUser from "./Dashboard/dashboardUsers";
@@ -19,6 +20,7 @@ import MotDePasseOublie from "./composants/motDePasseOublie";
 import ReinitialisePassWord from "./composants/reinitialisePassword";
 
 import { BrowserRouter, Route, Routes, Outlet } from "react-router-dom";
+
 
 function LayoutPulic() {
   return(
@@ -46,6 +48,7 @@ function App() {
               <Route path='/Annonce' element={<Annonce/>} />
               <Route path='/Etablissement' element={<Etablissement/>} />
               <Route path='/login' element={<Login/>} />
+              <Route path='/loginEtablis' element={<LoginEtablis/>} />
               <Route path='/signUp' element={<SignUp/>} />
               <Route path='/signal' element={<Signal/>} />
               <Route path='/signUpEtablis' element={<SignUpEtablis/>} />
