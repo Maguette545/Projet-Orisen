@@ -14,7 +14,10 @@ const createAnnonce = async (annonce) =>{
         `SELECT * FROM annonce WHERE idAnnonce = ?`,
         [result.insertId]
     );
-    return nouvelleAnnonce[0]
+   return {
+    ...nouvelleAnnonce[0],
+    insertId: result.insertId
+  };
 }
 
 

@@ -11,6 +11,7 @@ const authentification = require("../controllers/Authen")
 const admin =require('../config/IDadmin')
 const {verifieUserID, isAdmin, verifyComptPropriete, isEtablis, verifyComptProprieteE} = require("../middleware/autorisation")
 
+const notificationController = require('../controllers/notificationController');
 const passwordController = require("../controllers/reinitialisationController")
 const upload = require("../middleware/upload")
 const uploadEtablis = require("../middleware/multerEtablis");
@@ -97,6 +98,13 @@ router.patch('/update-annonce/:annonceId', isEtablis, verifyComptProprieteE, upl
 //Suppresion
 router.delete('/delete-Annonce/:annonceId', isAdmin, annonceController.deleteAnnonce)
 router.delete('/delete-annonce/:annonceId', isEtablis, verifyComptProprieteE, annonceController.deleteAnnonce)
+
+//Route pour les notificaations
+router.get('/notifications', verifieUserID, isAdmin, notificationController.getAllNotifications );
+
+router.get('/notifications/compter', verifieUserID, isAdmin, notificationController.compterNotifications);
+
+router.patch('/notifications/:idNotification/traiter', verifieUserID, isAdmin, notificationController.traiterNotification );
 
 
 

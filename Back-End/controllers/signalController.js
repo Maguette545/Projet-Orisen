@@ -1,5 +1,5 @@
 const express = require('express')
-
+const notification = require('../models/notification');
 const signal = require('../models/signalModel')
 
 //Creation 
@@ -7,6 +7,12 @@ const createSignal = async (req, res) =>{
     try {
         const {description, email} = req.body
         const newSignal = await signal.createSignal({description, email})
+        // Création automatique de la notification
+        await notification.createNotification({
+            typeNotification: "signalement",
+            idElement: newSignal.insertId,
+            message: "Nouveau signalement à examiner"
+        });
         
         res.status(200).json({message : "Signalement enregistré", signal : newSignal})
     } catch (error) {

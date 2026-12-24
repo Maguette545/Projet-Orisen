@@ -1,6 +1,7 @@
 const { json } = require("express")
 const fs = require("fs");
 const path = require("path");
+const notification = require('../models/notification');
 const etablissement = require("../models/etablissement")
 const bcrypt = require("bcrypt")
 
@@ -68,6 +69,12 @@ const createEtablis = async (req, res) => {
             formation,
             justificatifs: justificatif.filename
         })
+
+        await notification.createNotification({
+            typeNotification: "etablissement",
+            idElement: newEtablis.insertId,
+            message: "Nouvelle demande d'inscription d'un établissement"
+        });
 
         return res.status(201).json({
             message: "Compte créé avec succès. En attente de validation.",

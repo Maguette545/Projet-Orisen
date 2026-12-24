@@ -1,4 +1,5 @@
 const annonce = require("../models/annonce")
+const notification = require('../models/notification');
 
 //Creation d'annonce
 const createAnnonce = async (req, res) =>{
@@ -14,6 +15,12 @@ const createAnnonce = async (req, res) =>{
 
         const newAnnonce = await annonce.createAnnonce({titre, dateExpire, contenu, typeAnnonce, 
                             imageAnnonce, idEtablissement})
+        // Création automatique de la notification
+        await notification.createNotification({
+            typeNotification: "annonce",
+            idElement: newAnnonce.insertId,
+            message: "Nouvelle annonce à examiner"
+        });
 
         res.status(200).json({message : "Annonce crée avec succes", annonce: newAnnonce})
         
