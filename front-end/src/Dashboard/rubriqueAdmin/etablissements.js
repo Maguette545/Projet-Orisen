@@ -9,8 +9,9 @@ function EtablissementGestion() {
     const [erreur, setErreur] = useState("")
     const [rubriqueActive, setRubriqueActive] = useState("etablissements");
     const [rechercheEffectuee, setRechercheEffectuee] = useState(false);
+     const [nomRecherche, setNomRecherche] = useState("")
     const [idRecherche, setIdRecherche] = useState("")
-    const [etablissementRecherche, setEtablissementRecherche] = useState([]);
+    const [etablisRecherche, setEtablisRecherche] = useState([]);
     const [afficherFormulaire, setAfficherFormulaire] = useState(false)
 
     const [etablissementSelectionnee, setEtablissementSelectionnee] = useState(null);
@@ -52,6 +53,42 @@ function EtablissementGestion() {
         recupereEtablissement()
     }, [])
 
+    //RECHERCHE UN ETABLISSEMENT PAR NAME
+const rechercherEtablisParNom = async (e) => {
+    e.preventDefault();
+
+    if (!nomRecherche.trim()) {
+        setErreur("Saisir un nom pour lancer la recherche");
+        setEtablisRecherche(null);
+        setRechercheEffectuee(true);
+        return;
+    }
+
+    try {
+        const token = localStorage.getItem("token");
+
+        const response = await axios.get(
+            `http://localhost:8080/api/etablissements/${encodeURIComponent(nomRecherche)}`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        setEtablisRecherche(response.data.etablissements);
+        setErreur("");
+        setRechercheEffectuee(true);
+
+    } catch (error) {
+        setErreur(
+            error.response?.data?.message || "Recherche non effectuée."
+        );
+
+        setEtablisRecherche(null);
+        setRechercheEffectuee(true);
+    }
+};
     // CONSULTE LES ETABLISSEMENTS
     const consulterEtablissement = async (idEtablissement) =>{
         setChargementDetail(true)
@@ -177,12 +214,45 @@ function EtablissementGestion() {
     }
 };
 
+
+
      // ETABLISSEMENT A AFFICHER
     const etablissementAffiches = rechercheEffectuee
-    ? (etablissementRecherche || [])
+    ? (etablisRecherche || [])
     : (etablissements || []);
     return(
         <section className="gestion-section">
+            {/* LES FORMULAIRES DE RECHERCHE */}
+            <div className="recherche-container">
+
+                {/* RECHERCHE PAR NOM */}
+                <form className="form-recherche" onSubmit={rechercherEtablisParNom}>
+                    <input
+                        type="text"
+                        placeholder="Rechercher par NOM"
+                        value={nomRecherche}
+                        onChange={(e) => setNomRecherche(e.target.value)}
+                    />
+
+                    <button className="btn-rechercher" type="submit">
+                        Rechercher
+                    </button>
+
+                    <button
+                        type="button"
+                        className="btn-réinitialiser"
+                        onClick={() => {
+                            setNomRecherche("");
+                            setEtablisRecherche(null);
+                            setErreur("");
+                            setRechercheEffectuee(false);
+                        }}
+                    >
+                        Réinitialiser
+                    </button>
+                </form>
+
+            </div>
 
             {/* TABLEAU DES ETABLISSEMENTS */}
             {rubriqueActive === "etablissements" && (

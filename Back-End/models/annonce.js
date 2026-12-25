@@ -29,6 +29,8 @@ const findAnnonceById = async (idAnnonce) => {
             a.titre,
             a.dateAjout,
             a.dateExpire,
+            a.imageAnnonce,
+            a.estLu,
             a.contenu,
             e.nom AS nomEtablissement
         FROM annonce AS a
@@ -49,6 +51,7 @@ const getAllAnnonce = async () => {
             a.contenu,
             a.dateAjout,
             a.dateExpire,
+            a.estLu,
             a.typeAnnonce,
             a.imageAnnonce,
             e.nom AS nomEtablissement
@@ -107,6 +110,13 @@ const updateAnnonce = async (idAnnonce, annonce) => {
     return result;
 };
 
+const marquerAnnonceTraitee = async (idAnnonce) => {
+    const [result] = await db.query(
+        `UPDATE annonce SET estLu = 1 WHERE idAnnonce = ?`,
+        [idAnnonce]
+    );
+    return result;
+};
 
 const deleteAnnonce = async (idAnnonce) =>{
     const [result] = await db.query(`DELETE FROM annonce WHERE idAnnonce = ? `, [idAnnonce])
@@ -114,5 +124,6 @@ const deleteAnnonce = async (idAnnonce) =>{
 }
 
 
-module.exports = {createAnnonce, findAnnonceById, getAllAnnonce, updateAnnonce, getAnnoncesActives, deleteAnnonce}
+module.exports = {createAnnonce, findAnnonceById, getAllAnnonce, updateAnnonce, 
+                getAnnoncesActives, marquerAnnonceTraitee, deleteAnnonce}
 

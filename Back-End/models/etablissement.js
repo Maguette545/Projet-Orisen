@@ -21,12 +21,15 @@ const createEtablis = async (etablissement) =>{
     return result
 }
 
-const findEtablisByNom = async (nom) =>{
-    const [result] = await db.query(`SELECT idEtablissement, nom, description, adresse, email, telephone, 
-        region, statut, siteWeb
-                FROM etablissement WHERE nom = ?`, [nom])
-   return result[0]
-}
+// RECHERCHER UN ETABLISSEMENT PAR NOM
+const findEtablisByNom = async (nom) => {
+    const [result] = await db.query(
+        `SELECT * FROM etablissement WHERE nom LIKE ?`,
+        [`%${nom}%`]
+    );
+
+    return result;
+};
 
 const findEtablisByEmail = async (email) => {
     const [result] = await db.query(`
@@ -77,6 +80,17 @@ const updateEtablisStatut = async (idEtablissement, etablissement) =>{
     return result
 }
 
+const marquerEtablisTraite = async (idEtablissement) => {
+    const [result] = await db.query(
+        `UPDATE etablissement
+         SET estLu = 1
+         WHERE idEtablissement = ?`,
+        [idEtablissement]
+    );
+
+    return result;
+};
+
 const deleteEtablis = async (idEtablissement) =>{
     const [result] = await db.query(`DELETE FROM etablissement WHERE idEtablissement = ?`, [idEtablissement] )
     console.log("Résultat ", result);
@@ -92,5 +106,6 @@ module.exports = {createEtablis,
                   getAllEtablis,
                   updateEtablis,
                   updateEtablisStatut,
+                  marquerEtablisTraite,
                   deleteEtablis  
                  }

@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { useAuth } from "../context/AuthContext";
 import axios from "axios";
 import Utilisateur from '../Dashboard/rubriqueAdmin/utilisateur'
 import Annonces from "../Dashboard/rubriqueAdmin/annonces";
@@ -19,6 +20,8 @@ function Dashboardadmin() {
     const navigate = useNavigate();
     const [sidebarOuverte, setSidebarOuverte] = useState(true);
     const [rubriqueActive, setRubriqueActive] = useState("utilisateurs")
+
+    const { deconnexion } = useAuth();
 
    const [notifications, setNotifications] = useState([]);
     const [total, setTotal] = useState(0);
@@ -40,9 +43,8 @@ function Dashboardadmin() {
     )
 
     const handleDeconnexion = () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        navigate("/");
+    deconnexion();
+    navigate("/");
     };
 
 

@@ -125,27 +125,37 @@ const findEtablisByEmail = async (req, res) =>{
     }
 }
 
-//recherche d'un etablissement par email
-const findEtablisByNom= async (req, res) =>{
+//recherche d'un etablissement par son nom
+const findEtablisByNom = async (req, res) => {
     try {
-        const {nom} = req.params
-        const etablisE = await etablissement.findEtablisByNom(nom)
-        if (!etablisE) {
-            return res.status(404).json({
-                message: "Établissement introuvable."
-            })
-        }
-        return res.status(200).json({
-            message: "Établissement trouvé",
-            etablisE
-        })
+        const { nom } = req.params;
 
+        if (!nom || !nom.trim()) {
+            return res.status(400).json({
+                message: "Veuillez saisir le nom de l'établissement."
+            });
+        }
+
+        const result = await etablissement.findEtablisByNom(nom);
+
+        if (result.length === 0) {
+            return res.status(404).json({
+                message: "Aucun établissement trouvé."
+            });
+        }
+        res.status(200).json({
+            message: "Recherche effectuée avec succès.",
+            etablissements: result
+        });
 
     } catch (error) {
-         res.status(500).json({message : "Etablissemant non trouve",error })
-        console.log(error);
-    }
+    console.error("Erreur recherche établissement :", error);
+    res.status(500).json({
+        message: "Erreur lors de la recherche de l'établissement.",
+        erreur: error.message
+    });
 }
+    }
 
 //recherche d'un etablissement par ID
 const findEtablisById = async (req, res) =>{
@@ -261,6 +271,45 @@ const updateEtablisStatut = async (req, res) => {
         });
     }
 };
+
+const marquerEtablisTraite = async (req, res) => {
+    try {
+        const { etablisId } = req.params;
+
+        // Vérifier si l'établissement existe
+        const etablis = await etablissement.findEtablisById(etablisId);
+
+        if (!etablis) {
+            return res.status(404).json({
+                message: "Établissement introuvable."
+            });
+        }
+
+        // Marquer l'établissement comme traité
+        const result = await etablissement.marquerEtablisTraite(etablisId);
+
+        if (result.affectedRows === 0) {
+            return res.status(400).json({
+                message: "Aucune modification effectuée."
+            });
+        }
+
+        // Supprimer la notification correspondante
+        await notification.supprimerNotificationEtablis(etablisId);
+
+        return res.status(200).json({
+            message: "Établissement marqué comme traité."
+        });
+
+    } catch (error) {
+        console.error("Erreur marquerEtablisTraite :", error);
+
+        return res.status(500).json({
+            message: "Erreur lors du traitement de l'établissement."
+        });
+    }
+};
+
 // supprimer un etablissement
 const deleteEtablis = async (req, res) =>{
     try {
@@ -343,6 +392,7 @@ module.exports = {
     getAllEtablis,
     updateEtablis,
     updateEtablisStatut,
+    marquerEtablisTraite,
     deleteEtablis,
     consulterJustificatif
 }

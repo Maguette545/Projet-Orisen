@@ -266,3 +266,62 @@
     padding: 17px;
   }
 }
+/* Conteneur des formulaires */
+.recherche-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Chaque formulaire */
+.form-recherche {
+    display: flex;
+    flex: 1 1 300px;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* Champs de recherche */
+.form-recherche input {
+    flex: 1 1 180px;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* Boutons */
+.form-recherche button {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Tablettes */
+@media screen and (max-width: 768px) {
+    .recherche-container {
+        flex-direction: column;
+    }
+
+    .form-recherche {
+        width: 100%;
+    }
+}
+
+/* Téléphones */
+@media screen and (max-width: 480px) {
+    .form-recherche {
+        flex-direction: column;
+    }
+
+    .form-recherche input,
+    .form-recherche button {
+        width: 100%;
+    }
+}

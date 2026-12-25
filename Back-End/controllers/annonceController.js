@@ -106,6 +106,32 @@ const updateAnnonce = async (req, res) => {
         });
     }
 };
+
+const marquerAnnonceTraitee = async (req, res) => {
+    try {
+        const { idAnnonce } = req.params;
+
+        const result = await annonce.marquerAnnonceTraitee(idAnnonce);
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Annonce introuvable."
+            });
+        }
+
+        await notification.supprimerNotificationAnnonce(idAnnonce);
+
+        return res.status(200).json({
+            message: "Annonce marquée comme traitée."
+        });
+
+    } catch (error) {
+        console.error("Erreur :", error);
+        return res.status(500).json({
+            message: "Erreur lors du traitement de l'annonce."
+        });
+    }
+};
 //delete annonce
 const deleteAnnonce = async (req, res) =>{
     try {
@@ -126,5 +152,6 @@ module.exports = {
     findAnnonceById,
     updateAnnonce,
     getAnnoncesActives,
+    marquerAnnonceTraitee,
     deleteAnnonce
 }

@@ -1,4 +1,12 @@
-
+.detail-image-annonce {
+    width: 100%;
+    max-width: 450px;
+    max-height: 250px;
+    object-fit: contain;
+    display: block;
+    margin: 15px auto;
+    border-radius: 8px;
+}
 /* ===== FENÊTRE DE DÉTAILS ===== */
 
 .modal-demande {

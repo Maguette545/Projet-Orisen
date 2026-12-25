@@ -19,6 +19,9 @@ function Annonce() {
     const [apercuImage, setApercuImage] = useState("")
     const [dateExpire, setDateExpire] = useState("");
 
+    const [annonceSelectionnee, setAnnonceSelectionnee] = useState(null);
+    const [chargementDetail, setChargementDetail] = useState(false);
+
     // CREATION D'UNE ANNONCE
     const creerAnnonce = async (e) => {
         e.preventDefault();
@@ -314,6 +317,53 @@ const updateAnnonce = async (idUpdate) => {
         const date = String(dateExpire).split("T")[0];
         return date <= aujourdHui;
     };
+    //POUR CONSULTER LES DETAILS DES ANNONCES
+     const consulterAnnonce = async (idAnnonce) =>{
+        setChargementDetail(true)
+        setErreur("")
+        try {
+            const token = localStorage.getItem("token")
+            const response = await axios.get(`http://localhost:8080/api/AnnonceI/${idAnnonce}`,
+                {
+                    headers:{
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            )
+           setAnnonceSelectionnee(response.data.annonce)
+           
+        } catch (error) {
+            setErreur("Impossible de consulter les demandes")
+        
+        }
+        setChargementDetail(false)
+    }
+    const marquerCommeTraitee = async (idAnnonce) => {
+    try {
+        const token = localStorage.getItem("token");
+
+        await axios.patch(
+            `http://localhost:8080/api/annonces/${idAnnonce}/traiter`,
+            {},
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        setAnnonces(prev =>
+            prev.map(annonces =>
+                annonces.idAnnonce === idAnnonce
+                    ? { ...annonces, estLu: 1 }
+                    : annonces
+            )
+        );
+
+    } catch (error) {
+        console.error("Erreur lors du traitement :", error);
+    }
+};
 
     // ANNONCES A AFFICHER
     const annoncesAffichees = rechercheEffectuee
@@ -463,44 +513,74 @@ const updateAnnonce = async (idUpdate) => {
                                     <th>Titre</th>
                                     <th>Contenu</th>
                                     <th>Nom établissement</th>
-                                    <th>Date de publication</th>
-                                    <th>Date d'expiration</th>
-                                    <th>Statut</th>
-                                    <th>ImageAnnonce</th>
+                                    <th>Type d'annonce</th>
+                                    <th>Image</th>
+                                    <th>Traitement</th>
                                     <th>Actions</th>
+                                    <th>Consulter la demande</th>
                                 </tr>
                             </thead>
+
                             <tbody>
                                 {annoncesAffichees.map((annonce) => (
                                     <tr key={annonce.idAnnonce}>
                                         <td>{annonce.idAnnonce}</td>
+
                                         <td>{annonce.titre}</td>
-                                        <td>{annonce.contenu}</td>
-                                        <td>{annonce.nomEtablissement ?? "—"}</td>
-                                        <td>{annonce.dateAjout}</td>
-                                        <td>{annonce.dateExpire}</td>
-                                        <td>{annonce.dateExpire}</td>
-                                        <td>{annonceEstExpiree(annonce.imageAnnonce)
-                                         ? "expirée" : "Activée"
-                                            }</td>
+
+                                        <td>
+                                            {annonce.contenu || "Aucun contenu"}
+                                        </td>
+
+                                        <td>
+                                            {annonce.nomEtablissement || "—"}
+                                        </td>
+
+                                        <td>
+                                            {annonce.typeAnnonce === "image" ? "Image" : "Texte"}
+                                        </td>
+
+                                        <td>
+                                            {annonce.imageAnnonce ? "Image disponible" : "Aucune image"}
+                                        </td>
+
+                                        <td>
+                                            <button
+                                                className={
+                                                    Number(annonce.estLu) === 1
+                                                        ? "btn-traite"
+                                                        : "btn-a-traiter"
+                                                }
+                                                onClick={() => marquerCommeTraitee(annonce.idAnnonce)}
+                                                disabled={Number(annonce.estLu) === 1}
+                                            >
+                                                {Number(annonce.estLu) === 1 ? "Traité" : "À traiter"}
+                                            </button>
+                                        </td>
                                         <td>
                                             <button
                                                 className="btn-supprimer"
                                                 type="button"
-                                                onClick={() =>
-                                                    supprimerAnnonce(annonce.idAnnonce)
-                                                }
+                                                onClick={() => supprimerAnnonce(annonce.idAnnonce)}
                                             >
                                                 Supprimer
                                             </button>
+
                                             <button
                                                 className="btn-modifier"
                                                 type="button"
-                                                onClick={() =>
-                                                    ouvrirModification(annonce)
-                                                }
+                                                onClick={() => ouvrirModification(annonce)}
                                             >
                                                 Modifier
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <button
+                                                className="btn-consulter"
+                                                type="button"
+                                                onClick={() => consulterAnnonce(annonce.idAnnonce)}
+                                            >
+                                                Consulter
                                             </button>
                                         </td>
                                     </tr>
@@ -510,6 +590,115 @@ const updateAnnonce = async (idUpdate) => {
                     )}
                 </div>
             )}
+
+             {chargementDetail && (
+    <p>Chargement des informations de l'établissement...</p>
+)}
+
+    {/* LA FENÊTRE DE DÉTAIL DES ANNONCES */}
+{annonceSelectionnee && (
+    <div className="modal-demande">
+        <div className="modal-demande-contenu">
+        {/* EN-TÊTE */}
+            <div className="detail-header">
+                <div>
+                    <h2>Détails de l'annonce</h2>
+                </div>
+
+                <button
+                    className="detail-close"
+                    onClick={() => setAnnonceSelectionnee(null)}
+                >
+                    ×
+                </button>
+            </div>
+
+        {/* INFORMATIONS GÉNÉRALES */}
+        <div className="detail-grid">
+
+            <div className="detail-item">
+                <span>Titre de l'annonce</span>
+                <strong>{annonceSelectionnee.titre || "Sans titre"}</strong>
+            </div>
+
+            <div className="detail-item">
+                <span>Date de publication</span>
+                <strong>{annonceSelectionnee.dateAjout || "Non renseignée"}</strong>
+            </div>
+
+            <div className="detail-item">
+                <span>Date d'expiration</span>
+                <strong>{annonceSelectionnee.dateExpire || "Non renseignée"}</strong>
+            </div>
+
+            <div className="detail-item">
+                <span>Type d'annonce</span>
+                <strong>{annonceSelectionnee.typeAnnonce || "Texte"}</strong>
+            </div>
+
+            <div className="detail-item">
+                <span>Établissement</span>
+                <strong>{annonceSelectionnee.nomEtablissement || "Non renseigné"}</strong>
+            </div>
+
+        </div>
+
+        {/* CONTENU */}
+        <div className="detail-section">
+            <h4>
+                <i className="fa-solid fa-align-left"></i>
+                Contenu de l'annonce
+            </h4>
+
+            <p className="detail-description">
+                {annonceSelectionnee.contenu || "Aucun contenu fourni."}
+            </p>
+        </div>
+
+        {/* IMAGE */}
+        {annonceSelectionnee.imageAnnonce && (
+            <div className="detail-section">
+                <h4>
+                    <i className="fa-solid fa-image"></i>
+                    Image de l'annonce
+                </h4>
+
+                <img
+                    src={`http://localhost:8080${annonceSelectionnee.imageAnnonce}`}
+                    alt={annonceSelectionnee.titre}
+                    className="detail-image-annonce"
+                />
+            </div>
+        )}
+
+        {/* PIED DE FENÊTRE */}
+        <div className="detail-footer">
+
+            <button
+                className={
+                    Number(annonceSelectionnee.estLu) === 1
+                        ? "btn-traite"
+                        : "btn-a-traiter"
+                }
+                onClick={() => marquerCommeTraitee(annonceSelectionnee.idAnnonce)}
+                disabled={Number(annonceSelectionnee.estLu) === 1}
+            >
+                {Number(annonceSelectionnee.estLu) === 1
+                    ? "Traité"
+                    : "À traiter"}
+            </button>
+
+            <button
+                className="btn-fermer-detail"
+                onClick={() => setAnnonceSelectionnee(null)}
+            >
+                Fermer
+            </button>
+
+        </div>
+    </div>
+    </div>
+)}
         </section>
     );
 }

@@ -34,6 +34,58 @@ const getAllSignal = async (req, res) =>{
     }
 }
 
+const findSignalById = async (req, res) => {
+    try {
+        const { idSignalement } = req.params;
+
+        const result = await signal.findSignalById(idSignalement);
+
+        if (!result) {
+            return res.status(404).json({
+                message: "Signalement introuvable."
+            });
+        }
+
+        res.status(200).json({
+            message: "Signalement trouvé avec succès.",
+            signalement: result
+        });
+
+    } catch (error) {
+        console.error("Erreur recherche signalement :", error);
+
+        res.status(500).json({
+            message: "Erreur lors de la recherche du signalement."
+        });
+    }
+};
+
+const marquerSignalTraite = async (req, res) => {
+    try {
+        const { idSignalement } = req.params;
+
+        const result = await signal.marquerSignalTraite(idSignalement);
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Signalement introuvable."
+            });
+        }
+
+        await notification.supprimerNotificationSignal(idSignalement);
+
+        return res.status(200).json({
+            message: "Signalement marqué comme traité."
+        });
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Erreur lors du traitement du signalement."
+        });
+    }
+};
+
 //supprimer les signals
 const deleteSignal = async (req, res) =>{
     try {
@@ -49,4 +101,4 @@ const deleteSignal = async (req, res) =>{
 }
 
 
-module.exports = {createSignal, getAllSignal, deleteSignal}
+module.exports = {createSignal, getAllSignal, findSignalById, marquerSignalTraite, deleteSignal}

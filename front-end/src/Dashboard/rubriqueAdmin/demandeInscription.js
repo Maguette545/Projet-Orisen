@@ -66,7 +66,7 @@ function DemandeInscription() {
         }
         try {
             const token = localStorage.getItem("token")
-            const response = await axios.get(`http://localhost:8080/api/demande-id/${idRecherche}`,
+            const response = await axios.get(`http://localhost:8080/api/etablisI/${idRecherche}`,
                 {
                     headers:{
                         Authorization: `Bearer ${token}`
@@ -193,6 +193,34 @@ function DemandeInscription() {
         setChargementDecision(false);
     }
 };
+
+// POUR IDENTIFIER ET MARQUER LES DEMANDES TRAITER ET NON TRAITER
+const marquerCommeTraite = async (idEtablissement) => {
+    try {
+        const token = localStorage.getItem("token");
+
+        await axios.patch(
+            `http://localhost:8080/api/etablissements/${idEtablissement}/traiter`,
+            {},
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        setDemandes(prev =>
+            prev.map(demandes =>
+                demandes.idEtablissement === idEtablissement
+                    ? { ...demandes, estLu: 1 }
+                    : demandes
+            )
+        );
+
+    } catch (error) {
+        console.error("Erreur :", error);
+    }
+};
     
      // DEMANDE A AFFICHER
     const demandeAffiches = rechercheEffectuee
@@ -248,6 +276,7 @@ function DemandeInscription() {
                                     <th>email</th>
                                     <th>Telephone</th>
                                     <th>Statut</th>
+                                    <th>Traitement</th>
                                     <th>Consulter la demande</th>
                                 </tr>
                             </thead>
@@ -262,8 +291,17 @@ function DemandeInscription() {
                                         <td>{demande.telephone}</td>
                                         <td>{demande.statut}</td>
                                         <td>
+                                           <button
+                                                className={demande.estLu === 1 ? "btn-traite" : "btn-a-traiter"}
+                                                onClick={() => marquerCommeTraite(demande.idEtablissement)}
+                                                disabled={demande.estLu === 1}
+                                            >
+                                                {demande.estLu === 1 ? "Traité" : "À traiter"}
+                                            </button>
+                                        </td> 
+                                        <td>
                                             <button
-                                            className="btn-consulter"
+                                            className="btn-modifier"
                                             onClick={() => consulterDemande(demande.idEtablissement)}
                                             >
                                                 Consulter

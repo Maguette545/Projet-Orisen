@@ -52,9 +52,44 @@ const traiterNotification = async (idNotification) => {
     return result;
 };
 
+const supprimerNotificationEtablis = async (idEtablissement) => {
+    const [result] = await db.query(
+        `DELETE FROM notification
+         WHERE typeNotification = ?
+         AND idElement = ?`,
+        ["etablissement", idEtablissement]
+    );
+
+    return result;
+};
+
+const supprimerNotificationSignal = async (idSignalement) => {
+    const [result] = await db.query(
+        `DELETE FROM notification
+         WHERE typeNotification = 'signalement'
+         AND idElement = ?`,
+        [idSignalement]
+    );
+
+    return result;
+};
+
+const supprimerNotificationAnnonce = async (idAnnonce) => {
+    const [result] = await db.query(
+        `DELETE FROM notification
+         WHERE typeNotification = 'annonce'
+         AND idElement = ?`,
+        [idAnnonce]
+    );
+    return result;
+};
+
 module.exports = {
     createNotification,
     getAllNotifications,
     compterNotifications,
-    traiterNotification
+    traiterNotification,
+    supprimerNotificationEtablis,
+    supprimerNotificationSignal,
+    supprimerNotificationAnnonce
 };

@@ -1,0 +1,91 @@
+.metier-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.metier-modal {
+    background: #fff;
+    width: 100%;
+    max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.metier-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 25px;
+    border-bottom: 1px solid #ddd;
+}
+
+.metier-modal-header h2 {
+    color: #172554;
+    margin: 0;
+}
+
+.metier-modal-close {
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.metier-modal-body {
+    padding: 25px;
+}
+
+.metier-modal-body h3 {
+    color: #172554;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.metier-detail-section {
+    margin-bottom: 22px;
+}
+
+.metier-detail-section h4 {
+    color: #0891B2;
+    margin-bottom: 10px;
+    border-left: 4px solid #F59E0B;
+    padding-left: 10px;
+}
+
+.metier-detail-section p,
+.metier-detail-section li {
+    color: #444;
+    line-height: 1.7;
+}
+
+.metier-detail-section ul {
+    padding-left: 25px;
+}
+
+.metier-modal-footer {
+    padding: 15px 25px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.metier-modal-footer button {
+    background: #172554;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.metier-modal-footer button:hover {
+    background: #0891B2;
+}

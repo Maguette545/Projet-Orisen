@@ -68,6 +68,8 @@ router.delete('/delete-favori/:idFavori',verifieUserID, favoriController.deleteF
 // Signals
 router.post('/newSignal', signalController.createSignal)
 router.get('/Signals', isAdmin, signalController.getAllSignal)
+router.get('/signal-id/:idSignalement', verifieUserID, isAdmin, signalController.findSignalById);
+router.patch('/signalements/:idSignalement/traiter', verifieUserID, isAdmin, signalController.marquerSignalTraite);
 router.delete('/delete-signal/:idSignalement', isAdmin, signalController.deleteSignal )
 
 //Etablissement
@@ -75,9 +77,11 @@ router.post('/newEtablis',  uploadEtablis.fields([
         { name: 'logo', maxCount: 1 },
         { name: 'justificatifs', maxCount: 1 }
     ]), etablisController.createEtablis)
+router.patch('/etablissements/:etablisId/traiter', verifieUserID, isAdmin, etablisController.marquerEtablisTraite);
 router.get("/etablisI/:etablisId/justificatif",isAdmin, etablisController.consulterJustificatif);
 router.get('/etablis', isAdmin, etablisController.getAllEtablis)
 router.get('/etablisI/:etablisId', isAdmin, etablisController.findEtablisById)
+router.get('/etablissements/:nom', isAdmin, etablisController.findEtablisByNom)
 router.get('/etablisE/:etablisEmail', isEtablis, verifyComptProprieteE, etablisController.findEtablisByEmail)
 router.patch('/update-etablis/:etablisId', isEtablis, verifyComptProprieteE, etablisController.updateEtablis)
 router.patch('/etablisI/:etablisId/statut', isAdmin, etablisController.updateEtablisStatut)
@@ -93,6 +97,7 @@ router.post('/newAnnoncee', isEtablis, upload.single("imageAnnonce"), annonceCon
 router.get('/AnnonceI/:annonceId', isAdmin, annonceController.findAnnonceById);
 router.get('/annonceI/:annonceId', isEtablis, verifyComptProprieteE, annonceController.findAnnonceById);
 //Update
+router.patch('/annonces/:idAnnonce/traiter', verifieUserID, isAdmin, annonceController.marquerAnnonceTraitee);
 router.patch('/update-Annonce/:annonceId', isAdmin, upload.single("imageAnnonce"), annonceController.updateAnnonce)
 router.patch('/update-annonce/:annonceId', isEtablis, verifyComptProprieteE, upload.single("imageAnnonce"), annonceController.updateAnnonce)
 //Suppresion

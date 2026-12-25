@@ -1,6 +1,7 @@
 import { useState, useEffect, use } from "react";
 import axios from "axios";
 import "../../styles/rubriqueAdmin.css"
+import "../../styles/detailMetier.css"
 
 
 function Metier() {
@@ -24,6 +25,7 @@ function Metier() {
     const [idSupprimer, setIdSupprimer] = useState("")
     const [afficherFormulaire, setAfficherFormulaire] = useState(false)
     const [annonceRecherche, setAnnonceRecherche] = useState(null)
+    const [metierSelectionne, setMetierSelectionne] = useState(null);
 
     //Creation d'un METIER
     const creerMetier = async (e) =>{
@@ -307,6 +309,10 @@ function Metier() {
         setErreur("")
         setAfficherFormulaire(false)
     } 
+    // POUR AFFICHER LE DETAILS DES METIERS
+    const consulterMetier = (metier) => {
+    setMetierSelectionne(metier);
+    };
 
      // METIERS A AFFICHER
     const  metiersAffiches = rechercheEffectuee ? metierRecherche : metiers;
@@ -500,10 +506,6 @@ function Metier() {
                                     <th>ID</th>
                                     <th>Nom</th>
                                     <th>Description</th>
-                                    <th>Formation</th>
-                                    <th>Mission</th>
-                                    <th>Competence</th>
-                                    <th>Debouche</th>
                                     <th>idSecteur</th>
                                     <th>Actions</th>
                                 </tr>
@@ -514,12 +516,14 @@ function Metier() {
                                         <td>{metier.idMetier}</td>
                                         <td>{metier.nom}</td>
                                         <td>{metier.description}</td>
-                                        <td>{metier.formation}</td>
-                                        <td>{metier.mission}</td>
-                                        <td>{metier.competence}</td>
-                                        <td>{metier.debouche}</td>
                                         <td>{metier.idSecteur}</td>
                                         <td>
+                                             <button  
+                                             className="btn-modifier"
+                                                type="button"
+                                             onClick={() => consulterMetier(metier)}>
+                                                Consulter
+                                            </button>
                                             <button
                                             className="btn-supprimer"
                                                 type="button"
@@ -542,6 +546,72 @@ function Metier() {
                     )}
                 </div>
             )}
+
+            {metierSelectionne && (
+    <div className="metier-modal-overlay">
+        <div className="metier-modal">
+
+            <div className="metier-modal-header">
+                <h2>Détails du métier</h2>
+
+                <button
+                    type="button"
+                    onClick={() => setMetierSelectionne(null)}
+                    className="metier-modal-close"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div className="metier-modal-body">
+
+                <h3>{metierSelectionne.nom}</h3>
+
+                <div className="metier-detail-section">
+                    <h4>Description</h4>
+                    <p>{metierSelectionne.description || "Non renseignée"}</p>
+                </div>
+
+                {[
+                    { titre: "Formation", valeur: metierSelectionne.formation },
+                    { titre: "Missions", valeur: metierSelectionne.mission },
+                    { titre: "Compétences", valeur: metierSelectionne.competence },
+                    { titre: "Débouchés", valeur: metierSelectionne.debouche }
+                ].map((element, index) => (
+                    <div className="metier-detail-section" key={index}>
+                        <h4>{element.titre}</h4>
+
+                        {element.valeur ? (
+                            <ul>
+                                {element.valeur.split(",").map((item, i) => (
+                                    <li key={i}>{item.trim()}</li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p>Non renseigné</p>
+                        )}
+                    </div>
+                ))}
+
+                <div className="metier-detail-section">
+                    <h4>Secteur</h4>
+                    <p>{metierSelectionne.idSecteur}</p>
+                </div>
+
+            </div>
+
+            <div className="metier-modal-footer">
+                <button
+                    type="button"
+                    onClick={() => setMetierSelectionne(null)}
+                >
+                    Fermer
+                </button>
+            </div>
+
+        </div>
+    </div>
+)}
         </section>
     )
 }

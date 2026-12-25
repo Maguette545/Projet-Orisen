@@ -28,6 +28,20 @@ console.log("Utilisateur dans le contexte :", user);
         deconnexion()
         navigate("/");
     };
+    // POUR LA REDIRECTION DES DIFFERENT UTILISATEURS
+    const allerAuDashboard = () => {
+    if (!user) return;
+
+    if (user.role === "admin") {
+        navigate("/dashboardAdmin");
+    } 
+    else if (user.role === "etablissement") {
+        navigate("/dashboardEtablis");
+    } 
+    else if (user.role === "utilisateur") {
+        navigate("/dashboardUsers");
+    }
+};
 
 
     //RECHERCHER UN SECTEUR OU UN METIER
@@ -183,11 +197,15 @@ console.log("Utilisateur dans le contexte :", user);
             <NavLink to="/Secteur">Secteurs & Métiers</NavLink>
             <NavLink to="/Annonce">Anonces & Concours</NavLink>
             <NavLink to="/Etablissement">Etablissements</NavLink>
-           {user &&(
-            <Link to="/dashboardUsers" className='orisen-user-icon'>
-                <LuUserRound size={29}/>
-            </Link>
-           )}
+           {user && (
+            <button
+                type="button"
+                onClick={allerAuDashboard}
+                className="orisen-user-icon"
+            >
+                <LuUserRound size={29} />
+            </button>
+        )}
         </nav>
         
        

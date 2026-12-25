@@ -4,11 +4,8 @@ import { useState } from "react"
 import { useAuth } from "../context/AuthContext";
 import logo from "../images/logoB.jpeg"
 import { LuHouse, LuUserRound, LuHeart, LuChevronRight, LuMenu, LuLockKeyhole } from 'react-icons/lu';
-import AccueilUser from "./rubriqueUser/AccueilUser";
-import ProfilUtilisateur from "./rubriqueUser/profilUser"
-import SecuriteUtilisateur from "./rubriqueUser/changerMotDePasse";
-import FavoriUser from "./rubriqueUser/favoriUser";
-import "../styles/dashboardUser.css"
+import MonEtablissement from "./rubriqueEtablis/monEtablissement"
+import "../styles/dashboardEtablis.css"
 
 
 
@@ -16,14 +13,10 @@ import "../styles/dashboardUser.css"
 function DashboardEtablis() {
 
     const navigate = useNavigate();
-    const {user, deconnexion} = useAuth()
+    const {deconnexion} = useAuth()
+
     const [sidebarOuverte, setSidebarOuverte] = useState(true);
     const [rubriqueActive, setRubriqueActive] = useState("Accueils")
-
-
-    const [nom, setNom] = useState(user?.nom || "")
-    const [email, setEmail] = useState(user?.email || "")
-    const [telephone, setTelephone] = useState(user?.telephone || "")
 
 
     const rubriques = [
@@ -87,7 +80,7 @@ function DashboardEtablis() {
             <div className="dashboard-etablis-zone">
             <header className="bienvenue-etablis-header">
                 <div>
-                    <h2>Bienvenue, {user?.nom} </h2>
+                    <h2>Bienvenue, </h2>
                 <p>
                     Explore les métiers, découvre les formations
                     et construis ton projet d'orientation.
@@ -106,12 +99,8 @@ function DashboardEtablis() {
             <section className="dashboard-etablis-content">
                 <div className="dashboard-etablis-card">
                     <h1> {rubriqueChoisie?.titre} </h1>
+                    { rubriqueActive === "ProfilEtablissement" && <MonEtablissement/>}
                     
-                    { rubriqueActive === "Accueils" && <AccueilUser/>}
-                    { rubriqueActive === "ProfilEtablissemnt" && <ProfilUtilisateur/>}
-                    { rubriqueActive === "securiteEtablis" && <SecuriteUtilisateur/>}
-                    { rubriqueActive === "Formations" && <FavoriUser/>}
-                    { rubriqueActive === "Annonces" && <FavoriUser/>}
 
                 </div>
             </section>

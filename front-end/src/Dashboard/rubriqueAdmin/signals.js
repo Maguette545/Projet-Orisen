@@ -9,7 +9,7 @@ function Signal() {
     const [erreur, setErreur] = useState("")
     const [rubriqueActive, setRubriqueActive] = useState("signalements");
     const [rechercheEffectuee, setRechercheEffectuee] = useState(false);
-    const [signalRecherche, setSignalRecherche] = useState([]);
+    const [signalRecherche, setSignalRecherche] = useState(null);
     const [idRecherche, setIdRecherche] = useState("")
     const [idSupprimer, setIdSupprimer] = useState("")
     const [afficherFormulaire, setAfficherFormulaire] = useState(false)
@@ -104,18 +104,47 @@ function Signal() {
                     }
                 }
             )
-           setSignalRecherche([response.data.signal])
+           setSignalRecherche([response.data.signalement])
+           console.log("Données reçues :", response.data.signalement);
             setRechercheEffectuee(true)
         } catch (error) {
             setErreur("Recherche non effectuer")
             setRechercheEffectuee(true)
         }
     }
+    // POUR LE TRAITEMENT DES NOTIFICATIONS
+    const marquerCommeTraite = async (idSignalement) => {
+    try {
+        const token = localStorage.getItem("token");
 
+        await axios.patch(
+            `http://localhost:8080/api/signalements/${idSignalement}/traiter`,
+            {},
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+        setSignals(prev =>
+            prev.map(signal =>
+                signal.idSignalement === idSignalement
+                    ? { ...signal, estLu: 1 }
+                    : signal
+            )
+        );
+
+    } catch (error) {
+        console.error("Erreur :", error);
+    }
+};
     
      // signalS A AFFICHER
-    const  signalsAffiches = rechercheEffectuee ? signalRecherche : signals;
+   const signalsAffiches = rechercheEffectuee
+    ? (signalRecherche ? [signalRecherche].flat() : [])
+    : signals;
 
+    console.log("Signal affiché :", signalsAffiches);
     return(
         <section className="gestion-section">
             {/* LES FORMULAIRE DE RECHERCHE */}
@@ -150,7 +179,7 @@ function Signal() {
             {rubriqueActive === "signalements" && (
                 <div className="table-container">
                     {chargement ? (
-                        <p>Chargement des secteurs...</p>
+                        <p>Chargement des signal...</p>
                     ) : signalsAffiches.length === 0 ? (
                         <p>Aucun signal trouvé.</p>
                     ) : (
@@ -160,6 +189,7 @@ function Signal() {
                                     <th>ID</th>
                                     <th>email</th>
                                     <th>Description</th>
+                                    <th>Traitement</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -169,6 +199,15 @@ function Signal() {
                                         <td>{signal.idSignalement}</td>
                                         <td>{signal.email}</td>
                                         <td>{signal.description}</td>
+                                        <td>
+                                            <button
+                                                className={signal.estLu === 1 ? "btn-traite" : "btn-a-traiter"}
+                                                onClick={() => marquerCommeTraite(signal.idSignalement)}
+                                                disabled={Number(signal.estLu) === 1}
+                                            >
+                                                {Number(signal.estLu) === 1 ? "Traité" : "À traiter"}
+                                            </button>
+                                        </td>
                                         <td>
                                             <button
                                             className="btn-supprimer"
