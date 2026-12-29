@@ -109,19 +109,15 @@ const rechercherAnnoncesAdmin = async (recherche) => {
 };
 const rechercherAnnoncesEtablis = async (recherche, idEtablissement) => {
     const [resultat] = await db.query(
-        `SELECT * FROM annonce
-         WHERE idEtablissement = ?
-         AND (
-             CAST(idAnnonce AS CHAR) LIKE ?
-             OR titre LIKE ?
-         )
-         ORDER BY dateAjout DESC`,
-        [
-            idEtablissement,
-            `%${recherche}%`,
-            `%${recherche}%`
-        ]
-    );
+    `SELECT * FROM annonce
+     WHERE idEtablissement = ?
+     AND titre LIKE ?
+     ORDER BY dateAjout DESC`,
+    [
+        idEtablissement,
+        `%${recherche}%`
+    ]
+);
 
     return resultat;
 };
@@ -133,16 +129,16 @@ const updateAnnonce = async (idAnnonce, annonce) => {
         SET titre = ?,
             dateExpire = ?,
             contenu = ?,
-            typeAnnonce = ?,
-            imageAnnonce = ?,
+            typeAnnonce = COALESCE(?, typeAnnonce),
+            imageAnnonce = COALESCE(?, imageAnnonce),
             idEtablissement = ?
         WHERE idAnnonce = ?
     `, [
         annonce.titre,
         annonce.dateExpire,
         annonce.contenu || null,
-        annonce.typeAnnonce || "texte",
-        annonce.imageAnnonce || null,
+        annonce.typeAnnonce ?? null,
+        annonce.imageAnnonce ?? null,
         annonce.idEtablissement ?? null,
         idAnnonce
     ]);
@@ -160,10 +156,39 @@ const marquerAnnonceTraitee = async (idAnnonce) => {
     return result;
 };
 
-const deleteAnnonce = async (idAnnonce) =>{
-    const [result] = await db.query(`DELETE FROM annonce WHERE idAnnonce = ? `, [idAnnonce])
-    return result
-}
+const deleteAnnonce = async (idAnnonce) => {
+    let connection;
+
+    try {
+        connection = await db.getConnection();
+        await connection.beginTransaction();
+
+        // 1. Supprimer la notification liée à l'annonce
+        await connection.query(
+            `DELETE FROM notification
+             WHERE typeNotification = 'annonce'
+             AND idElement = ?`,
+            [idAnnonce]
+        );
+
+        // 2. Supprimer l'annonce
+        const [result] = await connection.query(
+            `DELETE FROM annonce WHERE idAnnonce = ?`,
+            [idAnnonce]
+        );
+
+        await connection.commit();
+
+        return result;
+
+    } catch (error) {
+        if (connection) await connection.rollback();
+        throw error;
+
+    } finally {
+        if (connection) connection.release();
+    }
+};
 
 
 module.exports = {createAnnonce, findAnnonceById, getAllAnnonce, updateAnnonce, getAllAnnonceEtablis,

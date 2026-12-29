@@ -98,7 +98,7 @@ router.get("/annonces/etablissement", isEtablis, annonceController.getAllAnnonce
 router.post('/newAnnonce', isAdmin, upload.single("imageAnnonce"), annonceController.createAnnonce)
 router.post('/newAnnoncee', isEtablis, upload.single("imageAnnonce"), annonceController.createAnnonce)
 //recherche
-router.get('/AnnonceI/:annonceId', isAdmin, annonceController.findAnnonceById);
+router.get('/AnnonceI/:annonceId', annonceController.findAnnonceById);
 router.get("/rechercher-annonces-admin", isAdmin, annonceController.rechercherAnnoncesAdmin);
 router.get("/rechercher-annonces-etablis", isEtablis, annonceController.rechercherAnnoncesEtablis);
 
@@ -108,7 +108,7 @@ router.patch('/update-Annonce/:annonceId', isAdmin, upload.single("imageAnnonce"
 router.patch('/update-annonce-etablis/:annonceId', isEtablis, verifyProprieteAnnonce, upload.single("imageAnnonce"), annonceController.updateAnnonce)
 //Suppresion
 router.delete('/delete-Annonce/:annonceId', isAdmin, annonceController.deleteAnnonce)
-router.delete('/delete-annonce/:annonceId', isEtablis, verifyProprieteAnnonce, annonceController.deleteAnnonce)
+router.delete('/delete-annonce-etablis/:annonceId', isEtablis, verifyProprieteAnnonce, annonceController.deleteAnnonce)
 
 //Route pour les notificaations
 router.get('/notifications', verifieUserID, isAdmin, notificationController.getAllNotifications );

@@ -1,327 +1,496 @@
 
-/* =================================
-   STYLE COMMUN DES RUBRIQUES ORISEN
-================================= */
+/* =====================================
+   SECTION GESTION DES ANNONCES
+===================================== */
 
-.dashboard-admin .gestion-section {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  color: #18324b;
-}
-
-/* RECHERCHES */
-
-.dashboard-admin .recherche-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  width: 100%;
-}
-
-.dashboard-admin .form-recherche {
-  display: flex;
-  flex: 1 1 350px;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 16px;
-  background: #ffffff;
-  border: 2px solid #e2e8f0;
-  border-radius: 10px;
-}
-
-.dashboard-admin .form-recherche input {
-  flex: 1 1 140px;
-  min-width: 0;
-  padding: 11px 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  outline: none;
-  font-size: 14px;
-}
-
-.dashboard-admin .form-recherche input:focus,
-.dashboard-admin .champ-formulaire input:focus,
-.dashboard-admin .champ-formulaire textarea:focus {
-  border-color: #16a6a1;
-  border: 2px solid;
-  box-shadow: 0 0 0 3px rgba(22, 166, 161, 0.12);
-}
-
-/* BOUTONS */
-
-.dashboard-admin .gestion-section button {
-  padding: 10px 15px;
-  border: none;
-  border-radius: 7px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.dashboard-admin .gestion-section button:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.dashboard-admin .gestion-section button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.dashboard-admin .btn-rechercher,
-.dashboard-admin .btn-enregistrer {
-  background: #178d89;
-  color: #ffffff;
-}
-
-.dashboard-admin .btn-rechercher:hover,
-.dashboard-admin .btn-enregistrer:hover {
-  background: #118681;
-}
-
-.dashboard-admin .btn-reinitialiser,
-.dashboard-admin .btn-annuler {
-  background: #e8edf2;
-  color: #09233b;
-}
-
-.dashboard-admin .btn-reinitialiser:hover,
-.dashboard-admin .btn-annuler:hover {
-  background: #d8e1e9;
-}
-
-.dashboard-admin .btn-creer {
-  align-self: flex-start;
-  background: #183b5b;
-  color: #ffffff;
-}
-
-.dashboard-admin .btn-creer:hover {
-  background: #102d46;
-}
-
-.dashboard-admin .btn-modifier {
-  background: #dceff0;
-  color: #075157;
-  margin-right: 6px;
-  margin-left: 15px;
-}
-
-.dashboard-admin .btn-supprimer {
-  background: #fee2e2;
-  color: #8f0f05;
-}
-
-/* FORMULAIRES CREATION / MODIFICATION */
-
-.dashboard-admin .form-gestion {
-  width: 100%;
-  max-width: 650px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(24, 50, 75, 0.06);
-}
-
-.dashboard-admin .form-gestion > p {
-  margin: 0;
-  color: #183b5b;
-  font-size: 19px;
-  font-weight: 700;
-}
-
-
-.champ-formulaire {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 18px;
+.gestion-section {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
     color: #172554;
-    font-weight: 600;
 }
 
-.champ-formulaire input,
-.champ-formulaire textarea,
-.champ-formulaire select {
+/* =====================================
+   RECHERCHE
+===================================== */
+
+.gestion-section .recherche-container {
     width: 100%;
-    box-sizing: border-box;
-    padding: 12px 14px;
-
-    font-family: inherit;
-    font-size: 14px;
-    color: #263449;
-
-    background: #FFFFFF;
-    border: 1px solid #DCE4EA;
-    border-radius: 8px;
-    outline: none;
-
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease;
+    margin-bottom: 22px;
 }
 
-.champ-formulaire textarea {
-    resize: vertical;
-    min-height: 100px;
-    line-height: 1.6;
-}
-
-.champ-formulaire input:focus,
-.champ-formulaire textarea:focus,
-.champ-formulaire select:focus {
-    border-color: #0891B2;
-    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
-}
-
-.dashboard-admin .form-gestion button {
-  align-self: flex-start;
-}
-
-/* TABLEAUX */
-
-.dashboard-admin .table-container {
-  width: 100%;
-  overflow-x: auto;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-}
-
-.dashboard-admin .users-table {
-  width: 100%;
-  min-width: 600px;
-  border-collapse: collapse;
-  background: #ffffff;
-}
-
-.dashboard-admin .users-table th {
-  padding: 15px;
-  text-align: left;
-  background: #183b5b;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.dashboard-admin .users-table td {
-  padding: 14px 15px;
-  border-bottom: 1px solid #e8edf2;
-  color: #334155;
-  font-size: 14px;
-}
-
-.dashboard-admin .users-table tbody tr:nth-child(even) {
-  background: #f5f8fa;
-}
-
-.dashboard-admin .users-table tbody tr:hover {
-  background: #eaf6f5;
-}
-
-.dashboard-admin .users-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-/* MESSAGES */
-
-.dashboard-admin .gestion-section .message-erreur {
-  padding: 12px;
-  border-radius: 7px;
-  background: #fee2e2;
-  color: #b42318;
-}
-
-.dashboard-admin .gestion-section .message-succes {
-  padding: 12px;
-  border-radius: 7px;
-  background: #dff5ed;
-  color: #16734b;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-  .dashboard-admin .recherche-container {
-    flex-direction: column;
-  }
-
-  .dashboard-admin .form-recherche {
-    flex-direction: column;
-  }
-
-  .dashboard-admin .form-recherche button {
-    width: 100%;
-  }
-
-  .dashboard-admin .form-gestion {
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 17px;
-  }
-}
-/* Conteneur des formulaires */
-.recherche-container {
+.gestion-section .form-recherche {
     display: flex;
+    align-items: center;
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 15px;
-    width: 100%;
-    margin-bottom: 20px;
 }
 
-/* Chaque formulaire */
-.form-recherche {
-    display: flex;
-    flex: 1 1 300px;
-    flex-wrap: wrap;
-    gap: 10px;
-    min-width: 0;
-}
-
-/* Champs de recherche */
-.form-recherche input {
-    flex: 1 1 180px;
-    min-width: 0;
-    padding: 11px 14px;
+.gestion-section .form-recherche input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     outline: none;
+    font-size: 14px;
+    background: white;
 }
 
-/* Boutons */
-.form-recherche button {
-    padding: 11px 15px;
-    border: none;
-    border-radius: 8px;
+.gestion-section .form-recherche input:focus {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+.gestion-section button {
     cursor: pointer;
+    transition: 0.25s ease;
+    font-weight: 600;
+}
+
+/* =====================================
+   BOUTONS PRINCIPAUX
+===================================== */
+
+.gestion-section .btn-rechercher,
+.gestion-section .btn-creer {
+    background: #172554;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
+.gestion-section .btn-rechercher:hover,
+.gestion-section .btn-creer:hover {
+    background: #0891b2;
+}
+
+.gestion-section .btn-réinitialiser {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
+.gestion-section .btn-réinitialiser:hover {
+    background: #cbd5e1;
+}
+
+/* =====================================
+   TABLEAU DES ANNONCES
+===================================== */
+
+.gestion-section .table-container {
+    width: 100%;
+    margin-top: 25px;
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+.gestion-section .users-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    background: white;
+}
+
+.gestion-section .users-table thead {
+    background: #172554;
+    color: white;
+}
+
+.gestion-section .users-table th {
+    padding: 16px 14px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
     white-space: nowrap;
 }
 
-/* Tablettes */
-@media screen and (max-width: 768px) {
-    .recherche-container {
-        flex-direction: column;
-    }
+.gestion-section .users-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    color: #334155;
+    vertical-align: middle;
+}
 
-    .form-recherche {
-        width: 100%;
+.gestion-section .users-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.gestion-section .users-table tbody tr:hover {
+    background: #f0fdfe;
+}
+
+.gestion-section .users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =====================================
+   BOUTONS DU TABLEAU
+===================================== */
+
+.gestion-section .btn-a-traiter,
+.gestion-section .btn-traite,
+.gestion-section .btn-supprimer,
+.gestion-section .btn-modifier,
+.gestion-section .btn-consulter {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin: 3px;
+    white-space: nowrap;
+}
+
+.gestion-section .btn-a-traiter {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.gestion-section .btn-traite {
+    background: #dcfce7;
+    color: #166534;
+    cursor: not-allowed;
+}
+
+.gestion-section .btn-supprimer {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.gestion-section .btn-supprimer:hover {
+    background: #fecaca;
+}
+
+.gestion-section .btn-modifier {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.gestion-section .btn-modifier:hover {
+    background: #bfdbfe;
+}
+
+.gestion-section .btn-consulter {
+    background: #cffafe;
+    color: #0e7490;
+}
+
+.gestion-section .btn-consulter:hover {
+    background: #a5f3fc;
+}
+
+/* =====================================
+   FORMULAIRE CREATION / MODIFICATION
+===================================== */
+
+.gestion-section .form-gestion {
+    background: white;
+    padding: 25px;
+    margin-top: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.gestion-section .form-gestion h2 {
+    font-size: 21px;
+    color: #172554;
+    margin: 0 0 10px;
+}
+
+.gestion-section .champ-formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gestion-section .form-gestion input,
+.gestion-section .form-gestion textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.gestion-section .form-gestion input:focus,
+.gestion-section .form-gestion textarea:focus {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+.gestion-section .form-gestion textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.gestion-section .form-gestion img {
+    max-width: 260px;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 5px;
+    background: #f8fafc;
+}
+
+.gestion-section .btn-enregistrer {
+    background: #0891b2;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+}
+
+.gestion-section .btn-enregistrer:hover {
+    background: #0e7490;
+}
+
+.gestion-section .btn-annuler {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+}
+
+.gestion-section .message-erreur {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* =====================================
+   FENETRE DETAIL DE L'ANNONCE
+===================================== */
+
+.gestion-section .modal-demande {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.gestion-section .modal-demande-contenu {
+    width: 100%;
+    max-width: 850px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-sizing: border-box;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    animation: apparitionDetail 0.25s ease;
+}
+
+@keyframes apparitionDetail {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-/* Téléphones */
-@media screen and (max-width: 480px) {
-    .form-recherche {
+/* En-tête */
+
+.gestion-section .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 17px;
+    margin-bottom: 22px;
+}
+
+.gestion-section .detail-header h2 {
+    margin: 0;
+    font-size: 23px;
+    color: #172554;
+}
+
+.gestion-section .detail-close {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 25px;
+}
+
+.gestion-section .detail-close:hover {
+    background: #fecaca;
+}
+
+/* Informations générales */
+
+.gestion-section .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.gestion-section .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.gestion-section .detail-item span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gestion-section .detail-item strong {
+    color: #172554;
+    font-size: 14px;
+}
+
+/* Contenu de l'annonce */
+
+.gestion-section .detail-section {
+    margin-top: 22px;
+}
+
+.gestion-section .detail-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #172554;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.gestion-section .detail-description {
+    padding: 18px;
+    background: #f8fafc;
+    border-left: 4px solid #0891b2;
+    border-radius: 8px;
+    color: #334155;
+    line-height: 1.8;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* IMAGE BIEN VISIBLE */
+
+.gestion-section .detail-image-annonce {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 520px;
+    min-height: 200px;
+    object-fit: contain;
+    object-position: center;
+    margin: 15px auto;
+    padding: 10px;
+    box-sizing: border-box;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+/* Pied de fenêtre */
+
+.gestion-section .detail-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.gestion-section .btn-fermer-detail {
+    padding: 11px 20px;
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    border-radius: 8px;
+}
+
+.gestion-section .btn-fermer-detail:hover {
+    background: #cbd5e1;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+    .gestion-section {
+        padding: 12px;
+    }
+
+    .gestion-section .form-recherche {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .gestion-section .form-recherche input {
+        width: 100%;
+    }
+
+    .gestion-section .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gestion-section .modal-demande {
+        padding: 10px;
+    }
+
+    .gestion-section .modal-demande-contenu {
+        padding: 18px;
+        max-height: 95vh;
+    }
+
+    .gestion-section .detail-header h2 {
+        font-size: 19px;
+    }
+
+    .gestion-section .detail-image-annonce {
+        min-height: 150px;
+        max-height: 350px;
+    }
+
+    .gestion-section .detail-footer {
         flex-direction: column;
     }
 
-    .form-recherche input,
-    .form-recherche button {
+    .gestion-section .detail-footer button {
         width: 100%;
     }
 }

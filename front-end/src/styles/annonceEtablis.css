@@ -1,0 +1,486 @@
+
+/* =========================================
+   GESTION DES ANNONCES - ÉTABLISSEMENT
+========================================= */
+
+.gestion-section-etablis {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #172554;
+}
+
+/* RECHERCHE */
+
+.recherche-container-etablis {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.form-recherche-etablis {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-recherche-etablis input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-recherche-etablis input:focus {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+.btn-rechercher-etablis,
+.btn-réinitialiser-etablis {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-rechercher-etablis {
+    background: #0891b2;
+    color: white;
+}
+
+.btn-rechercher-etablis:hover {
+    background: #0e7490;
+}
+
+.btn-réinitialiser-etablis {
+    background: #e2e8f0;
+    color: #172554;
+}
+
+.btn-réinitialiser-etablis:hover {
+    background: #cbd5e1;
+}
+
+/* BOUTON CREATION */
+
+.btn-creer-etablis {
+    margin: 5px 0 20px;
+    padding: 12px 20px;
+    background: #172554;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-creer-etablis:hover {
+    background: #1e3a8a;
+}
+
+/* MESSAGE ERREUR */
+
+.message-erreur-etablis {
+    margin: 12px 0;
+    padding: 12px 15px;
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+}
+
+/* FORMULAIRE */
+
+.form-gestion-etablis {
+    width: 100%;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    box-sizing: border-box;
+}
+
+.form-gestion-etablis h2 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 21px;
+}
+
+.champ-formulaire-etablis {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.champ-formulaire-etablis input,
+.champ-formulaire-etablis textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.champ-formulaire-etablis input:focus,
+.champ-formulaire-etablis textarea:focus {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+.champ-formulaire-etablis textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-gestion-etablis > label:not(.champ-formulaire-etablis) {
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-gestion-etablis > input[type="file"] {
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+}
+
+.form-gestion-etablis > img {
+    max-width: 200px;
+    max-height: 150px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+/* BOUTONS DU FORMULAIRE */
+
+.btn-enregistrer-etablis,
+.btn-annuler-etablis {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-enregistrer-etablis {
+    background: #0891b2;
+    color: white;
+}
+
+.btn-enregistrer-etablis:hover {
+    background: #0e7490;
+}
+
+.btn-enregistrer-etablis:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-annuler-etablis {
+    background: #e2e8f0;
+    color: #172554;
+}
+
+.btn-annuler-etablis:hover {
+    background: #cbd5e1;
+}
+
+/* TABLEAU */
+
+.table-container-etablis {
+    width: 100%;
+    margin-top: 20px;
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+}
+
+.users-table-etablis {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table-etablis thead {
+    background: #172554;
+    color: white;
+}
+
+.users-table-etablis th,
+.users-table-etablis td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.users-table-etablis th {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.users-table-etablis td {
+    font-size: 14px;
+    color: #334155;
+}
+
+.users-table-etablis tbody tr:hover {
+    background: #f0fdfa;
+}
+
+.users-table-etablis td img {
+    width: 85px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+/* ACTIONS DU TABLEAU */
+
+.btn-supprimer-etablis,
+.btn-modifier-etablis,
+.btn-consulter-etablis {
+    display: inline-block;
+    margin: 3px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-supprimer-etablis {
+    background: #e64a4a;
+}
+
+.btn-supprimer-etablis:hover {
+    background: #e64a4a;
+}
+
+.btn-modifier-etablis {
+    background: #0891b2;
+}
+
+.btn-modifier-etablis:hover {
+    background: #0e7490;
+}
+
+.btn-consulter-etablis {
+    background: #172554;
+}
+
+.btn-consulter-etablis:hover {
+    background: #1e3a8a;
+}
+
+/* MODALE DES DETAILS */
+
+.modal-demande-etablis {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.65);
+    overflow-y: auto;
+}
+
+.modal-demande-contenu-etablis {
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+/* EN-TETE DE LA MODALE */
+
+.detail-header-etablis {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-header-etablis h2 {
+    margin: 0;
+    color: #172554;
+    font-size: 22px;
+}
+
+.detail-close-etablis {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.detail-close-etablis:hover {
+    background: #fecaca;
+}
+
+/* INFORMATIONS GENERALES */
+
+.detail-grid-etablis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.detail-item-etablis {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.detail-item-etablis span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.detail-item-etablis strong {
+    color: #172554;
+    font-size: 14px;
+}
+
+/* CONTENU ET IMAGE */
+
+.detail-section-etablis {
+    margin: 20px 0;
+}
+
+.detail-section-etablis h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #172554;
+    font-size: 16px;
+}
+
+.detail-description-etablis {
+    padding: 15px;
+    background: #f0fdfa;
+    border-left: 4px solid #0891b2;
+    border-radius: 7px;
+    color: #334155;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.detail-image-annonce-etablis {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    max-height: 300px;
+    margin: 10px auto;
+    object-fit: contain;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+/* PIED DE LA MODALE */
+
+.detail-footer-etablis {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 15px;
+    margin-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn-fermer-detail-etablis {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #172554;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-fermer-detail-etablis:hover {
+    background: #1e3a8a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .gestion-section-etablis {
+        padding: 12px;
+    }
+
+    .form-recherche-etablis {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-recherche-etablis input,
+    .btn-rechercher-etablis,
+    .btn-réinitialiser-etablis {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-gestion-etablis {
+        padding: 18px;
+    }
+
+    .detail-grid-etablis {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-demande-etablis {
+        padding: 10px;
+    }
+
+    .modal-demande-contenu-etablis {
+        padding: 18px;
+        max-height: 95vh;
+    }
+}

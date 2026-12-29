@@ -1,6 +1,6 @@
 
 import {Link, useNavigate } from "react-router-dom";
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useAuth } from "../context/AuthContext";
 import logo from "../images/logoB.jpeg"
 import { LuHouse, LuUserRound, LuHeart, LuChevronRight, LuMenu, LuLockKeyhole } from 'react-icons/lu';
@@ -22,6 +22,11 @@ function DashboardEtablis() {
 
     const [etablis, setEtablis] = useState(null)
     const [nom, setNom] = useState(etablis?.nom || "")
+    useEffect(() => {
+    if (etablis) {
+        setNom(etablis.nom || "");
+    }
+    }, [etablis]);
 
     const rubriques = [
         { id : "Accueils", titre : " Accueil", Icone : LuHouse },
@@ -83,12 +88,12 @@ function DashboardEtablis() {
 
             <div className="dashboard-etablis-zone">
             <header className="bienvenue-etablis-header">
-                <div>
-                    <h2>Bienvenue, {etablis?.nom} </h2>
-                <p>
-                    Explore les métiers, découvre les formations
-                    et construis ton projet d'orientation.
-                </p>
+                 <div>
+                    <h2>Bienvenue, {etablis?.nom} !</h2>
+                    <p>
+                        Gérez vos annonces, mettez à jour les informations de votre établissement <br/>
+                        et partagez vos formations avec les futurs étudiants.
+                    </p>
                 </div>
                 
             <div className='dashboard-etablis-retour'>    

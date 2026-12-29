@@ -1,4 +1,4 @@
-import "../../styles/rubriqueAdmin.css"
+import "../../styles/annonceEtablis.css"
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -9,7 +9,7 @@ function Annonce() {
     const [idRecherche, setIdRecherche] = useState("");
     const [rubriqueActive, setRubriqueActive] = useState("Annonces");
     const [rechercheEffectuee, setRechercheEffectuee] = useState(false);
-    const [annonceRecherche, setAnnonceRecherche] = useState(null);
+    const [annonceRecherche, setAnnonceRecherche] = useState("");
     const [afficherFormulaire, setAfficherFormulaire] = useState(false);
     const [idSupprimer, setIdSupprimer] = useState("");
     const [idUpdate, setIdUpdate] = useState("");
@@ -96,10 +96,11 @@ console.log("Type :", typeof imageAnnonce);
                         }
                     }
                 );
-                console.log("Données reçues :", response.data);
+                console.log("Annonces reçues :", response.data);
+                
                 setAnnonces(response.data.annonces || []);
                 setRechercheEffectuee(false);
-                setAnnonceRecherche(null);
+                setAnnonceRecherche("");
 
             } catch (error) {
                 console.error(error);
@@ -116,8 +117,7 @@ console.log("Type :", typeof imageAnnonce);
     // RECHERCHER UNE ANNONCE
    const rechercherAnnonces = async (e) => {
     e.preventDefault();
-
-    if (!annonceRecherche.trim()) {
+    if (!annonceRecherche || !annonceRecherche.trim()) {
         setRechercheEffectuee(false);
         await recupereAnnonceEtablis();
         return;
@@ -137,9 +137,9 @@ console.log("Type :", typeof imageAnnonce);
                 }
             }
         );
-
+      console.log("Résultat reçu :", response.data.annonces);
         setAnnonces(response.data.annonces);
-        setRechercheEffectuee(false);
+        setRechercheEffectuee(true);
 
     } catch (error) {
         console.error(
@@ -160,7 +160,7 @@ console.log("Type :", typeof imageAnnonce);
             }
 
             const response = await axios.delete(
-                `http://localhost:8080/api/delete-Annonce/${idSupprimer}`,
+                `http://localhost:8080/api/delete-annonce-etablis/${idSupprimer}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -185,7 +185,7 @@ console.log("Type :", typeof imageAnnonce);
                 annonceRecherche &&
                 Number(annonceRecherche.idAnnonce) === Number(idSupprimer)
             ) {
-                setAnnonceRecherche(null);
+                setAnnonceRecherche("");
             }
 
         } catch (error) {
@@ -209,12 +209,6 @@ const updateAnnonce = async (idUpdate) => {
 
         if (!token) {
             setErreur("Session expirée. Veuillez vous reconnecter.");
-            return;
-        }
-
-        // Vérifier les champs
-        if (!titre.trim() || !contenu.trim() || !dateExpire) {
-            setErreur("Tous les champs sont obligatoires.");
             return;
         }
 
@@ -242,14 +236,8 @@ const updateAnnonce = async (idUpdate) => {
         );
         console.log("Réponse du serveur :", response.data);
 
-        // Actualiser l'annonce dans le tableau
-        setAnnonces((anciennesAnnonces) =>
-            anciennesAnnonces.map((ancienneAnnonce) =>
-                Number(ancienneAnnonce.idAnnonce) === Number(idUpdate)
-                    ? { ...ancienneAnnonce, ...response.data.annonce }
-                    : ancienneAnnonce
-            )
-        );
+        // Actualiser le tableau après modification
+            await  recupereAnnonceEtablis();
         // Actualiser également le résultat de recherche
         setAnnonceRecherche((ancienneAnnonce) =>
             ancienneAnnonce &&
@@ -349,39 +337,40 @@ const updateAnnonce = async (idUpdate) => {
     const annoncesAffichees = annonces;
 
     return (
-        <section className="gestion-section">
+        <section className="gestion-section-etablis">
             {/* RECHERCHE PAR ID */}
-            <div className="recherche-container">
-                <form className="form-recherche" onSubmit={rechercherAnnonces}>
-                <input
-                    type="text"
-                    placeholder="Rechercher par titre"
-                    value={idRecherche}
-                    onChange={(e) => setIdRecherche(e.target.value)}
-                />
-                <button className="btn-rechercher" type="submit">
-                    Rechercher
-                </button>
-                <button
-                    type="button"
-                    className="btn-réinitialiser"
-                    onClick={() => {
-                        setIdRecherche("");
-                        setAnnonceRecherche(null);
-                        setErreur("");
-                        setRechercheEffectuee(false);
-                    }}
-                >
-                    Réinitialiser
-                </button>
+            <div className="recherche-container-etablis">
+                    <form className="form-recherche-etablis" onSubmit={rechercherAnnonces}>
+                        <input
+                            type="text"
+                            placeholder="Rechercher par titre"
+                            value={annonceRecherche}
+                            onChange={(e) => setAnnonceRecherche(e.target.value)}
+                        />
 
-            </form>
-            </div>
+                        <button className="btn-rechercher-etablis" type="submit">
+                            Rechercher
+                        </button>
+
+                        <button
+                            type="button"
+                            className="btn-réinitialiser-etablis"
+                            onClick={() => {
+                                setAnnonceRecherche("");
+                                setErreur("");
+                                setRechercheEffectuee(false);
+                                recupereAnnonceEtablis();
+                            }}
+                        >
+                            Réinitialiser
+                        </button>
+                    </form>
+                </div>
             
             {/* BOUTON CREER UNE ANNONCE */}
             <button
                 type="button"
-                className="btn-creer"
+                className="btn-creer-etablis"
                 onClick={() => {
                     if (afficherFormulaire) {
                         fermerFormulaire();
@@ -393,11 +382,11 @@ const updateAnnonce = async (idUpdate) => {
                 {afficherFormulaire ? "Fermer le formulaire" : "Créer une annonce"}
             </button>
             {erreur && (
-                <p className="message-erreur">{erreur}</p>
+                <p className="message-erreur-etablis">{erreur}</p>
             )}
             {/* FORMULAIRE UNIQUE : CREATION ET MODIFICATION */}
             {afficherFormulaire && (
-                <form className="form-gestion"
+                <form className="form-gestion-etablis"
                     onSubmit={(e) => {
                         e.preventDefault();
                         if (idUpdate) {
@@ -410,7 +399,7 @@ const updateAnnonce = async (idUpdate) => {
                     <h2>
                         {idUpdate ? "Modifier une annonce" : "Créer une annonce"}
                     </h2>
-                    <label className="champ-formulaire" >
+                    <label className="champ-formulaire-etablis" >
                         Titre
                         <input
                             type="text"
@@ -419,7 +408,7 @@ const updateAnnonce = async (idUpdate) => {
                             required
                         />
                     </label>
-                    <label className="champ-formulaire">
+                    <label className="champ-formulaire-etablis">
                         Contenu
                         <textarea
                             value={contenu}
@@ -453,7 +442,7 @@ const updateAnnonce = async (idUpdate) => {
                             width="200"
                         />
                     )}
-                    <label className="champ-formulaire">
+                    <label className="champ-formulaire-etablis">
                         Date d'expiration
                         <input
                             type="date"
@@ -462,11 +451,11 @@ const updateAnnonce = async (idUpdate) => {
                             required
                         />
                     </label>
-                    <button className="btn-enregistrer" type="submit" disabled={chargement}>
+                    <button className="btn-enregistrer-etablis" type="submit" disabled={chargement}>
                         {chargement ? "Enregistrement..." : idUpdate
                          ? "Enregistrer les modifications" : "Publier l'annonce"}
                     </button>
-                    <button className="btn-annuler"
+                    <button className="btn-annuler-etablis"
                         type="button"
                         onClick={fermerFormulaire}
                     >
@@ -477,13 +466,13 @@ const updateAnnonce = async (idUpdate) => {
 
             {/* TABLEAU DES ANNONCES */}
             {rubriqueActive === "Annonces" && (
-                <div className="table-container">
+                <div className="table-container-etablis">
                     {chargement ? (
                         <p>Chargement des annonces...</p>
                     ) : annoncesAffichees.length === 0 ? (
                         <p>Aucune annonce trouvée.</p>
                     ) : (
-                        <table className="users-table">
+                        <table className="users-table-etablis">
                             <thead>
                                 <tr>
                                     <th>ID</th>
@@ -512,12 +501,20 @@ const updateAnnonce = async (idUpdate) => {
                                         </td>
 
                                         <td>
-                                            {annonce.imageAnnonce ? "Image disponible" : "Aucune image"}
+                                            {annonce.imageAnnonce ? (
+                                                <img
+                                                    src={`http://localhost:8080${annonce.imageAnnonce}`}
+                                                    alt={annonce.titre}
+                                                    width="100"
+                                                />
+                                            ) : (
+                                                "Aucune image"
+                                            )}
                                         </td>
 
                                         <td>
                                             <button
-                                                className="btn-supprimer"
+                                                className="btn-supprimer-etablis"
                                                 type="button"
                                                 onClick={() => supprimerAnnonce(annonce.idAnnonce)}
                                             >
@@ -525,7 +522,7 @@ const updateAnnonce = async (idUpdate) => {
                                             </button>
 
                                             <button
-                                                className="btn-modifier"
+                                                className="btn-modifier-etablis"
                                                 type="button"
                                                 onClick={() => ouvrirModification(annonce)}
                                             >
@@ -534,7 +531,7 @@ const updateAnnonce = async (idUpdate) => {
                                         </td>
                                         <td>
                                             <button
-                                                className="btn-consulter"
+                                                className="btn-consulter-etablis"
                                                 type="button"
                                                 onClick={() => consulterAnnonce(annonce.idAnnonce)}
                                             >
@@ -555,16 +552,16 @@ const updateAnnonce = async (idUpdate) => {
 
     {/* LA FENÊTRE DE DÉTAIL DES ANNONCES */}
 {annonceSelectionnee && (
-    <div className="modal-demande">
-        <div className="modal-demande-contenu">
+    <div className="modal-demande-etablis">
+        <div className="modal-demande-contenu-etablis">
         {/* EN-TÊTE */}
-            <div className="detail-header">
+            <div className="detail-header-etablis">
                 <div>
                     <h2>Détails de l'annonce</h2>
                 </div>
 
                 <button
-                    className="detail-close"
+                    className="detail-close-etablis"
                     onClick={() => setAnnonceSelectionnee(null)}
                 >
                     ×
@@ -572,29 +569,29 @@ const updateAnnonce = async (idUpdate) => {
             </div>
 
         {/* INFORMATIONS GÉNÉRALES */}
-        <div className="detail-grid">
+        <div className="detail-grid-etablis">
 
-            <div className="detail-item">
+            <div className="detail-item-etablis">
                 <span>Titre de l'annonce</span>
                 <strong>{annonceSelectionnee.titre || "Sans titre"}</strong>
             </div>
 
-            <div className="detail-item">
+            <div className="detail-item-etablis">
                 <span>Date de publication</span>
                 <strong>{annonceSelectionnee.dateAjout || "Non renseignée"}</strong>
             </div>
 
-            <div className="detail-item">
+            <div className="detail-item-etablis">
                 <span>Date d'expiration</span>
                 <strong>{annonceSelectionnee.dateExpire || "Non renseignée"}</strong>
             </div>
 
-            <div className="detail-item">
+            <div className="detail-item-etablis">
                 <span>Type d'annonce</span>
                 <strong>{annonceSelectionnee.typeAnnonce || "Texte"}</strong>
             </div>
 
-            <div className="detail-item">
+            <div className="detail-item-etablis">
                 <span>Établissement</span>
                 <strong>{annonceSelectionnee.nomEtablissement || "Non renseigné"}</strong>
             </div>
@@ -602,20 +599,20 @@ const updateAnnonce = async (idUpdate) => {
         </div>
 
         {/* CONTENU */}
-        <div className="detail-section">
+        <div className="detail-section-etablis">
             <h4>
                 <i className="fa-solid fa-align-left"></i>
                 Contenu de l'annonce
             </h4>
 
-            <p className="detail-description">
+            <p className="detail-description-etablis">
                 {annonceSelectionnee.contenu || "Aucun contenu fourni."}
             </p>
         </div>
 
         {/* IMAGE */}
         {annonceSelectionnee.imageAnnonce && (
-            <div className="detail-section">
+            <div className="detail-section-etablis">
                 <h4>
                     <i className="fa-solid fa-image"></i>
                     Image de l'annonce
@@ -630,10 +627,10 @@ const updateAnnonce = async (idUpdate) => {
         )}
 
         {/* PIED DE FENÊTRE */}
-        <div className="detail-footer">
+        <div className="detail-footer-etablis">
 
             <button
-                className="btn-fermer-detail"
+                className="btn-fermer-detail-etablis"
                 onClick={() => setAnnonceSelectionnee(null)}
             >
                 Fermer

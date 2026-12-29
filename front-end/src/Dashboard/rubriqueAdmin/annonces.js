@@ -80,8 +80,7 @@ console.log("Type :", typeof imageAnnonce);
     };
 
     // RECUPERER TOUTES LES ANNONCES
-    useEffect(() => {
-        const recupereAnnonce = async () => {
+    const recupereAnnonce = async () => {
             setChargement(true);
 
             try {
@@ -106,6 +105,7 @@ console.log("Type :", typeof imageAnnonce);
             }
         };
 
+    useEffect(() => {
         recupereAnnonce();
     }, []);
 
@@ -207,17 +207,11 @@ const updateAnnonce = async (idUpdate) => {
             return;
         }
 
-        // Vérifier les champs
-        if (!titre.trim() || !contenu.trim() || !dateExpire) {
-            setErreur("Tous les champs sont obligatoires.");
-            return;
-        }
-
         // Préparer les données avec FormData
         const formData = new FormData();
 
-        formData.append("titre", titre.trim());
-        formData.append("contenu", contenu.trim());
+        formData.append("titre", (titre || "").trim());
+        formData.append("contenu", (contenu || "").trim());
         formData.append("dateExpire", dateExpire);
 
         // Ajouter une nouvelle image uniquement si elle est sélectionnée
@@ -237,14 +231,8 @@ const updateAnnonce = async (idUpdate) => {
         );
         console.log("Réponse du serveur :", response.data);
 
-        // Actualiser l'annonce dans le tableau
-        setAnnonces((anciennesAnnonces) =>
-            anciennesAnnonces.map((ancienneAnnonce) =>
-                Number(ancienneAnnonce.idAnnonce) === Number(idUpdate)
-                    ? { ...ancienneAnnonce, ...response.data.annonce }
-                    : ancienneAnnonce
-            )
-        );
+        await recupereAnnonce()
+
         // Actualiser également le résultat de recherche
         setAnnonceRecherche((ancienneAnnonce) =>
             ancienneAnnonce &&
@@ -511,10 +499,8 @@ const updateAnnonce = async (idUpdate) => {
                                 <tr>
                                     <th>ID</th>
                                     <th>Titre</th>
-                                    <th>Contenu</th>
                                     <th>Nom établissement</th>
                                     <th>Type d'annonce</th>
-                                    <th>Image</th>
                                     <th>Traitement</th>
                                     <th>Actions</th>
                                     <th>Consulter la demande</th>
@@ -529,15 +515,7 @@ const updateAnnonce = async (idUpdate) => {
                                         <td>{annonce.titre}</td>
 
                                         <td>
-                                            {annonce.contenu || "Aucun contenu"}
-                                        </td>
-
-                                        <td>
                                             {annonce.nomEtablissement || "—"}
-                                        </td>
-
-                                        <td>
-                                            {annonce.typeAnnonce === "image" ? "Image" : "Texte"}
                                         </td>
 
                                         <td>
@@ -545,6 +523,7 @@ const updateAnnonce = async (idUpdate) => {
                                         </td>
 
                                         <td>
+                                        {annonce.nomEtablissement != null && (
                                             <button
                                                 className={
                                                     Number(annonce.estLu) === 1
@@ -556,6 +535,7 @@ const updateAnnonce = async (idUpdate) => {
                                             >
                                                 {Number(annonce.estLu) === 1 ? "Traité" : "À traiter"}
                                             </button>
+                                        )}
                                         </td>
                                         <td>
                                             <button

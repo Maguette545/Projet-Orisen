@@ -4,7 +4,7 @@ const notification = require('../models/notification');
 //Creation d'annonce
 const createAnnonce = async (req, res) =>{
     try {
-        const {titre, dateExpire, contenu, typeAnnonce} = req.body
+        const {titre, dateExpire, contenu} = req.body
         let idEtablissement = null;
 
         if (req.etablisId) {
@@ -12,7 +12,15 @@ const createAnnonce = async (req, res) =>{
         }
 
         const imageAnnonce = req.file ? `/uploads/annonces/${req.file.filename}` : null;
+        let typeAnnonce;
 
+        if (imageAnnonce && contenu?.trim()) {
+            typeAnnonce = "mixte";
+        } else if (imageAnnonce) {
+            typeAnnonce = "image";
+        } else {
+            typeAnnonce = "texte";
+        }
         const newAnnonce = await annonce.createAnnonce({titre, dateExpire, contenu, typeAnnonce, 
                             imageAnnonce, idEtablissement})
         // Création automatique de la notification
@@ -113,11 +121,11 @@ const rechercherAnnoncesEtablis = async (req, res) => {
             });
         }
 
-        const annonces = await annonceModel.rechercherAnnoncesEtablis(
+        const annonces = await annonce.rechercherAnnoncesEtablis(
             recherche.trim(),
             idEtablissement
         );
-
+       
         return res.status(200).json({
             message: "Recherche des annonces effectuée avec succès.",
             annonces
@@ -162,16 +170,32 @@ const rechercherAnnoncesAdmin = async (req, res) => {
 const updateAnnonce = async (req, res) => {
     try {
         // 1. Récupérer les données envoyées par React
-        const { titre, dateExpire, contenu, typeAnnonce, imageAnnonce} = req.body;
+        const { titre, dateExpire, contenu} = req.body;
         // Récupérer l'établissement connecté depuis le token
         const idEtablissement = req.etablisId;
 
         // 2. Récupérer l'identifiant dans l'URL
         const { annonceId } = req.params;
+         // 3. Récupérer la nouvelle image
+        const imageAnnonce = req.file
+            ? `/uploads/annonces/${req.file.filename}`
+            : null;
+        let typeAnnonce;
 
+            if (imageAnnonce && contenu?.trim()) {
+                typeAnnonce = "mixte";
+            } else if (imageAnnonce) {
+                typeAnnonce = "image";
+            } else {
+                typeAnnonce = "texte";
+            }
         // 4. Appeler le modèle pour effectuer la modification
         const updateA = await annonce.updateAnnonce(annonceId, {
             titre, dateExpire, contenu, typeAnnonce, imageAnnonce, idEtablissement });
+
+            // 6. Récupérer l'annonce actualisée
+        const annonceActualisee =
+            await annonce.findAnnonceById(annonceId);
 
         return res.status(200).json({message: "Annonce mise à jour", updateA });
 
