@@ -1,5 +1,5 @@
 const express = require('express')
-
+const bcrypt = require('bcrypt')
 const db = require('../config/connection')
 
 const createEtablis = async (etablissement) =>{
@@ -43,7 +43,7 @@ const findEtablisByEmail = async (email) => {
 
 const findEtablisById = async (idEtablissement) =>{
     const [result] = await db.query( `SELECT idEtablissement, nom, adresse, email, telephone, region, 
-        statut, siteWeb, logo, formation, justificatifs
+        statut, siteWeb, logo, formation, description, justificatifs
                 FROM etablissement WHERE idEtablissement = ?`, [idEtablissement])
             return result[0]
 }
@@ -98,6 +98,29 @@ const deleteEtablis = async (idEtablissement) =>{
     return result
 }
 
+const findMotDePasseByID = async (idEtablissement) => {
+
+    const [result] = await db.query(
+        `SELECT motDePasse
+         FROM etablissement
+         WHERE idEtablissement = ?`,
+        [idEtablissement]
+    );
+
+    return result[0];
+};
+const updatePassWord = async (connection, idEtablissement, nouveauMotDePasse) => {
+    const motDePasseHash = await bcrypt.hash(nouveauMotDePasse, 10);
+
+    const [resultat] = await connection.query(
+        `UPDATE etablissement 
+         SET motDePasse = ? 
+         WHERE idEtablissement = ?`,
+        [motDePasseHash, idEtablissement]
+    );
+
+    return resultat.affectedRows;
+};
 
 module.exports = {createEtablis,
                   findEtablisByNom,
@@ -107,5 +130,7 @@ module.exports = {createEtablis,
                   updateEtablis,
                   updateEtablisStatut,
                   marquerEtablisTraite,
-                  deleteEtablis  
+                  deleteEtablis ,
+                  findMotDePasseByID,
+                  updatePassWord 
                  }

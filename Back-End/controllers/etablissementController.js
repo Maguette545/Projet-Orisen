@@ -1,5 +1,6 @@
 const { json } = require("express")
 const fs = require("fs");
+const db = require('../config/connection')
 const path = require("path");
 const notification = require('../models/notification');
 const etablissement = require("../models/etablissement")
@@ -179,19 +180,47 @@ const findEtablisById = async (req, res) =>{
 }
 
 //Update etablissement
-const updateEtablis = async (req, res) =>{
+const updateEtablis = async (req, res) => {
     try {
-        const {nom, description, adresse, email, motDePasse, telephone, region, 
-                siteWeb, logo, formation} = req.body
-        const {etablisId} = req.params
-        const updateE = await etablissement.updateEtablis(etablisId, {nom, description, adresse, email, 
-            motDePasse, telephone, region, siteWeb, logo, formation})
-        res.status(200).json({message : "Etablissemant  update",updateE})
+        const { etablisId } = req.params;
+        const { nom, description, adresse, email, telephone, region, siteWeb, formation } = req.body;
+
+        // Récupérer l'ancien établissement
+        const ancien = await etablissement.findEtablisById(etablisId);
+
+        // Déclarer les données à modifier
+        const donnees = {nom, description, adresse, email, telephone, region, siteWeb, formation,
+             logo: ancien.logo};
+
+        // Remplacer le logo uniquement si un nouveau fichier est envoyé
+        if (req.file) {
+            donnees.logo = req.file.filename;
+        }
+
+        const updateE = await etablissement.updateEtablis(
+            etablisId,
+            donnees
+        );
+
+        // Récupérer les informations actualisées
+        const etablis = await etablissement.findEtablisById(etablisId);
+
+        const { motDePasse, ...profil } = etablis;
+
+        return res.status(200).json({
+            message: "Établissement modifié avec succès",
+            etablissement: profil
+        });
+
     } catch (error) {
-         res.status(500).json({message : "Etablissemant non update",error })
-        console.log(error);
+        console.error("Erreur updateEtablis :", error);
+
+        return res.status(500).json({
+            message: "Erreur lors de la modification",
+            erreur: error.message
+        });
     }
-}
+};
 
 //Update Statut
 const updateEtablisStatut = async (req, res) => {
@@ -383,6 +412,77 @@ const consulterJustificatif = async (req, res) => {
     }
 };
 
+const changerMotDePasse = async (req, res) => {
+    let connection;
+
+    try {
+        const { ancienMotDePasse, nouveauMotDePasse } = req.body;
+
+        // Vérifier les champs
+        if (!ancienMotDePasse || !nouveauMotDePasse) {
+            return res.status(400).json({
+                message: "Tous les champs sont obligatoires"
+            });
+        }
+
+        // Récupérer l'identifiant depuis le middleware
+        const idEtablissement = req.etablisId;
+
+        // Récupérer le mot de passe actuel
+        const etablis = await etablissement.findMotDePasseByID(
+            idEtablissement
+        );
+
+        if (!etablis) {
+            return res.status(404).json({
+                message: "Établissement introuvable"
+            });
+        }
+
+        // Vérifier l'ancien mot de passe
+        const motDePasseValide = await bcrypt.compare(
+            ancienMotDePasse,
+            etablis.motDePasse
+        );
+
+        if (!motDePasseValide) {
+            return res.status(400).json({
+                message: "L'ancien mot de passe est incorrect"
+            });
+        }
+
+        // Ouvrir une connexion
+        connection = await db.getConnection();
+
+        // Modifier le mot de passe
+        const resultat = await etablissement.updatePassWord(
+            connection,
+            idEtablissement,
+            nouveauMotDePasse
+        );
+
+        if (resultat !== 1) {
+            throw new Error("La modification du mot de passe a échoué");
+        }
+
+        return res.status(200).json({
+            message: "Votre mot de passe a été modifié avec succès"
+        });
+
+    } catch (error) {
+        console.error("Erreur changement mot de passe établissement :", error);
+
+        return res.status(500).json({
+            message: "Une erreur est survenue lors du changement de mot de passe"
+        });
+
+    } finally {
+        if (connection) {
+            connection.release();
+        }
+    }
+};
+
 
 module.exports = {
     createEtablis,
@@ -394,5 +494,6 @@ module.exports = {
     updateEtablisStatut,
     marquerEtablisTraite,
     deleteEtablis,
-    consulterJustificatif
+    consulterJustificatif,
+    changerMotDePasse
 }

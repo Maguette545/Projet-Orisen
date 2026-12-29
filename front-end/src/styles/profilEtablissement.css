@@ -1,0 +1,220 @@
+
+.profil-etablis {
+    width: 100%;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(23, 37, 84, 0.06);
+}
+
+.profil-entete {
+    width: 100%;
+}
+
+.profil-informations {
+    width: 100%;
+}
+
+.profil-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.profil-titre h3 {
+    color: #172554;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.profil-titre button,
+.profil-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #172554;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.profil-titre button:hover,
+.profil-actions button:hover {
+    background: #0891b2;
+}
+
+.profil-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profil-actions button:first-child {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.profil-actions button:first-child:hover {
+    background: #e2e8f0;
+}
+
+.profil-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.profil-champs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.profil-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.profil-champ label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profil-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 13px;
+    border: 1px solid #dbe3ed;
+    border-radius: 8px;
+    background: #f8fafc;
+    transition: 0.2s ease;
+}
+
+.profil-input:focus-within {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.08);
+}
+
+.profil-input > svg {
+    flex-shrink: 0;
+    color: #0891b2;
+    font-size: 19px;
+}
+
+.profil-input input,
+.profil-input textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #172554;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.profil-input input[readonly],
+.profil-input textarea[readonly] {
+    cursor: default;
+}
+
+.profil-input textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+/* CHAMP LOGO */
+.profil-champ:last-child {
+    grid-column: 1 / -1;
+    max-width: 380px;
+    padding: 13px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.profil-champ:last-child .profil-input {
+    min-height: auto;
+    padding: 8px;
+    border: none;
+    background: transparent;
+}
+
+.profil-logo {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    object-fit: contain;
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: white;
+}
+
+.profil-champ:last-child input[type="file"] {
+    width: 100%;
+    max-width: 280px;
+    margin-top: 8px;
+    padding: 7px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: white;
+    color: #475569;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+    .profil-etablis {
+        padding: 17px;
+    }
+
+    .profil-champs {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .profil-champ:last-child {
+        grid-column: auto;
+        max-width: 100%;
+    }
+
+    .profil-titre h3 {
+        font-size: 17px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .profil-titre {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profil-actions {
+        width: 100%;
+    }
+
+    .profil-actions button {
+        flex: 1;
+    }
+
+    .profil-champ:last-child input[type="file"] {
+        max-width: 100%;
+    }
+}

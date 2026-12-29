@@ -42,6 +42,27 @@ const getAllAnnonce = async (req, res) =>{
         
     }
 }
+const getAllAnnonceEtablis = async (req, res) => {
+    try {
+        const idEtablissement = req.etablisId;
+
+        const annonces = await annonce.getAllAnnonceEtablis(
+            idEtablissement
+        );
+
+        return res.status(200).json({
+            message: "Annonces de l'établissement récupérées.",
+            annonces
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Erreur lors de la récupération des annonces."
+        });
+    }
+};
 
 const getAnnoncesActives = async (req, res) => {
     try {
@@ -81,12 +102,69 @@ console.log("Résultat SQL :", annonceI);
         
     }
 }
+const rechercherAnnoncesEtablis = async (req, res) => {
+    try {
+        const { recherche } = req.query;
+        const idEtablissement = req.etablisId;
 
+        if (!recherche || !recherche.trim()) {
+            return res.status(400).json({
+                message: "Veuillez saisir un élément à rechercher."
+            });
+        }
+
+        const annonces = await annonceModel.rechercherAnnoncesEtablis(
+            recherche.trim(),
+            idEtablissement
+        );
+
+        return res.status(200).json({
+            message: "Recherche des annonces effectuée avec succès.",
+            annonces
+        });
+
+    } catch (error) {
+        console.error("Erreur recherche annonces établissement :", error);
+
+        return res.status(500).json({
+            message: "Erreur lors de la recherche des annonces."
+        });
+    }
+};
+const rechercherAnnoncesAdmin = async (req, res) => {
+    try {
+        const { recherche } = req.query;
+
+        if (!recherche || !recherche.trim()) {
+            return res.status(400).json({
+                message: "Veuillez saisir un élément à rechercher."
+            });
+        }
+
+        const annonces = await annonceModel.rechercherAnnoncesAdmin(
+            recherche.trim()
+        );
+
+        return res.status(200).json({
+            message: "Recherche des annonces effectuée avec succès.",
+            annonces
+        });
+
+    } catch (error) {
+        console.error("Erreur recherche annonces admin :", error);
+
+        return res.status(500).json({
+            message: "Erreur lors de la recherche des annonces."
+        });
+    }
+};
 //Update Annonce
 const updateAnnonce = async (req, res) => {
     try {
         // 1. Récupérer les données envoyées par React
-        const { titre, dateExpire, contenu, typeAnnonce, imageAnnonce, idEtablissement } = req.body;
+        const { titre, dateExpire, contenu, typeAnnonce, imageAnnonce} = req.body;
+        // Récupérer l'établissement connecté depuis le token
+        const idEtablissement = req.etablisId;
 
         // 2. Récupérer l'identifiant dans l'URL
         const { annonceId } = req.params;
@@ -149,7 +227,8 @@ const deleteAnnonce = async (req, res) =>{
 module.exports = {
     createAnnonce,
     getAllAnnonce,
-    findAnnonceById,
+    getAllAnnonceEtablis,
+    findAnnonceById, rechercherAnnoncesAdmin, rechercherAnnoncesEtablis,
     updateAnnonce,
     getAnnoncesActives,
     marquerAnnonceTraitee,

@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken")
 const secretKey = process.env.SECRET_KEY
+const annonce = require("../models/annonce");
 
 
 // Vérification de l'administrateur
@@ -121,6 +122,34 @@ const verifyComptProprieteE = (req, res, next) => {
     next();
 };
 
+const verifyProprieteAnnonce = async (req, res, next) => {
+    try {
+        const etablisIdToken = req.etablisId;
+        const { annonceId } = req.params;
+
+        const annonceTrouvee = await annonce.findAnnonceById(annonceId);
+
+        if (!annonceTrouvee) {
+            return res.status(404).json({
+                message: "Annonce introuvable."
+            });
+        }
+
+        if (Number(annonceTrouvee.idEtablissement) !== Number(etablisIdToken)) {
+            return res.status(403).json({
+                message: "Accès refusé : cette annonce ne vous appartient pas."
+            });
+        }
+
+        next();
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Erreur lors de la vérification de l'annonce."
+        });
+    }
+};
 
 
-module.exports = {verifieUserID, isAdmin, verifyComptPropriete, isEtablis, verifyComptProprieteE }
+
+module.exports = {verifieUserID, isAdmin, verifyComptPropriete, isEtablis, verifyComptProprieteE, verifyProprieteAnnonce }

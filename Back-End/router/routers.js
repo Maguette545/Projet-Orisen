@@ -9,7 +9,8 @@ const etablisController = require("../controllers/etablissementController")
 const annonceController = require("../controllers/annonceController")
 const authentification = require("../controllers/Authen")
 const admin =require('../config/IDadmin')
-const {verifieUserID, isAdmin, verifyComptPropriete, isEtablis, verifyComptProprieteE} = require("../middleware/autorisation")
+const {verifieUserID, isAdmin, verifyComptPropriete, isEtablis, 
+        verifyComptProprieteE, verifyProprieteAnnonce} = require("../middleware/autorisation")
 
 const notificationController = require('../controllers/notificationController');
 const passwordController = require("../controllers/reinitialisationController")
@@ -29,6 +30,7 @@ router.post("/passWord-oublie", passwordController.motDePasseOublie);
 
 // Changer le mot de passe (utilisateur connecté)
 router.post("/password-changer",verifieUserID, passwordController.changerMotDePasse);
+router.patch("/updateEtablis-changer", isEtablis, etablisController.changerMotDePasse);
 
 // Réinitialiser le mot de passe avec le jeton
 router.post("/passWord-reinitialiser", passwordController.reinitialiserMotDePasse);
@@ -80,29 +82,33 @@ router.post('/newEtablis',  uploadEtablis.fields([
 router.patch('/etablissements/:etablisId/traiter', verifieUserID, isAdmin, etablisController.marquerEtablisTraite);
 router.get("/etablisI/:etablisId/justificatif",isAdmin, etablisController.consulterJustificatif);
 router.get('/etablis', isAdmin, etablisController.getAllEtablis)
-router.get('/etablisI/:etablisId', isAdmin, etablisController.findEtablisById)
+router.get('/etablisI/:etablisId', etablisController.findEtablisById)
 router.get('/etablissements/:nom', isAdmin, etablisController.findEtablisByNom)
 router.get('/etablisE/:etablisEmail', isEtablis, verifyComptProprieteE, etablisController.findEtablisByEmail)
-router.patch('/update-etablis/:etablisId', isEtablis, verifyComptProprieteE, etablisController.updateEtablis)
+router.patch('/update-etablis/:etablisId', isEtablis, verifyComptProprieteE,
+             upload.single("logo"), etablisController.updateEtablis)
 router.patch('/etablisI/:etablisId/statut', isAdmin, etablisController.updateEtablisStatut)
 router.delete('/delete-etablis/:etablisId', isEtablis, verifyComptProprieteE, etablisController.deleteEtablis )
 
 //Annonce
 router.get("/annonces-actives", annonceController.getAnnoncesActives);
 router.get('/annonces', annonceController.getAllAnnonce)
+router.get("/annonces/etablissement", isEtablis, annonceController.getAllAnnonceEtablis);
 //creation
 router.post('/newAnnonce', isAdmin, upload.single("imageAnnonce"), annonceController.createAnnonce)
 router.post('/newAnnoncee', isEtablis, upload.single("imageAnnonce"), annonceController.createAnnonce)
 //recherche
 router.get('/AnnonceI/:annonceId', isAdmin, annonceController.findAnnonceById);
-router.get('/annonceI/:annonceId', isEtablis, verifyComptProprieteE, annonceController.findAnnonceById);
+router.get("/rechercher-annonces-admin", isAdmin, annonceController.rechercherAnnoncesAdmin);
+router.get("/rechercher-annonces-etablis", isEtablis, annonceController.rechercherAnnoncesEtablis);
+
 //Update
 router.patch('/annonces/:idAnnonce/traiter', verifieUserID, isAdmin, annonceController.marquerAnnonceTraitee);
 router.patch('/update-Annonce/:annonceId', isAdmin, upload.single("imageAnnonce"), annonceController.updateAnnonce)
-router.patch('/update-annonce/:annonceId', isEtablis, verifyComptProprieteE, upload.single("imageAnnonce"), annonceController.updateAnnonce)
+router.patch('/update-annonce-etablis/:annonceId', isEtablis, verifyProprieteAnnonce, upload.single("imageAnnonce"), annonceController.updateAnnonce)
 //Suppresion
 router.delete('/delete-Annonce/:annonceId', isAdmin, annonceController.deleteAnnonce)
-router.delete('/delete-annonce/:annonceId', isEtablis, verifyComptProprieteE, annonceController.deleteAnnonce)
+router.delete('/delete-annonce/:annonceId', isEtablis, verifyProprieteAnnonce, annonceController.deleteAnnonce)
 
 //Route pour les notificaations
 router.get('/notifications', verifieUserID, isAdmin, notificationController.getAllNotifications );

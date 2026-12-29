@@ -42,6 +42,16 @@ const findAnnonceById = async (idAnnonce) => {
     return result[0];
 };
 
+const getAllAnnonceEtablis = async (idEtablissement) => {
+    const [resultat] = await db.query(
+        `SELECT * FROM annonce
+         WHERE idEtablissement = ?
+         ORDER BY dateAjout DESC`,
+        [idEtablissement]
+    );
+
+    return resultat;
+};
 
 const getAllAnnonce = async () => {
     const [result] = await db.query(`
@@ -82,6 +92,38 @@ const getAnnoncesActives = async () => {
     `);
 
     return result;
+};
+const rechercherAnnoncesAdmin = async (recherche) => {
+    const [resultat] = await db.query(
+        `SELECT * FROM annonce
+         WHERE CAST(idAnnonce AS CHAR) LIKE ?
+         OR titre LIKE ?
+         ORDER BY dateAjout DESC`,
+        [
+            `%${recherche}%`,
+            `%${recherche}%`
+        ]
+    );
+
+    return resultat;
+};
+const rechercherAnnoncesEtablis = async (recherche, idEtablissement) => {
+    const [resultat] = await db.query(
+        `SELECT * FROM annonce
+         WHERE idEtablissement = ?
+         AND (
+             CAST(idAnnonce AS CHAR) LIKE ?
+             OR titre LIKE ?
+         )
+         ORDER BY dateAjout DESC`,
+        [
+            idEtablissement,
+            `%${recherche}%`,
+            `%${recherche}%`
+        ]
+    );
+
+    return resultat;
 };
 
 const updateAnnonce = async (idAnnonce, annonce) => {
@@ -124,6 +166,6 @@ const deleteAnnonce = async (idAnnonce) =>{
 }
 
 
-module.exports = {createAnnonce, findAnnonceById, getAllAnnonce, updateAnnonce, 
-                getAnnoncesActives, marquerAnnonceTraitee, deleteAnnonce}
+module.exports = {createAnnonce, findAnnonceById, getAllAnnonce, updateAnnonce, getAllAnnonceEtablis,
+               rechercherAnnoncesAdmin, rechercherAnnoncesEtablis, getAnnoncesActives, marquerAnnonceTraitee, deleteAnnonce}
 

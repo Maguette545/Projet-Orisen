@@ -5,7 +5,9 @@ import { useAuth } from "../context/AuthContext";
 import logo from "../images/logoB.jpeg"
 import { LuHouse, LuUserRound, LuHeart, LuChevronRight, LuMenu, LuLockKeyhole } from 'react-icons/lu';
 import MonEtablissement from "./rubriqueEtablis/monEtablissement"
+import SecuriteEtablissement from "./rubriqueEtablis/changerMotDePasseE"
 import "../styles/dashboardEtablis.css"
+import Annonce from "./rubriqueEtablis/annonceEtablis";
 
 
 
@@ -18,6 +20,8 @@ function DashboardEtablis() {
     const [sidebarOuverte, setSidebarOuverte] = useState(true);
     const [rubriqueActive, setRubriqueActive] = useState("Accueils")
 
+    const [etablis, setEtablis] = useState(null)
+    const [nom, setNom] = useState(etablis?.nom || "")
 
     const rubriques = [
         { id : "Accueils", titre : " Accueil", Icone : LuHouse },
@@ -80,7 +84,7 @@ function DashboardEtablis() {
             <div className="dashboard-etablis-zone">
             <header className="bienvenue-etablis-header">
                 <div>
-                    <h2>Bienvenue, </h2>
+                    <h2>Bienvenue, {etablis?.nom} </h2>
                 <p>
                     Explore les métiers, découvre les formations
                     et construis ton projet d'orientation.
@@ -100,7 +104,8 @@ function DashboardEtablis() {
                 <div className="dashboard-etablis-card">
                     <h1> {rubriqueChoisie?.titre} </h1>
                     { rubriqueActive === "ProfilEtablissement" && <MonEtablissement/>}
-                    
+                    { rubriqueActive === "securiteEtablis" && <SecuriteEtablissement/>}
+                    { rubriqueActive === "Annonces" && <Annonce/>}
 
                 </div>
             </section>
