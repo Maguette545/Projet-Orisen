@@ -6,6 +6,7 @@ const secteurController = require("../controllers/secteurController")
 const favoriController = require("../controllers/favoriController")
 const signalController = require("../controllers/signalController")
 const etablisController = require("../controllers/etablissementController")
+const formationController = require('../controllers/formationController')
 const annonceController = require("../controllers/annonceController")
 const authentification = require("../controllers/Authen")
 const admin =require('../config/IDadmin')
@@ -89,6 +90,23 @@ router.patch('/update-etablis/:etablisId', isEtablis, verifyComptProprieteE,
              upload.single("logo"), etablisController.updateEtablis)
 router.patch('/etablisI/:etablisId/statut', isAdmin, etablisController.updateEtablisStatut)
 router.delete('/delete-etablis/:etablisId', isEtablis, verifyComptProprieteE, etablisController.deleteEtablis )
+
+// MISE A JOUR DES FORMATIONS
+// Soumettre une demande de modification
+router.post("/formations/modification", isEtablis, uploadEtablis.single("justificatifs"),
+    formationController.ajouterModification
+);
+// Consulter ses demandes
+router.get("/formations/modifications", isEtablis, formationController.getModificationEtablis);
+// Modifier une demande encore en attente
+router.put("/formations/modification/:idMiseAJour", isEtablis, uploadEtablis.single("justificatifs"),
+    formationController.mettreAJourModification);
+// Consulter toutes les demandes
+router.get("/admin/formations/modifications", isAdmin, formationController.getAllModification);
+// Valider une demande
+router.patch("/admin/formations/modification/:idMiseAJour/valider", isAdmin, formationController.validerModification);
+// Refuser une demande
+router.patch("/admin/formations/modification/:idMiseAJour/refuser", isAdmin, formationController.refuserModification);
 
 //Annonce
 router.get("/annonces-actives", annonceController.getAnnoncesActives);

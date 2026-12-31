@@ -183,13 +183,13 @@ const findEtablisById = async (req, res) =>{
 const updateEtablis = async (req, res) => {
     try {
         const { etablisId } = req.params;
-        const { nom, description, adresse, email, telephone, region, siteWeb, formation } = req.body;
+        const { nom, description, adresse, email, telephone, region, siteWeb } = req.body;
 
         // Récupérer l'ancien établissement
         const ancien = await etablissement.findEtablisById(etablisId);
 
         // Déclarer les données à modifier
-        const donnees = {nom, description, adresse, email, telephone, region, siteWeb, formation,
+        const donnees = {nom, description, adresse, email, telephone, region, siteWeb,
              logo: ancien.logo};
 
         // Remplacer le logo uniquement si un nouveau fichier est envoyé

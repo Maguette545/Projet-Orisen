@@ -206,7 +206,7 @@ function SignUpEtablis() {
             <Form.Label>Formations proposées</Form.Label>
             <Form.Control
               as={'textarea'}
-              rows={10}
+              rows={30}
               value={formation}
               onChange={(e) => setFormation(e.target.value)}
               required
@@ -227,7 +227,7 @@ function SignUpEtablis() {
           </Form.Group>
 
           <Form.Group className="signup-group">
-            <Form.Label>Document justificatif</Form.Label>
+            <Form.Label>Document justificatif d'accréditation</Form.Label>
             <Form.Control
                 type="file"
                 accept=".pdf,.jpg,.jpeg,.png"

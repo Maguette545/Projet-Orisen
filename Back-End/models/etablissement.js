@@ -57,13 +57,11 @@ const updateEtablis = async (idEtablissement, etablissement) =>{
     const [result] = await db.query(`UPDATE etablissement
                 SET nom = ?, description = ?,
                 adresse = ?, email = ?, logo = ?, 
-                telephone = ?, region = ?, 
-                formation = ?, siteWeb = ?
+                telephone = ?, region = ?, siteWeb = ?
                 WHERE idEtablissement = ?`,
     [   etablissement.nom, etablissement.description, etablissement.adresse,
         etablissement.email, etablissement.logo, etablissement.telephone, 
-        etablissement.region, etablissement.formation,
-        etablissement.siteWeb, idEtablissement
+        etablissement.region, etablissement.siteWeb, idEtablissement
     ])
     return result
 }
@@ -109,6 +107,7 @@ const findMotDePasseByID = async (idEtablissement) => {
 
     return result[0];
 };
+
 const updatePassWord = async (connection, idEtablissement, nouveauMotDePasse) => {
     const motDePasseHash = await bcrypt.hash(nouveauMotDePasse, 10);
 
